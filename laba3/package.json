@@ -1,0 +1,11 @@
+{
+  "name": "pcg-lab3-image-processing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Лабораторная работа 3 (вариант 3): фильтры высоких частот, гистограммы, CLAHE, без зависимостей",
+  "scripts": {
+    "test": "node --test",
+    "dev": "python3 -m http.server 8000"
+  }
+}

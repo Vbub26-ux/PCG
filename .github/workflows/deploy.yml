@@ -1,10 +1,13 @@
-name: Deploy laba2 to GitHub Pages
+name: Deploy labs to GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
+      - 'laba1/**'
       - 'laba2/**'
+      - 'laba3/**'
+      - 'site/**'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
@@ -30,10 +33,22 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Build combined site
+        run: |
+          mkdir -p _site/laba1 _site/laba2 _site/laba3
+          cp laba1/index.html _site/laba1/
+          cp -R laba1/src laba1/styles _site/laba1/
+          cp laba2/index.html _site/laba2/
+          cp -R laba2/css laba2/js _site/laba2/
+          cp laba2/.nojekyll _site/laba2/
+          cp -R laba3/. _site/laba3/
+          cp site/index.html _site/index.html
+          touch _site/.nojekyll
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './laba2'
+          path: './_site'
 
       - name: Deploy to GitHub Pages
         id: deployment

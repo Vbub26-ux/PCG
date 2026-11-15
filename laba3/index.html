@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Лабораторная работа 3, вариант 3: высокочастотные фильтры, гистограммы, линейное контрастирование, CLAHE, Sobel.">
+  <title>Лабораторная работа 3 · Вариант 3 — фильтры и гистограммы</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f6bff'/><path d='M21 67h58M30 59V35m14 24V45m14 14V29m14 30V40' stroke='white' stroke-width='7' stroke-linecap='round'/><circle cx='72' cy='31' r='7' fill='%23f59e0b'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-text">
+        <p class="eyebrow">Цифровая обработка изображений</p>
+        <h1>Лабораторная работа 3 · Вариант 3</h1>
+        <p class="subtitle">Высокочастотные фильтры · гистограммы · линейное контрастирование · CLAHE</p>
+      </div>
+      <nav class="header-actions" aria-label="Навигация">
+        <a class="btn btn-ghost" href="README.md">README</a>
+        <a class="btn btn-ghost" href="docs/REPORT.md">Отчёт</a>
+        <button type="button" class="btn btn-accent" id="btn-help">Справка</button>
+        <a class="btn btn-ghost" href="../">Все лабораторные</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <aside class="card control-panel" aria-label="Панель управления">
+      <section class="control-section">
+        <h2 class="panel-title">Источник</h2>
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Загрузить изображение или перетащить файл">
+          <span class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="8" width="38" height="32" rx="5"></rect>
+              <circle cx="16" cy="19" r="3.2"></circle>
+              <path d="M9 34l10-10 7 7 5-5 8 8"></path>
+            </svg>
+          </span>
+          <p class="dropzone-title">Перетащите изображение сюда</p>
+          <p class="dropzone-hint">PNG · JPEG · WebP · GIF · BMP · до 24 Мп</p>
+          <label class="btn btn-primary" for="file-input">Открыть изображение</label>
+          <input type="file" id="file-input" accept="image/*" hidden>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <div class="field">
+          <label for="method-select">Метод обработки</label>
+          <select id="method-select"></select>
+          <p class="method-description" id="method-description"></p>
+        </div>
+        <div id="param-controls" class="params" aria-live="polite"></div>
+      </section>
+
+      <section class="control-section action-section">
+        <div class="button-grid">
+          <button type="button" class="btn btn-primary btn-wide" id="btn-apply" disabled>Выполнить</button>
+          <button type="button" class="btn" id="btn-reset" disabled>Сброс</button>
+          <button type="button" class="btn" id="btn-commit" disabled>Принять результат</button>
+          <button type="button" class="btn btn-accent" id="btn-save" disabled>Сохранить PNG</button>
+        </div>
+        <div id="progress-block" class="progress-block" hidden>
+          <div class="progress-track" id="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <p class="progress-label" id="progress-label"></p>
+        </div>
+        <p id="status-line" class="status-line status-line--idle" aria-live="polite">Загрузите изображение или выберите демо из галереи.</p>
+      </section>
+
+      <section class="control-section tech-note">
+        <h2 class="panel-title">Как это устроено</h2>
+        <ul class="tech-list">
+          <li><b>Ручной пиксельный доступ.</b> Все фильтры читают RGBA-буфер и считают каждый пиксель на JavaScript, без canvas-фильтров и библиотек.</li>
+          <li><b>Разделяемые фильтры.</b> Гауссово ядро применяется как два одномерных прохода: O(σ) вместо O(σ²) на пиксель.</li>
+          <li><b>Потоки.</b> Размытие делится на горизонтальные полосы и считается в пуле Web Workers; при отказе воркеров модель честно переходит на 1 поток.</li>
+        </ul>
+      </section>
+    </aside>
+
+    <div class="workspace">
+      <section class="card gallery-panel" aria-labelledby="gallery-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="gallery-title">База тестовых изображений</h2>
+            <p class="panel-subtitle">9 сюжетов: резкость, размытие, шум, контраст, тени, пересвет, текст и градиент.</p>
+          </div>
+          <span class="counter" id="gallery-count"></span>
+        </div>
+        <div id="gallery" class="gallery" aria-live="polite"></div>
+      </section>
+
+      <section class="card compare-panel" aria-labelledby="compare-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="compare-title">До и после</h2>
+            <p class="panel-subtitle">Полноразмерные изображения в натуральном разрешении; масштаб меняет только отображение.</p>
+          </div>
+          <div class="compare-tools">
+            <label for="zoom-select" class="sr-only">Масштаб отображения</label>
+            <select id="zoom-select" class="select-compact">
+              <option value="fit">Вписать</option>
+              <option value="100">100 %</option>
+              <option value="200">200 %</option>
+            </select>
+            <button type="button" class="btn btn-accent" id="btn-save-compare" disabled>Сохранить PNG</button>
+          </div>
+        </div>
+
+        <p id="dirty-warning" class="dirty-warning" hidden>Параметры изменены — нажмите «Выполнить»</p>
+
+        <div class="compare-grid">
+          <figure class="image-card">
+            <figcaption>
+              <span class="image-label">До</span>
+              <span id="before-meta" class="image-size">—</span>
+            </figcaption>
+            <div class="canvas-scroller">
+              <canvas id="canvas-before" aria-label="Исходное изображение"></canvas>
+            </div>
+          </figure>
+          <figure class="image-card">
+            <figcaption>
+              <span class="image-label image-label--after">После</span>
+              <span id="after-meta" class="image-size">—</span>
+            </figcaption>
+            <div class="canvas-scroller">
+              <canvas id="canvas-after" aria-label="Результат обработки"></canvas>
+            </div>
+          </figure>
+        </div>
+        <p class="result-meta" id="result-meta">Результат ещё не рассчитан.</p>
+      </section>
+
+      <section class="card histogram-panel" aria-labelledby="hist-title">
+        <div class="panel-head panel-head--wrap">
+          <div>
+            <h2 id="hist-title">Гистограмма</h2>
+            <p class="panel-subtitle">Распределение яркости до и после обработки. Переключайте каналы и логарифмическую шкалу.</p>
+          </div>
+          <div class="hist-controls">
+            <div class="channel-tabs" id="channel-tabs" role="tablist" aria-label="Канал гистограммы">
+              <button type="button" class="channel-tab is-active" data-channel="luma" role="tab" aria-selected="true">Luma</button>
+              <button type="button" class="channel-tab" data-channel="r" role="tab" aria-selected="false" tabindex="-1">R</button>
+              <button type="button" class="channel-tab" data-channel="g" role="tab" aria-selected="false" tabindex="-1">G</button>
+              <button type="button" class="channel-tab" data-channel="b" role="tab" aria-selected="false" tabindex="-1">B</button>
+              <button type="button" class="channel-tab" data-channel="v" role="tab" aria-selected="false" tabindex="-1">V</button>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="log-scale">
+              <span>Лог. шкала</span>
+            </label>
+          </div>
+        </div>
+        <div class="hist-legend" aria-hidden="true">
+          <span class="legend-item"><span class="legend-swatch legend-swatch--before"></span>До обработки</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--after"></span>После обработки</span>
+          <span class="legend-item"><span class="legend-dash legend-dash--before"></span><span class="legend-dash legend-dash--after"></span>Средние значения</span>
+        </div>
+        <div class="hist-canvas-wrap">
+          <canvas id="histogram-canvas" aria-label="Гистограмма яркости"></canvas>
+        </div>
+        <p class="hist-caption" id="hist-caption">Гистограмма появится после загрузки изображения.</p>
+      </section>
+
+      <section class="card stats-panel" aria-labelledby="stats-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="stats-title">Статистика яркости</h2>
+            <p class="panel-subtitle">Все метрики рассчитаны по каналу luma (0,299R + 0,587G + 0,114B).</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th scope="col">Метрика</th>
+                <th scope="col">До</th>
+                <th scope="col">После</th>
+              </tr>
+            </thead>
+            <tbody id="stats-body"></tbody>
+          </table>
+        </div>
+        <p class="stats-note">Метрика резкости — дисперсия отклика лапласиана: чем выше значение, тем больше мелких перепадов и контуров.</p>
+      </section>
+
+      <section class="card scenarios-panel" aria-labelledby="scenarios-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="scenarios-title">Что смотреть</h2>
+            <p class="panel-subtitle">Четыре коротких сценария, которые показывают разные классы методов.</p>
+          </div>
+        </div>
+        <div class="scenarios">
+          <button type="button" class="scenario" data-scenario-file="detail-blurred.png" data-scenario-method="unsharp">
+            <span class="scenario-kicker">Резкость</span>
+            <span class="scenario-title">detail-blurred + Unsharp Mask</span>
+            <span class="scenario-text">Сравните контуры и мелкий текст до/после. Увеличьте порог шума и силу, затем посмотрите на гистограмму.</span>
+          </button>
+          <button type="button" class="scenario" data-scenario-file="detail-lowcontrast.png" data-scenario-method="linear">
+            <span class="scenario-kicker">Контраст</span>
+            <span class="scenario-title">detail-lowcontrast + линейное контрастирование</span>
+            <span class="scenario-text">Сцена сжата в [88, 170]. Подберите чёрную и белую точки и сравните СКО и диапазон яркости.</span>
+          </button>
+          <button type="button" class="scenario" data-scenario-file="detail-dark.png" data-scenario-method="clahe">
+            <span class="scenario-kicker">Тени</span>
+            <span class="scenario-title">detail-dark + CLAHE</span>
+            <span class="scenario-text">Глобальная эквализация пересветит сцену. CLAHE усиливает локальные детали в тенях с интерполяцией тайлов.</span>
+          </button>
+          <button type="button" class="scenario" data-scenario-file="gradient-narrow.png" data-scenario-method="equalizeHSV">
+            <span class="scenario-kicker">Гистограмма</span>
+            <span class="scenario-title">gradient-narrow + эквализация HSV</span>
+            <span class="scenario-text">Узкий градиент [105, 150] растягивается на весь диапазон, а оттенок сохраняется, потому что меняется только V.</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><b>Лабораторная работа 3 · Вариант 3.</b> Высокочастотные фильтры, гистограммы, линейное контрастирование, CLAHE, Sobel.</p>
+      <p>Нативные ES-модули · без внешних библиотек · без сборки. Проект подходит для GitHub Pages: откройте каталог <code>laba3/</code> через HTTP-сервер.</p>
+    </div>
+  </footer>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <div id="help-modal" class="modal" hidden aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Справка</p>
+          <h2 id="help-title">Методы, формулы и устройство приложения</h2>
+        </div>
+        <button type="button" class="modal-close" id="help-close" aria-label="Закрыть справку">×</button>
+      </div>
+      <div class="modal-body">
+        <section>
+          <h3>Назначение работы</h3>
+          <p>Вариант 3 объединяет две группы методов обработки изображений. Первая группа — <b>высокочастотные фильтры</b>: они подчёркивают контуры, микродетали и текстуры, но одновременно усиливают шум. Вторая группа — <b>преобразования гистограммы</b>: линейное контрастирование, автоматическое растяжение диапазона, эквализация и CLAHE. Приложение позволяет загрузить собственное изображение или выбрать демонстрацию, настроить параметры, сравнить результат до/после, изучить гистограмму и статистику, сохранить PNG или принять результат как новый исходник.</p>
+          <p>Все вычисления выполняются вручную: приложение читает RGBA-пиксели через <code>getImageData</code> и обрабатывает их в обычных циклах JavaScript. Никакие CSS-фильтры, canvas-фильтры и сторонние библиотеки не используются.</p>
+        </section>
+
+        <section>
+          <h3>Гауссово размытие и разделяемая свёртка</h3>
+          <p>Одномерное гауссово ядро задаётся формулой</p>
+          <p class="formula">G<sub>σ</sub>(x) = exp(−x² / (2σ²)) / Σ exp(−k² / (2σ²))</p>
+          <p>Двумерное ядро является произведением двух одномерных: G(x, y) = G<sub>σ</sub>(x) · G<sub>σ</sub>(y). Поэтому свёртка выполняется в два прохода — сначала по строкам, затем по столбцам. Это даёт то же, что и полная двумерная свёртка, но требует O(2r) операций на пиксель вместо O((2r + 1)²). Радиус по умолчанию равен <code>ceil(3σ)</code>, но его можно задать вручную.</p>
+          <p>Параллельный режим делит изображение на горизонтальные полосы. Каждый Web Worker получает полосу с перекрытием <code>radius</code> строк сверху и снизу, считает только центральные строки и возвращает готовый фрагмент без швов. Число потоков ограничено значением <code>hardwareConcurrency</code> и высотой изображения.</p>
+        </section>
+
+        <section>
+          <h3>Unsharp Mask</h3>
+          <p>Сначала строится размытая копия B = G<sub>σ</sub> * I. Затем вычисляется высокочастотная составляющая и добавляется к исходнику:</p>
+          <p class="formula">D(x, y) = I(x, y) − B(x, y);&nbsp;&nbsp; I′(x, y) = clamp(I(x, y) + amount · D(x, y))</p>
+          <p>Если |D| меньше порога <code>threshold</code>, деталь считается шумом и не усиливается. Режим <b>lumaOnly</b> применяет поправку к яркости и добавляет одинаковую дельту к R, G, B, поэтому цветовой тон сохраняется. Порог полезен для изображения с шумом: он подавляет слабые перепады, оставляя сильные контуры.</p>
+        </section>
+
+        <section>
+          <h3>Лапласиан и High-Boost</h3>
+          <p>Дискретный лапласиан — вторая производная яркости. Для 4-связной окрестности используется ядро</p>
+          <p class="formula">[ 0&nbsp; 1&nbsp; 0; 1&nbsp; −4&nbsp; 1; 0&nbsp; 1&nbsp; 0 ]</p>
+          <p>Для 8-связной — ядро с единицами во всех восьми соседях и центральным весом −8. Резкость повышается добавлением отклика: I′ = clamp(I + strength · ∇²I). Чем больше сила, тем заметнее контур, но и сильнее шум и ореолы.</p>
+          <p>High-Boost обобщает unsharp mask: I′ = I + amount · (I − G<sub>σ</sub> * I). При amount = 1 получается классический unsharp mask, при amount &gt; 1 высокие частоты усиливаются сильнее. Фильтр high-pass показывает только разность I − B с уровнем 128: это удобная визуализация деталей для анализа артефактов.</p>
+        </section>
+
+        <section>
+          <h3>Линейное контрастирование</h3>
+          <p>Задаются чёрная точка <code>black</code> и белая точка <code>white</code>. Каждый входной уровень r отображается в s по формуле</p>
+          <p class="formula">s = clamp((r − black) · 255 / (white − black), 0, 255)</p>
+          <p>Всё, что ниже чёрной точки, становится нулём, всё, что выше белой, — 255. Режим <b>RGB</b> применяет преобразование независимо к каналам, режим <b>luma</b> — к яркости с сохранением цветовых разностей. Автоконтраст ищет границы по процентилям: параметр 0,5 % отбрасывает по 0,5 % самых тёмных и самых светлых пикселей, а <code>perChannel</code> позволяет строить отдельные границы для R, G и B.</p>
+        </section>
+
+        <section>
+          <h3>Эквализация гистограммы</h3>
+          <p>Для уровня r строится нормированная кумулятивная функция распределения CDF. Отображение имеет вид</p>
+          <p class="formula">s = round(255 · (CDF(r) − CDF<sub>min</sub>) / (N − CDF<sub>min</sub>))</p>
+          <p>Такое преобразование делает гистограмму более равномерной и растягивает её на весь диапазон. В режиме <b>RGB</b> строится три независимых CDF — это может изменить цветовой баланс. В режиме <b>HSV</b> эквализуется только V, поэтому оттенок и насыщенность сохраняются. В режиме <b>ч/б</b> результат выдаётся в градациях серого.</p>
+        </section>
+
+        <section>
+          <h3>CLAHE: адаптивная эквализация</h3>
+          <p>Обычная эквализация использует одну глобальную CDF и может пересветить большие однородные области. CLAHE делит изображение на <code>tilesX × tilesY</code> тайлов и строит LUT отдельно для каждого тайла. Перед построением CDF гистограмма ограничивается сверху:</p>
+          <p class="formula">clip = max(1, round(clipLimit · tilePixels / 256))</p>
+          <p>Излишек, превышающий clip, распределяется по занятым уровням яркости, после чего строится CDF. Для каждого пикселя значения четырёх соседних LUT смешиваются билинейно по расстоянию до центров тайлов. Это убирает блочные границы и одновременно повышает локальный контраст. Параметр <code>clipLimit</code> управляет компромиссом: больше значение — сильнее контраст и шум; меньше — мягче результат.</p>
+        </section>
+
+        <section>
+          <h3>Собель: градиент и карта направлений</h3>
+          <p>Оператор Собеля вычисляет две свёртки 3 × 3:</p>
+          <p class="formula">G<sub>x</sub> = [−1 0 1; −2 0 2; −1 0 1] * I;&nbsp;&nbsp; G<sub>y</sub> = [−1 −2 −1; 0 0 0; 1 2 1] * I</p>
+          <p>Модуль градиента |G| = √(G<sub>x</sub>² + G<sub>y</sub>²) показывает силу перепада, а угол θ = atan2(G<sub>y</sub>, G<sub>x</sub>) — его направление. В режиме «карта градиента» модуль нормируется в серую шкалу. В режиме «карта направлений» угол кодируется оттенком HSV, а модуль — яркостью: цвет показывает ориентацию контура, светлые насыщенные участки — сильные перепады.</p>
+        </section>
+
+        <section>
+          <h3>Режимы обработки краёв</h3>
+          <p>При свёртке у границы окно выходит за изображение. Режим определяет, какой пиксель подставляется вместо отсутствующего:</p>
+          <ul>
+            <li><b>clamp</b> — продолжение края: координата прижимается к ближайшему допустимому индексу.</li>
+            <li><b>reflect</b> — отражение с повтором края: ряд … c b a | a b c … (стандартная полувыборочная симметрия).</li>
+            <li><b>mirror</b> — отражение без повтора края: ряд … d c b | a b c d … (полная симметрия).</li>
+            <li><b>wrap</b> — циклический перенос: изображение считается периодическим.</li>
+            <li><b>zero</b> — за границей подставляются нули; это уменьшает яркость у края, но полезно для анализа отклика фильтра.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>Архитектура приложения</h3>
+          <ul>
+            <li><b>core/</b> — чистые вычислительные модули: <code>ImageBuffer</code>, цветовые преобразования, гистограммы, фильтры, пул воркеров. Ядро не зависит от DOM и полностью покрыто Node-тестами.</li>
+            <li><b>model/</b> — <code>Lab3Model</code>: состояние, параметры методов, подписки, асинхронное выполнение, прогресс, ошибки, статистика. Модель также не зависит от DOM.</li>
+            <li><b>view/</b> — <code>Lab3View</code> и <code>histogramChart</code>: только отображение состояния, элементы управления, canvas, гистограмма, статистика, модальное окно.</li>
+            <li><b>app.js</b> — связывание модели и представления, загрузка manifest.json, декодирование файлов, сохранение PNG.</li>
+          </ul>
+          <p>Такое разделение позволяет тестировать алгоритмы и модель без браузера, а также заменять интерфейс, не меняя вычисления.</p>
+        </section>
+
+        <section>
+          <h3>Тестовая база и сценарии</h3>
+          <p>В каталоге <code>images/</code> девять синтетических сцен по 900 × 600 пикселей: эталон, размытие, шум, низкий контраст, недоэкспонированная сцена, пересвет, смешанный случай, узкий градиент и мелкий текст. Для каждой сцены в manifest.json указан рекомендуемый метод. Быстрые сценарии: размытие → unsharp mask; низкий контраст → линейное контрастирование; тень → CLAHE; узкий градиент → эквализация V в HSV.</p>
+        </section>
+
+        <section>
+          <h3>Управление</h3>
+          <ol>
+            <li>Загрузите файл, перетащите его на страницу или выберите демонстрацию.</li>
+            <li>Выберите метод и настройте параметры. Изменение параметров не запускает пересчёт автоматически.</li>
+            <li>Нажмите «Выполнить». Прогресс и число потоков отображаются в панели.</li>
+            <li>Сравните изображения и гистограммы, переключайте каналы Luma/R/G/B/V и логарифмическую шкалу.</li>
+            <li>Сохраните PNG или нажмите «Принять результат», чтобы сделать его новым исходником.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h3>Ограничения</h3>
+          <ul>
+            <li>Все изображения приводятся к 8-битному RGBA; HDR и 16-битные каналы не поддерживаются.</li>
+            <li>Цветовые преобразования не учитывают гамму и цветовой профиль: результаты предназначены для учебного сравнения.</li>
+            <li>CLAHE реализован с билинейной интерполяцией LUT и ограничением гистограммы; это распространённая, но не единственная промышленная реализация.</li>
+            <li>Очень большие изображения уменьшаются до 24 Мп, чтобы избежать исчерпания памяти.</li>
+            <li>Параллельный режим зависит от браузера: при отсутствии или сбое Web Workers вычисление выполняется в одном потоке.</li>
+            <li>Метрика резкости — дисперсия лапласиана; она чувствительна к шуму и не заменяет субъективную оценку.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

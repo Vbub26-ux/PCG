@@ -1,0 +1,7815 @@
+{
+  "metadata": {
+    "lab": "laba3",
+    "generatedAt": "2026-11-15T15:33:32.261Z",
+    "node": "v24.20.0",
+    "timing": "single run per method, performance.now, no warm-up",
+    "imageCount": 9,
+    "methodCount": 12,
+    "metrics": {
+      "std": "standard deviation of luma histogram (global contrast)",
+      "entropy": "Shannon entropy of luma histogram, bits (0..8)",
+      "sharpness": "variance of 4-neighbor Laplacian of luma",
+      "localContrast": "mean standard deviation inside 16x16 luma blocks",
+      "channelClipPercent": "share of RGB channel values equal to 0 or 255"
+    }
+  },
+  "results": [
+    {
+      "kind": "base",
+      "image": "detail-sharp.png",
+      "title": "Эталон: резкий детальный сюжет",
+      "tag": "эталон",
+      "recommended": "unsharp",
+      "width": 900,
+      "height": 600,
+      "stats": {
+        "mean": 146.814,
+        "std": 58.247,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.2547,
+        "sharpness": 2831.658,
+        "localContrast": 24.043,
+        "atMinPercent": 0.016,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 1.448,
+        "channelMeans": {
+          "r": 125.967,
+          "g": 155.052,
+          "b": 159.454
+        },
+        "meanSaturation": 0.4185
+      }
+    },
+    {
+      "kind": "base",
+      "image": "detail-blurred.png",
+      "title": "Размытие: потеря микродеталей",
+      "tag": "размытие",
+      "recommended": "unsharp",
+      "width": 900,
+      "height": 600,
+      "stats": {
+        "mean": 146.83,
+        "std": 48.799,
+        "min": 11,
+        "max": 255,
+        "p1": 60,
+        "p99": 249,
+        "median": 143,
+        "entropy": 7.4738,
+        "sharpness": 86.197,
+        "localContrast": 13.304,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.537,
+        "channelMeans": {
+          "r": 125.936,
+          "g": 155.027,
+          "b": 159.427
+        },
+        "meanSaturation": 0.3957
+      }
+    },
+    {
+      "kind": "base",
+      "image": "detail-noisy.png",
+      "title": "Шум: гауссов цветной шум",
+      "tag": "шум",
+      "recommended": "unsharp",
+      "width": 900,
+      "height": 600,
+      "stats": {
+        "mean": 145.638,
+        "std": 59.103,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.7758,
+        "sharpness": 8835.494,
+        "localContrast": 32.608,
+        "atMinPercent": 0.223,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.584,
+        "channelMeans": {
+          "r": 124.944,
+          "g": 153.803,
+          "b": 157.864
+        },
+        "meanSaturation": 0.4666
+      }
+    },
+    {
+      "kind": "base",
+      "image": "detail-lowcontrast.png",
+      "title": "Низкий контраст: узкая гистограмма",
+      "tag": "низкий контраст",
+      "recommended": "linear",
+      "width": 900,
+      "height": 600,
+      "stats": {
+        "mean": 135.241,
+        "std": 18.705,
+        "min": 88,
+        "max": 170,
+        "p1": 94,
+        "p99": 170,
+        "median": 134,
+        "entropy": 5.8363,
+        "sharpness": 292.122,
+        "localContrast": 7.732,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.489,
+          "g": 137.866,
+          "b": 139.257
+        },
+        "meanSaturation": 0.1591
+      }
+    },
+    {
+      "kind": "base",
+      "image": "detail-dark.png",
+      "title": "Тень: недоэкспонированная сцена",
+      "tag": "тень",
+      "recommended": "clahe",
+      "width": 900,
+      "height": 600,
+      "stats": {
+        "mean": 52.282,
+        "std": 38.672,
+        "min": 0,
+        "max": 140,
+        "p1": 0,
+        "p99": 139,
+        "median": 41,
+        "entropy": 6.5284,
+        "sharpness": 1323.188,
+        "localContrast": 15.22,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.507,
+        "channelMeans": {
+          "r": 41.907,
+          "g": 55.434,
+          "b": 63.571
+        },
+        "meanSaturation": 0.6308
+      }
+    },
+    {
+      "kind": "base",
+      "image": "detail-overexposed.png",
+      "title": "Пересвет: выбитые света",
+      "tag": "пересвет",
+      "recommended": "clahe",
+      "width": 900,
+      "height": 600,
+      "stats": {
+        "mean": 202.121,
+        "std": 33.389,
+        "min": 115,
+        "max": 255,
+        "p1": 126,
+        "p99": 255,
+        "median": 200,
+        "entropy": 6.1772,
+        "sharpness": 949.452,
+        "localContrast": 13.812,
+        "atMinPercent": 0,
+        "atMaxPercent": 13.19,
+        "channelClipPercent": 16.279,
+        "channelMeans": {
+          "r": 189.691,
+          "g": 207.09,
+          "b": 209.36
+        },
+        "meanSaturation": 0.1908
+      }
+    },
+    {
+      "kind": "base",
+      "image": "detail-mixed.png",
+      "title": "Смешанное: контраст, размытие и шум",
+      "tag": "смешанное",
+      "recommended": "clahe",
+      "width": 900,
+      "height": 600,
+      "stats": {
+        "mean": 135.722,
+        "std": 17.788,
+        "min": 67,
+        "max": 204,
+        "p1": 98,
+        "p99": 177,
+        "median": 135,
+        "entropy": 6.1905,
+        "sharpness": 1759.014,
+        "localContrast": 11.085,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 129.502,
+          "g": 138.157,
+          "b": 139.494
+        },
+        "meanSaturation": 0.2077
+      }
+    },
+    {
+      "kind": "base",
+      "image": "gradient-narrow.png",
+      "title": "Градиент: узкий диапазон",
+      "tag": "градиент",
+      "recommended": "equalizeHSV",
+      "width": 900,
+      "height": 600,
+      "stats": {
+        "mean": 124.48,
+        "std": 11.739,
+        "min": 105,
+        "max": 150,
+        "p1": 108,
+        "p99": 148,
+        "median": 122,
+        "entropy": 5.1534,
+        "sharpness": 20.684,
+        "localContrast": 1.575,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.479
+        },
+        "meanSaturation": 0.0115
+      }
+    },
+    {
+      "kind": "base",
+      "image": "text-lowcontrast.png",
+      "title": "Текст: тонкие линии на сером",
+      "tag": "текст",
+      "recommended": "clahe",
+      "width": 900,
+      "height": 600,
+      "stats": {
+        "mean": 195.107,
+        "std": 10.834,
+        "min": 109,
+        "max": 219,
+        "p1": 134,
+        "p99": 202,
+        "median": 198,
+        "entropy": 1.6386,
+        "sharpness": 413.858,
+        "localContrast": 5.232,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 195.107,
+          "g": 195.107,
+          "b": 193.107
+        },
+        "meanSaturation": 0.0103
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-sharp.png",
+      "tag": "эталон",
+      "method": "unsharp",
+      "methodLabel": "unsharpMask",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 1.2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 185.13,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.814,
+        "std": 58.247,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.2547,
+        "sharpness": 2831.658,
+        "localContrast": 24.043,
+        "atMinPercent": 0.016,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 1.448,
+        "channelMeans": {
+          "r": 125.967,
+          "g": 155.052,
+          "b": 159.454
+        },
+        "meanSaturation": 0.4185
+      },
+      "result": {
+        "mean": 145.51,
+        "std": 64.414,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 255,
+        "median": 143,
+        "entropy": 7.2905,
+        "sharpness": 7034.26,
+        "localContrast": 31.309,
+        "atMinPercent": 1.695,
+        "atMaxPercent": 4.841,
+        "channelClipPercent": 8.842,
+        "channelMeans": {
+          "r": 124.689,
+          "g": 153.735,
+          "b": 158.127
+        },
+        "meanSaturation": 0.4206
+      },
+      "delta": {
+        "mean": -1.304,
+        "std": 6.167,
+        "entropy": 0.0358,
+        "sharpness": 4202.602,
+        "localContrast": 7.266
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-sharp.png",
+      "tag": "эталон",
+      "method": "laplacian",
+      "methodLabel": "laplacianSharpen",
+      "params": {
+        "neighbors": 4,
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 66.4,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.814,
+        "std": 58.247,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.2547,
+        "sharpness": 2831.658,
+        "localContrast": 24.043,
+        "atMinPercent": 0.016,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 1.448,
+        "channelMeans": {
+          "r": 125.967,
+          "g": 155.052,
+          "b": 159.454
+        },
+        "meanSaturation": 0.4185
+      },
+      "result": {
+        "mean": 145.995,
+        "std": 58.583,
+        "min": 0,
+        "max": 255,
+        "p1": 14,
+        "p99": 255,
+        "median": 143,
+        "entropy": 7.3826,
+        "sharpness": 21060.63,
+        "localContrast": 25.639,
+        "atMinPercent": 0.68,
+        "atMaxPercent": 1.425,
+        "channelClipPercent": 3.703,
+        "channelMeans": {
+          "r": 125.069,
+          "g": 154.296,
+          "b": 158.537
+        },
+        "meanSaturation": 0.4121
+      },
+      "delta": {
+        "mean": -0.819,
+        "std": 0.336,
+        "entropy": 0.1279,
+        "sharpness": 18228.972,
+        "localContrast": 1.596
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-sharp.png",
+      "tag": "эталон",
+      "method": "highboost",
+      "methodLabel": "highBoost",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 191.99,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.814,
+        "std": 58.247,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.2547,
+        "sharpness": 2831.658,
+        "localContrast": 24.043,
+        "atMinPercent": 0.016,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 1.448,
+        "channelMeans": {
+          "r": 125.967,
+          "g": 155.052,
+          "b": 159.454
+        },
+        "meanSaturation": 0.4185
+      },
+      "result": {
+        "mean": 144.848,
+        "std": 67.018,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 255,
+        "median": 143,
+        "entropy": 7.261,
+        "sharpness": 9440.201,
+        "localContrast": 34.672,
+        "atMinPercent": 2.703,
+        "atMaxPercent": 6.312,
+        "channelClipPercent": 11.514,
+        "channelMeans": {
+          "r": 124.166,
+          "g": 152.989,
+          "b": 157.535
+        },
+        "meanSaturation": 0.4183
+      },
+      "delta": {
+        "mean": -1.966,
+        "std": 8.771,
+        "entropy": 0.0063,
+        "sharpness": 6608.543,
+        "localContrast": 10.629
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-sharp.png",
+      "tag": "эталон",
+      "method": "sharpen3x3",
+      "methodLabel": "sharpen3x3",
+      "params": {
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 48.08,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.814,
+        "std": 58.247,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.2547,
+        "sharpness": 2831.658,
+        "localContrast": 24.043,
+        "atMinPercent": 0.016,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 1.448,
+        "channelMeans": {
+          "r": 125.967,
+          "g": 155.052,
+          "b": 159.454
+        },
+        "meanSaturation": 0.4185
+      },
+      "result": {
+        "mean": 145.132,
+        "std": 66.55,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 255,
+        "median": 143,
+        "entropy": 7.2669,
+        "sharpness": 14625.675,
+        "localContrast": 35.404,
+        "atMinPercent": 2.732,
+        "atMaxPercent": 4.982,
+        "channelClipPercent": 10.417,
+        "channelMeans": {
+          "r": 124.552,
+          "g": 153.203,
+          "b": 157.914
+        },
+        "meanSaturation": 0.4147
+      },
+      "delta": {
+        "mean": -1.682,
+        "std": 8.303,
+        "entropy": 0.0122,
+        "sharpness": 11794.017,
+        "localContrast": 11.361
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-sharp.png",
+      "tag": "эталон",
+      "method": "highpass",
+      "methodLabel": "highPass",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amplify": 1.5
+      },
+      "elapsedMs": 187.56,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.814,
+        "std": 58.247,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.2547,
+        "sharpness": 2831.658,
+        "localContrast": 24.043,
+        "atMinPercent": 0.016,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 1.448,
+        "channelMeans": {
+          "r": 125.967,
+          "g": 155.052,
+          "b": 159.454
+        },
+        "meanSaturation": 0.4185
+      },
+      "result": {
+        "mean": 128.273,
+        "std": 27.884,
+        "min": 0,
+        "max": 255,
+        "p1": 20,
+        "p99": 231,
+        "median": 128,
+        "entropy": 4.0794,
+        "sharpness": 4930.734,
+        "localContrast": 17.59,
+        "atMinPercent": 0.806,
+        "atMaxPercent": 0.197,
+        "channelClipPercent": 1.003,
+        "channelMeans": {
+          "r": 128.273,
+          "g": 128.273,
+          "b": 128.273
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -18.541,
+        "std": -30.363,
+        "entropy": -3.1753,
+        "sharpness": 2099.076,
+        "localContrast": -6.453
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-sharp.png",
+      "tag": "эталон",
+      "method": "linear-p1p99",
+      "methodLabel": "linearContrast p1/p99",
+      "params": {
+        "black": 19,
+        "white": 254,
+        "mode": "luma"
+      },
+      "elapsedMs": 11.46,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.814,
+        "std": 58.247,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.2547,
+        "sharpness": 2831.658,
+        "localContrast": 24.043,
+        "atMinPercent": 0.016,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 1.448,
+        "channelMeans": {
+          "r": 125.967,
+          "g": 155.052,
+          "b": 159.454
+        },
+        "meanSaturation": 0.4185
+      },
+      "result": {
+        "mean": 138.758,
+        "std": 62.994,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 255,
+        "median": 133,
+        "entropy": 7.3296,
+        "sharpness": 3276.03,
+        "localContrast": 25.988,
+        "atMinPercent": 0.829,
+        "atMaxPercent": 1.334,
+        "channelClipPercent": 2.953,
+        "channelMeans": {
+          "r": 117.961,
+          "g": 146.968,
+          "b": 151.372
+        },
+        "meanSaturation": 0.4511
+      },
+      "delta": {
+        "mean": -8.056,
+        "std": 4.747,
+        "entropy": 0.0749,
+        "sharpness": 444.372,
+        "localContrast": 1.945
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-sharp.png",
+      "tag": "эталон",
+      "method": "auto-linear",
+      "methodLabel": "autoLinearContrast 0.5%",
+      "params": {
+        "clipPercent": 0.5,
+        "perChannel": true,
+        "mode": "rgb"
+      },
+      "elapsedMs": 9.4,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.814,
+        "std": 58.247,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.2547,
+        "sharpness": 2831.658,
+        "localContrast": 24.043,
+        "atMinPercent": 0.016,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 1.448,
+        "channelMeans": {
+          "r": 125.967,
+          "g": 155.052,
+          "b": 159.454
+        },
+        "meanSaturation": 0.4185
+      },
+      "result": {
+        "mean": 140.937,
+        "std": 61.432,
+        "min": 0,
+        "max": 255,
+        "p1": 5,
+        "p99": 254,
+        "median": 136,
+        "entropy": 7.3086,
+        "sharpness": 3135.988,
+        "localContrast": 25.358,
+        "atMinPercent": 0.028,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 1.854,
+        "channelMeans": {
+          "r": 121.801,
+          "g": 148.354,
+          "b": 153.125
+        },
+        "meanSaturation": 0.4545
+      },
+      "delta": {
+        "mean": -5.877,
+        "std": 3.185,
+        "entropy": 0.0539,
+        "sharpness": 304.33,
+        "localContrast": 1.315
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-sharp.png",
+      "tag": "эталон",
+      "method": "equalize-rgb",
+      "methodLabel": "equalizeHistogram RGB",
+      "params": {
+        "mode": "rgb"
+      },
+      "elapsedMs": 9.19,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.814,
+        "std": 58.247,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.2547,
+        "sharpness": 2831.658,
+        "localContrast": 24.043,
+        "atMinPercent": 0.016,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 1.448,
+        "channelMeans": {
+          "r": 125.967,
+          "g": 155.052,
+          "b": 159.454
+        },
+        "meanSaturation": 0.4185
+      },
+      "result": {
+        "mean": 128.793,
+        "std": 69.256,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 253,
+        "median": 129,
+        "entropy": 7.4162,
+        "sharpness": 3896.479,
+        "localContrast": 28.721,
+        "atMinPercent": 0.064,
+        "atMaxPercent": 0.44,
+        "channelClipPercent": 1.596,
+        "channelMeans": {
+          "r": 128.471,
+          "g": 128.911,
+          "b": 128.985
+        },
+        "meanSaturation": 0.4125
+      },
+      "delta": {
+        "mean": -18.021,
+        "std": 11.009,
+        "entropy": 0.1615,
+        "sharpness": 1064.821,
+        "localContrast": 4.678
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-sharp.png",
+      "tag": "эталон",
+      "method": "equalize-hsv",
+      "methodLabel": "equalizeHistogram HSV",
+      "params": {
+        "mode": "hsv"
+      },
+      "elapsedMs": 41.67,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.814,
+        "std": 58.247,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.2547,
+        "sharpness": 2831.658,
+        "localContrast": 24.043,
+        "atMinPercent": 0.016,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 1.448,
+        "channelMeans": {
+          "r": 125.967,
+          "g": 155.052,
+          "b": 159.454
+        },
+        "meanSaturation": 0.4185
+      },
+      "result": {
+        "mean": 105.006,
+        "std": 71.812,
+        "min": 0,
+        "max": 255,
+        "p1": 2,
+        "p99": 254,
+        "median": 94,
+        "entropy": 7.2827,
+        "sharpness": 4200.062,
+        "localContrast": 28.73,
+        "atMinPercent": 0.204,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 1.667,
+        "channelMeans": {
+          "r": 92.767,
+          "g": 109.199,
+          "b": 115.528
+        },
+        "meanSaturation": 0.4182
+      },
+      "delta": {
+        "mean": -41.808,
+        "std": 13.565,
+        "entropy": 0.028,
+        "sharpness": 1368.404,
+        "localContrast": 4.687
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-sharp.png",
+      "tag": "эталон",
+      "method": "equalize-gray",
+      "methodLabel": "equalizeHistogram gray",
+      "params": {
+        "mode": "gray"
+      },
+      "elapsedMs": 10.9,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.814,
+        "std": 58.247,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.2547,
+        "sharpness": 2831.658,
+        "localContrast": 24.043,
+        "atMinPercent": 0.016,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 1.448,
+        "channelMeans": {
+          "r": 125.967,
+          "g": 155.052,
+          "b": 159.454
+        },
+        "meanSaturation": 0.4185
+      },
+      "result": {
+        "mean": 128.875,
+        "std": 73.784,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 254,
+        "median": 129,
+        "entropy": 7.0015,
+        "sharpness": 4406.321,
+        "localContrast": 30.217,
+        "atMinPercent": 0.198,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 0.703,
+        "channelMeans": {
+          "r": 128.875,
+          "g": 128.875,
+          "b": 128.875
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -17.939,
+        "std": 15.537,
+        "entropy": -0.2532,
+        "sharpness": 1574.663,
+        "localContrast": 6.174
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-sharp.png",
+      "tag": "эталон",
+      "method": "clahe",
+      "methodLabel": "CLAHE HSV 8×8",
+      "params": {
+        "tilesX": 8,
+        "tilesY": 8,
+        "clipLimit": 2,
+        "mode": "hsv"
+      },
+      "elapsedMs": 65.23,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.814,
+        "std": 58.247,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.2547,
+        "sharpness": 2831.658,
+        "localContrast": 24.043,
+        "atMinPercent": 0.016,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 1.448,
+        "channelMeans": {
+          "r": 125.967,
+          "g": 155.052,
+          "b": 159.454
+        },
+        "meanSaturation": 0.4185
+      },
+      "result": {
+        "mean": 120.846,
+        "std": 68.803,
+        "min": 0,
+        "max": 255,
+        "p1": 9,
+        "p99": 254,
+        "median": 111,
+        "entropy": 7.7947,
+        "sharpness": 3711.04,
+        "localContrast": 30.518,
+        "atMinPercent": 0.056,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 1.49,
+        "channelMeans": {
+          "r": 106.401,
+          "g": 127.121,
+          "b": 126.286
+        },
+        "meanSaturation": 0.4183
+      },
+      "delta": {
+        "mean": -25.968,
+        "std": 10.556,
+        "entropy": 0.54,
+        "sharpness": 879.382,
+        "localContrast": 6.475
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-blurred.png",
+      "tag": "размытие",
+      "method": "unsharp",
+      "methodLabel": "unsharpMask",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 1.2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 205.04,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.83,
+        "std": 48.799,
+        "min": 11,
+        "max": 255,
+        "p1": 60,
+        "p99": 249,
+        "median": 143,
+        "entropy": 7.4738,
+        "sharpness": 86.197,
+        "localContrast": 13.304,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.537,
+        "channelMeans": {
+          "r": 125.936,
+          "g": 155.027,
+          "b": 159.427
+        },
+        "meanSaturation": 0.3957
+      },
+      "result": {
+        "mean": 146.818,
+        "std": 49.857,
+        "min": 0,
+        "max": 255,
+        "p1": 55,
+        "p99": 251,
+        "median": 143,
+        "entropy": 7.5516,
+        "sharpness": 398.657,
+        "localContrast": 15.352,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.285,
+        "channelClipPercent": 0.816,
+        "channelMeans": {
+          "r": 125.923,
+          "g": 155.016,
+          "b": 159.412
+        },
+        "meanSaturation": 0.3971
+      },
+      "delta": {
+        "mean": -0.012,
+        "std": 1.058,
+        "entropy": 0.0778,
+        "sharpness": 312.46,
+        "localContrast": 2.048
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-blurred.png",
+      "tag": "размытие",
+      "method": "laplacian",
+      "methodLabel": "laplacianSharpen",
+      "params": {
+        "neighbors": 4,
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 68.22,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.83,
+        "std": 48.799,
+        "min": 11,
+        "max": 255,
+        "p1": 60,
+        "p99": 249,
+        "median": 143,
+        "entropy": 7.4738,
+        "sharpness": 86.197,
+        "localContrast": 13.304,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.537,
+        "channelMeans": {
+          "r": 125.936,
+          "g": 155.027,
+          "b": 159.427
+        },
+        "meanSaturation": 0.3957
+      },
+      "result": {
+        "mean": 146.8,
+        "std": 48.475,
+        "min": 0,
+        "max": 255,
+        "p1": 56,
+        "p99": 251,
+        "median": 143,
+        "entropy": 7.5555,
+        "sharpness": 1892.466,
+        "localContrast": 15.422,
+        "atMinPercent": 0.001,
+        "atMaxPercent": 0.331,
+        "channelClipPercent": 1.117,
+        "channelMeans": {
+          "r": 125.897,
+          "g": 155.013,
+          "b": 159.339
+        },
+        "meanSaturation": 0.3955
+      },
+      "delta": {
+        "mean": -0.03,
+        "std": -0.324,
+        "entropy": 0.0817,
+        "sharpness": 1806.269,
+        "localContrast": 2.118
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-blurred.png",
+      "tag": "размытие",
+      "method": "highboost",
+      "methodLabel": "highBoost",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 208.27,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.83,
+        "std": 48.799,
+        "min": 11,
+        "max": 255,
+        "p1": 60,
+        "p99": 249,
+        "median": 143,
+        "entropy": 7.4738,
+        "sharpness": 86.197,
+        "localContrast": 13.304,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.537,
+        "channelMeans": {
+          "r": 125.936,
+          "g": 155.027,
+          "b": 159.427
+        },
+        "meanSaturation": 0.3957
+      },
+      "result": {
+        "mean": 146.803,
+        "std": 50.646,
+        "min": 0,
+        "max": 255,
+        "p1": 50,
+        "p99": 252,
+        "median": 143,
+        "entropy": 7.5905,
+        "sharpness": 732.042,
+        "localContrast": 16.865,
+        "atMinPercent": 0.003,
+        "atMaxPercent": 0.466,
+        "channelClipPercent": 1.218,
+        "channelMeans": {
+          "r": 125.909,
+          "g": 155.001,
+          "b": 159.388
+        },
+        "meanSaturation": 0.3983
+      },
+      "delta": {
+        "mean": -0.027,
+        "std": 1.847,
+        "entropy": 0.1167,
+        "sharpness": 645.845,
+        "localContrast": 3.561
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-blurred.png",
+      "tag": "размытие",
+      "method": "sharpen3x3",
+      "methodLabel": "sharpen3x3",
+      "params": {
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 54.89,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.83,
+        "std": 48.799,
+        "min": 11,
+        "max": 255,
+        "p1": 60,
+        "p99": 249,
+        "median": 143,
+        "entropy": 7.4738,
+        "sharpness": 86.197,
+        "localContrast": 13.304,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.537,
+        "channelMeans": {
+          "r": 125.936,
+          "g": 155.027,
+          "b": 159.427
+        },
+        "meanSaturation": 0.3957
+      },
+      "result": {
+        "mean": 146.742,
+        "std": 50.592,
+        "min": 0,
+        "max": 255,
+        "p1": 48,
+        "p99": 254,
+        "median": 143,
+        "entropy": 7.6136,
+        "sharpness": 3651.652,
+        "localContrast": 19.412,
+        "atMinPercent": 0.017,
+        "atMaxPercent": 0.854,
+        "channelClipPercent": 1.887,
+        "channelMeans": {
+          "r": 125.861,
+          "g": 154.942,
+          "b": 159.287
+        },
+        "meanSaturation": 0.3981
+      },
+      "delta": {
+        "mean": -0.088,
+        "std": 1.793,
+        "entropy": 0.1398,
+        "sharpness": 3565.455,
+        "localContrast": 6.108
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-blurred.png",
+      "tag": "размытие",
+      "method": "highpass",
+      "methodLabel": "highPass",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amplify": 1.5
+      },
+      "elapsedMs": 199.9,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.83,
+        "std": 48.799,
+        "min": 11,
+        "max": 255,
+        "p1": 60,
+        "p99": 249,
+        "median": 143,
+        "entropy": 7.4738,
+        "sharpness": 86.197,
+        "localContrast": 13.304,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.537,
+        "channelMeans": {
+          "r": 125.936,
+          "g": 155.027,
+          "b": 159.427
+        },
+        "meanSaturation": 0.3957
+      },
+      "result": {
+        "mean": 128.002,
+        "std": 4.121,
+        "min": 99,
+        "max": 154,
+        "p1": 117,
+        "p99": 139,
+        "median": 128,
+        "entropy": 4.0493,
+        "sharpness": 184.409,
+        "localContrast": 3.733,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.002,
+          "g": 128.002,
+          "b": 128.002
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -18.828,
+        "std": -44.678,
+        "entropy": -3.4245,
+        "sharpness": 98.212,
+        "localContrast": -9.571
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-blurred.png",
+      "tag": "размытие",
+      "method": "linear-p1p99",
+      "methodLabel": "linearContrast p1/p99",
+      "params": {
+        "black": 60,
+        "white": 249,
+        "mode": "luma"
+      },
+      "elapsedMs": 17.93,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.83,
+        "std": 48.799,
+        "min": 11,
+        "max": 255,
+        "p1": 60,
+        "p99": 249,
+        "median": 143,
+        "entropy": 7.4738,
+        "sharpness": 86.197,
+        "localContrast": 13.304,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.537,
+        "channelMeans": {
+          "r": 125.936,
+          "g": 155.027,
+          "b": 159.427
+        },
+        "meanSaturation": 0.3957
+      },
+      "result": {
+        "mean": 117.913,
+        "std": 64.311,
+        "min": 0,
+        "max": 255,
+        "p1": 9,
+        "p99": 254,
+        "median": 112,
+        "entropy": 7.8062,
+        "sharpness": 152.088,
+        "localContrast": 17.417,
+        "atMinPercent": 0.165,
+        "atMaxPercent": 0.324,
+        "channelClipPercent": 6.034,
+        "channelMeans": {
+          "r": 97.929,
+          "g": 125.677,
+          "b": 130.352
+        },
+        "meanSaturation": 0.518
+      },
+      "delta": {
+        "mean": -28.917,
+        "std": 15.512,
+        "entropy": 0.3324,
+        "sharpness": 65.891,
+        "localContrast": 4.113
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-blurred.png",
+      "tag": "размытие",
+      "method": "auto-linear",
+      "methodLabel": "autoLinearContrast 0.5%",
+      "params": {
+        "clipPercent": 0.5,
+        "perChannel": true,
+        "mode": "rgb"
+      },
+      "elapsedMs": 7.66,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.83,
+        "std": 48.799,
+        "min": 11,
+        "max": 255,
+        "p1": 60,
+        "p99": 249,
+        "median": 143,
+        "entropy": 7.4738,
+        "sharpness": 86.197,
+        "localContrast": 13.304,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.537,
+        "channelMeans": {
+          "r": 125.936,
+          "g": 155.027,
+          "b": 159.427
+        },
+        "meanSaturation": 0.3957
+      },
+      "result": {
+        "mean": 132.937,
+        "std": 55.648,
+        "min": 0,
+        "max": 255,
+        "p1": 33,
+        "p99": 250,
+        "median": 128,
+        "entropy": 7.654,
+        "sharpness": 115.341,
+        "localContrast": 15.169,
+        "atMinPercent": 0.264,
+        "atMaxPercent": 0.135,
+        "channelClipPercent": 1.199,
+        "channelMeans": {
+          "r": 113.764,
+          "g": 139.932,
+          "b": 147.209
+        },
+        "meanSaturation": 0.4628
+      },
+      "delta": {
+        "mean": -13.893,
+        "std": 6.849,
+        "entropy": 0.1802,
+        "sharpness": 29.144,
+        "localContrast": 1.865
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-blurred.png",
+      "tag": "размытие",
+      "method": "equalize-rgb",
+      "methodLabel": "equalizeHistogram RGB",
+      "params": {
+        "mode": "rgb"
+      },
+      "elapsedMs": 6.95,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.83,
+        "std": 48.799,
+        "min": 11,
+        "max": 255,
+        "p1": 60,
+        "p99": 249,
+        "median": 143,
+        "entropy": 7.4738,
+        "sharpness": 86.197,
+        "localContrast": 13.304,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.537,
+        "channelMeans": {
+          "r": 125.936,
+          "g": 155.027,
+          "b": 159.427
+        },
+        "meanSaturation": 0.3957
+      },
+      "result": {
+        "mean": 128.289,
+        "std": 68.104,
+        "min": 0,
+        "max": 255,
+        "p1": 17,
+        "p99": 252,
+        "median": 126,
+        "entropy": 7.8874,
+        "sharpness": 307.57,
+        "localContrast": 18.869,
+        "atMinPercent": 0.151,
+        "atMaxPercent": 0.066,
+        "channelClipPercent": 0.728,
+        "channelMeans": {
+          "r": 128.185,
+          "g": 128.351,
+          "b": 128.238
+        },
+        "meanSaturation": 0.4544
+      },
+      "delta": {
+        "mean": -18.541,
+        "std": 19.305,
+        "entropy": 0.4136,
+        "sharpness": 221.373,
+        "localContrast": 5.565
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-blurred.png",
+      "tag": "размытие",
+      "method": "equalize-hsv",
+      "methodLabel": "equalizeHistogram HSV",
+      "params": {
+        "mode": "hsv"
+      },
+      "elapsedMs": 45.63,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.83,
+        "std": 48.799,
+        "min": 11,
+        "max": 255,
+        "p1": 60,
+        "p99": 249,
+        "median": 143,
+        "entropy": 7.4738,
+        "sharpness": 86.197,
+        "localContrast": 13.304,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.537,
+        "channelMeans": {
+          "r": 125.936,
+          "g": 155.027,
+          "b": 159.427
+        },
+        "meanSaturation": 0.3957
+      },
+      "result": {
+        "mean": 103.797,
+        "std": 67.464,
+        "min": 0,
+        "max": 255,
+        "p1": 2,
+        "p99": 247,
+        "median": 100,
+        "entropy": 7.8283,
+        "sharpness": 256.843,
+        "localContrast": 18.427,
+        "atMinPercent": 0.178,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.715,
+        "channelMeans": {
+          "r": 90.699,
+          "g": 108.043,
+          "b": 116.274
+        },
+        "meanSaturation": 0.3944
+      },
+      "delta": {
+        "mean": -43.033,
+        "std": 18.665,
+        "entropy": 0.3545,
+        "sharpness": 170.646,
+        "localContrast": 5.123
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-blurred.png",
+      "tag": "размытие",
+      "method": "equalize-gray",
+      "methodLabel": "equalizeHistogram gray",
+      "params": {
+        "mode": "gray"
+      },
+      "elapsedMs": 14.87,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.83,
+        "std": 48.799,
+        "min": 11,
+        "max": 255,
+        "p1": 60,
+        "p99": 249,
+        "median": 143,
+        "entropy": 7.4738,
+        "sharpness": 86.197,
+        "localContrast": 13.304,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.537,
+        "channelMeans": {
+          "r": 125.936,
+          "g": 155.027,
+          "b": 159.427
+        },
+        "meanSaturation": 0.3957
+      },
+      "result": {
+        "mean": 128.278,
+        "std": 73.54,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 253,
+        "median": 128,
+        "entropy": 7.3466,
+        "sharpness": 291.6,
+        "localContrast": 19.952,
+        "atMinPercent": 0.166,
+        "atMaxPercent": 0.277,
+        "channelClipPercent": 0.443,
+        "channelMeans": {
+          "r": 128.278,
+          "g": 128.278,
+          "b": 128.278
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -18.552,
+        "std": 24.741,
+        "entropy": -0.1272,
+        "sharpness": 205.403,
+        "localContrast": 6.648
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-blurred.png",
+      "tag": "размытие",
+      "method": "clahe",
+      "methodLabel": "CLAHE HSV 8×8",
+      "params": {
+        "tilesX": 8,
+        "tilesY": 8,
+        "clipLimit": 2,
+        "mode": "hsv"
+      },
+      "elapsedMs": 77.73,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.83,
+        "std": 48.799,
+        "min": 11,
+        "max": 255,
+        "p1": 60,
+        "p99": 249,
+        "median": 143,
+        "entropy": 7.4738,
+        "sharpness": 86.197,
+        "localContrast": 13.304,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.537,
+        "channelMeans": {
+          "r": 125.936,
+          "g": 155.027,
+          "b": 159.427
+        },
+        "meanSaturation": 0.3957
+      },
+      "result": {
+        "mean": 114.906,
+        "std": 62.344,
+        "min": 0,
+        "max": 255,
+        "p1": 10,
+        "p99": 247,
+        "median": 109,
+        "entropy": 7.8573,
+        "sharpness": 1032.234,
+        "localContrast": 24.558,
+        "atMinPercent": 0.007,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.549,
+        "channelMeans": {
+          "r": 100.809,
+          "g": 121.099,
+          "b": 119.995
+        },
+        "meanSaturation": 0.3955
+      },
+      "delta": {
+        "mean": -31.924,
+        "std": 13.545,
+        "entropy": 0.3835,
+        "sharpness": 946.037,
+        "localContrast": 11.254
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-noisy.png",
+      "tag": "шум",
+      "method": "unsharp",
+      "methodLabel": "unsharpMask",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 1.2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 205.92,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 145.638,
+        "std": 59.103,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.7758,
+        "sharpness": 8835.494,
+        "localContrast": 32.608,
+        "atMinPercent": 0.223,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.584,
+        "channelMeans": {
+          "r": 124.944,
+          "g": 153.803,
+          "b": 157.864
+        },
+        "meanSaturation": 0.4666
+      },
+      "result": {
+        "mean": 144.187,
+        "std": 68.742,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 255,
+        "median": 143,
+        "entropy": 7.7263,
+        "sharpness": 27444.333,
+        "localContrast": 48.435,
+        "atMinPercent": 1.895,
+        "atMaxPercent": 5.8,
+        "channelClipPercent": 15.503,
+        "channelMeans": {
+          "r": 123.922,
+          "g": 152.169,
+          "b": 156.231
+        },
+        "meanSaturation": 0.4617
+      },
+      "delta": {
+        "mean": -1.451,
+        "std": 9.639,
+        "entropy": -0.0495,
+        "sharpness": 18608.839,
+        "localContrast": 15.827
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-noisy.png",
+      "tag": "шум",
+      "method": "laplacian",
+      "methodLabel": "laplacianSharpen",
+      "params": {
+        "neighbors": 4,
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 72.84,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 145.638,
+        "std": 59.103,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.7758,
+        "sharpness": 8835.494,
+        "localContrast": 32.608,
+        "atMinPercent": 0.223,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.584,
+        "channelMeans": {
+          "r": 124.944,
+          "g": 153.803,
+          "b": 157.864
+        },
+        "meanSaturation": 0.4666
+      },
+      "result": {
+        "mean": 143.291,
+        "std": 71.728,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 255,
+        "median": 146,
+        "entropy": 7.7914,
+        "sharpness": 106044.874,
+        "localContrast": 58.637,
+        "atMinPercent": 1.926,
+        "atMaxPercent": 5.486,
+        "channelClipPercent": 18.913,
+        "channelMeans": {
+          "r": 124.263,
+          "g": 151.206,
+          "b": 152.431
+        },
+        "meanSaturation": 0.4493
+      },
+      "delta": {
+        "mean": -2.347,
+        "std": 12.625,
+        "entropy": 0.0156,
+        "sharpness": 97209.38,
+        "localContrast": 26.029
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-noisy.png",
+      "tag": "шум",
+      "method": "highboost",
+      "methodLabel": "highBoost",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 209.89,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 145.638,
+        "std": 59.103,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.7758,
+        "sharpness": 8835.494,
+        "localContrast": 32.608,
+        "atMinPercent": 0.223,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.584,
+        "channelMeans": {
+          "r": 124.944,
+          "g": 153.803,
+          "b": 157.864
+        },
+        "meanSaturation": 0.4666
+      },
+      "result": {
+        "mean": 143.288,
+        "std": 74.058,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 255,
+        "median": 144,
+        "entropy": 7.648,
+        "sharpness": 42743.086,
+        "localContrast": 57.075,
+        "atMinPercent": 3.241,
+        "atMaxPercent": 7.796,
+        "channelClipPercent": 20.472,
+        "channelMeans": {
+          "r": 123.619,
+          "g": 151.01,
+          "b": 155.102
+        },
+        "meanSaturation": 0.4538
+      },
+      "delta": {
+        "mean": -2.35,
+        "std": 14.955,
+        "entropy": -0.1278,
+        "sharpness": 33907.592,
+        "localContrast": 24.467
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-noisy.png",
+      "tag": "шум",
+      "method": "sharpen3x3",
+      "methodLabel": "sharpen3x3",
+      "params": {
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 62.04,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 145.638,
+        "std": 59.103,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.7758,
+        "sharpness": 8835.494,
+        "localContrast": 32.608,
+        "atMinPercent": 0.223,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.584,
+        "channelMeans": {
+          "r": 124.944,
+          "g": 153.803,
+          "b": 157.864
+        },
+        "meanSaturation": 0.4666
+      },
+      "result": {
+        "mean": 141.825,
+        "std": 85.208,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 255,
+        "median": 147,
+        "entropy": 7.4004,
+        "sharpness": 139201.568,
+        "localContrast": 75.882,
+        "atMinPercent": 6.019,
+        "atMaxPercent": 11.509,
+        "channelClipPercent": 31.081,
+        "channelMeans": {
+          "r": 125.159,
+          "g": 148.314,
+          "b": 152.111
+        },
+        "meanSaturation": 0.4267
+      },
+      "delta": {
+        "mean": -3.813,
+        "std": 26.105,
+        "entropy": -0.3754,
+        "sharpness": 130366.074,
+        "localContrast": 43.274
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-noisy.png",
+      "tag": "шум",
+      "method": "highpass",
+      "methodLabel": "highPass",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amplify": 1.5
+      },
+      "elapsedMs": 201.08,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 145.638,
+        "std": 59.103,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.7758,
+        "sharpness": 8835.494,
+        "localContrast": 32.608,
+        "atMinPercent": 0.223,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.584,
+        "channelMeans": {
+          "r": 124.944,
+          "g": 153.803,
+          "b": 157.864
+        },
+        "meanSaturation": 0.4666
+      },
+      "result": {
+        "mean": 128.29,
+        "std": 35.194,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 236,
+        "median": 129,
+        "entropy": 6.9841,
+        "sharpness": 16245.491,
+        "localContrast": 31.789,
+        "atMinPercent": 0.964,
+        "atMaxPercent": 0.374,
+        "channelClipPercent": 1.338,
+        "channelMeans": {
+          "r": 128.29,
+          "g": 128.29,
+          "b": 128.29
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -17.348,
+        "std": -23.909,
+        "entropy": -0.7917,
+        "sharpness": 7409.997,
+        "localContrast": -0.819
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-noisy.png",
+      "tag": "шум",
+      "method": "linear-p1p99",
+      "methodLabel": "linearContrast p1/p99",
+      "params": {
+        "black": 19,
+        "white": 254,
+        "mode": "luma"
+      },
+      "elapsedMs": 19.71,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 145.638,
+        "std": 59.103,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.7758,
+        "sharpness": 8835.494,
+        "localContrast": 32.608,
+        "atMinPercent": 0.223,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.584,
+        "channelMeans": {
+          "r": 124.944,
+          "g": 153.803,
+          "b": 157.864
+        },
+        "meanSaturation": 0.4666
+      },
+      "result": {
+        "mean": 137.711,
+        "std": 63.496,
+        "min": 0,
+        "max": 255,
+        "p1": 7,
+        "p99": 254,
+        "median": 133,
+        "entropy": 7.8584,
+        "sharpness": 9941.229,
+        "localContrast": 34.847,
+        "atMinPercent": 0.229,
+        "atMaxPercent": 0.98,
+        "channelClipPercent": 6.743,
+        "channelMeans": {
+          "r": 117.197,
+          "g": 145.783,
+          "b": 149.912
+        },
+        "meanSaturation": 0.4993
+      },
+      "delta": {
+        "mean": -7.927,
+        "std": 4.393,
+        "entropy": 0.0826,
+        "sharpness": 1105.735,
+        "localContrast": 2.239
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-noisy.png",
+      "tag": "шум",
+      "method": "auto-linear",
+      "methodLabel": "autoLinearContrast 0.5%",
+      "params": {
+        "clipPercent": 0.5,
+        "perChannel": true,
+        "mode": "rgb"
+      },
+      "elapsedMs": 7.31,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 145.638,
+        "std": 59.103,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.7758,
+        "sharpness": 8835.494,
+        "localContrast": 32.608,
+        "atMinPercent": 0.223,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.584,
+        "channelMeans": {
+          "r": 124.944,
+          "g": 153.803,
+          "b": 157.864
+        },
+        "meanSaturation": 0.4666
+      },
+      "result": {
+        "mean": 145.638,
+        "std": 59.103,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.7758,
+        "sharpness": 8835.494,
+        "localContrast": 32.608,
+        "atMinPercent": 0.223,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.584,
+        "channelMeans": {
+          "r": 124.944,
+          "g": 153.803,
+          "b": 157.864
+        },
+        "meanSaturation": 0.4666
+      },
+      "delta": {
+        "mean": 0,
+        "std": 0,
+        "entropy": 0,
+        "sharpness": 0,
+        "localContrast": 0
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-noisy.png",
+      "tag": "шум",
+      "method": "equalize-rgb",
+      "methodLabel": "equalizeHistogram RGB",
+      "params": {
+        "mode": "rgb"
+      },
+      "elapsedMs": 6.25,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 145.638,
+        "std": 59.103,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.7758,
+        "sharpness": 8835.494,
+        "localContrast": 32.608,
+        "atMinPercent": 0.223,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.584,
+        "channelMeans": {
+          "r": 124.944,
+          "g": 153.803,
+          "b": 157.864
+        },
+        "meanSaturation": 0.4666
+      },
+      "result": {
+        "mean": 127.062,
+        "std": 67.969,
+        "min": 0,
+        "max": 255,
+        "p1": 6,
+        "p99": 251,
+        "median": 123,
+        "entropy": 7.9433,
+        "sharpness": 12285.673,
+        "localContrast": 37.826,
+        "atMinPercent": 0.258,
+        "atMaxPercent": 0.764,
+        "channelClipPercent": 7.738,
+        "channelMeans": {
+          "r": 126.041,
+          "g": 127.479,
+          "b": 127.589
+        },
+        "meanSaturation": 0.5067
+      },
+      "delta": {
+        "mean": -18.576,
+        "std": 8.866,
+        "entropy": 0.1675,
+        "sharpness": 3450.179,
+        "localContrast": 5.218
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-noisy.png",
+      "tag": "шум",
+      "method": "equalize-hsv",
+      "methodLabel": "equalizeHistogram HSV",
+      "params": {
+        "mode": "hsv"
+      },
+      "elapsedMs": 50.56,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 145.638,
+        "std": 59.103,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.7758,
+        "sharpness": 8835.494,
+        "localContrast": 32.608,
+        "atMinPercent": 0.223,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.584,
+        "channelMeans": {
+          "r": 124.944,
+          "g": 153.803,
+          "b": 157.864
+        },
+        "meanSaturation": 0.4666
+      },
+      "result": {
+        "mean": 103.719,
+        "std": 71.99,
+        "min": 0,
+        "max": 255,
+        "p1": 1,
+        "p99": 254,
+        "median": 92,
+        "entropy": 7.87,
+        "sharpness": 13901.207,
+        "localContrast": 39.202,
+        "atMinPercent": 0.62,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.946,
+        "channelMeans": {
+          "r": 91.321,
+          "g": 108.026,
+          "b": 114.051
+        },
+        "meanSaturation": 0.465
+      },
+      "delta": {
+        "mean": -41.919,
+        "std": 12.887,
+        "entropy": 0.0942,
+        "sharpness": 5065.713,
+        "localContrast": 6.594
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-noisy.png",
+      "tag": "шум",
+      "method": "equalize-gray",
+      "methodLabel": "equalizeHistogram gray",
+      "params": {
+        "mode": "gray"
+      },
+      "elapsedMs": 15.1,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 145.638,
+        "std": 59.103,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.7758,
+        "sharpness": 8835.494,
+        "localContrast": 32.608,
+        "atMinPercent": 0.223,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.584,
+        "channelMeans": {
+          "r": 124.944,
+          "g": 153.803,
+          "b": 157.864
+        },
+        "meanSaturation": 0.4666
+      },
+      "result": {
+        "mean": 127.877,
+        "std": 73.801,
+        "min": 0,
+        "max": 255,
+        "p1": 2,
+        "p99": 253,
+        "median": 128,
+        "entropy": 7.5982,
+        "sharpness": 13787.756,
+        "localContrast": 40.479,
+        "atMinPercent": 0.396,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 1.279,
+        "channelMeans": {
+          "r": 127.877,
+          "g": 127.877,
+          "b": 127.877
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -17.761,
+        "std": 14.698,
+        "entropy": -0.1776,
+        "sharpness": 4952.262,
+        "localContrast": 7.871
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-noisy.png",
+      "tag": "шум",
+      "method": "clahe",
+      "methodLabel": "CLAHE HSV 8×8",
+      "params": {
+        "tilesX": 8,
+        "tilesY": 8,
+        "clipLimit": 2,
+        "mode": "hsv"
+      },
+      "elapsedMs": 86.78,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 145.638,
+        "std": 59.103,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.7758,
+        "sharpness": 8835.494,
+        "localContrast": 32.608,
+        "atMinPercent": 0.223,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.584,
+        "channelMeans": {
+          "r": 124.944,
+          "g": 153.803,
+          "b": 157.864
+        },
+        "meanSaturation": 0.4666
+      },
+      "result": {
+        "mean": 125.305,
+        "std": 67.836,
+        "min": 0,
+        "max": 255,
+        "p1": 7,
+        "p99": 254,
+        "median": 117,
+        "entropy": 7.9143,
+        "sharpness": 15975.523,
+        "localContrast": 42.261,
+        "atMinPercent": 0.234,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.609,
+        "channelMeans": {
+          "r": 108.782,
+          "g": 131.877,
+          "b": 134.803
+        },
+        "meanSaturation": 0.4666
+      },
+      "delta": {
+        "mean": -20.333,
+        "std": 8.733,
+        "entropy": 0.1385,
+        "sharpness": 7140.029,
+        "localContrast": 9.653
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-lowcontrast.png",
+      "tag": "низкий контраст",
+      "method": "unsharp",
+      "methodLabel": "unsharpMask",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 1.2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 185.66,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.241,
+        "std": 18.705,
+        "min": 88,
+        "max": 170,
+        "p1": 94,
+        "p99": 170,
+        "median": 134,
+        "entropy": 5.8363,
+        "sharpness": 292.122,
+        "localContrast": 7.732,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.489,
+          "g": 137.866,
+          "b": 139.257
+        },
+        "meanSaturation": 0.1591
+      },
+      "result": {
+        "mean": 135.242,
+        "std": 23.325,
+        "min": 28,
+        "max": 221,
+        "p1": 72,
+        "p99": 193,
+        "median": 134,
+        "entropy": 6.2451,
+        "sharpness": 1310.172,
+        "localContrast": 11.756,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.49,
+          "g": 137.867,
+          "b": 139.258
+        },
+        "meanSaturation": 0.1607
+      },
+      "delta": {
+        "mean": 0.001,
+        "std": 4.62,
+        "entropy": 0.4088,
+        "sharpness": 1018.05,
+        "localContrast": 4.024
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-lowcontrast.png",
+      "tag": "низкий контраст",
+      "method": "laplacian",
+      "methodLabel": "laplacianSharpen",
+      "params": {
+        "neighbors": 4,
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 67.06,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.241,
+        "std": 18.705,
+        "min": 88,
+        "max": 170,
+        "p1": 94,
+        "p99": 170,
+        "median": 134,
+        "entropy": 5.8363,
+        "sharpness": 292.122,
+        "localContrast": 7.732,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.489,
+          "g": 137.866,
+          "b": 139.257
+        },
+        "meanSaturation": 0.1591
+      },
+      "result": {
+        "mean": 135.24,
+        "std": 19.88,
+        "min": 0,
+        "max": 255,
+        "p1": 93,
+        "p99": 176,
+        "median": 134,
+        "entropy": 6.0532,
+        "sharpness": 2715.827,
+        "localContrast": 8.927,
+        "atMinPercent": 0.001,
+        "atMaxPercent": 0.012,
+        "channelClipPercent": 0.014,
+        "channelMeans": {
+          "r": 128.488,
+          "g": 137.865,
+          "b": 139.256
+        },
+        "meanSaturation": 0.1585
+      },
+      "delta": {
+        "mean": -0.001,
+        "std": 1.175,
+        "entropy": 0.2169,
+        "sharpness": 2423.705,
+        "localContrast": 1.195
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-lowcontrast.png",
+      "tag": "низкий контраст",
+      "method": "highboost",
+      "methodLabel": "highBoost",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 188.26,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.241,
+        "std": 18.705,
+        "min": 88,
+        "max": 170,
+        "p1": 94,
+        "p99": 170,
+        "median": 134,
+        "entropy": 5.8363,
+        "sharpness": 292.122,
+        "localContrast": 7.732,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.489,
+          "g": 137.866,
+          "b": 139.257
+        },
+        "meanSaturation": 0.1591
+      },
+      "result": {
+        "mean": 135.243,
+        "std": 27.174,
+        "min": 0,
+        "max": 255,
+        "p1": 52,
+        "p99": 211,
+        "median": 134,
+        "entropy": 6.4265,
+        "sharpness": 2396.647,
+        "localContrast": 14.667,
+        "atMinPercent": 0.006,
+        "atMaxPercent": 0.001,
+        "channelClipPercent": 0.006,
+        "channelMeans": {
+          "r": 128.492,
+          "g": 137.868,
+          "b": 139.259
+        },
+        "meanSaturation": 0.1628
+      },
+      "delta": {
+        "mean": 0.002,
+        "std": 8.469,
+        "entropy": 0.5902,
+        "sharpness": 2104.525,
+        "localContrast": 6.935
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-lowcontrast.png",
+      "tag": "низкий контраст",
+      "method": "sharpen3x3",
+      "methodLabel": "sharpen3x3",
+      "params": {
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 48.38,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.241,
+        "std": 18.705,
+        "min": 88,
+        "max": 170,
+        "p1": 94,
+        "p99": 170,
+        "median": 134,
+        "entropy": 5.8363,
+        "sharpness": 292.122,
+        "localContrast": 7.732,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.489,
+          "g": 137.866,
+          "b": 139.257
+        },
+        "meanSaturation": 0.1591
+      },
+      "result": {
+        "mean": 135.264,
+        "std": 29.458,
+        "min": 0,
+        "max": 255,
+        "p1": 37,
+        "p99": 238,
+        "median": 134,
+        "entropy": 6.4371,
+        "sharpness": 6462.723,
+        "localContrast": 16.334,
+        "atMinPercent": 0.108,
+        "atMaxPercent": 0.108,
+        "channelClipPercent": 0.508,
+        "channelMeans": {
+          "r": 128.532,
+          "g": 137.88,
+          "b": 139.261
+        },
+        "meanSaturation": 0.1649
+      },
+      "delta": {
+        "mean": 0.023,
+        "std": 10.753,
+        "entropy": 0.6008,
+        "sharpness": 6170.601,
+        "localContrast": 8.602
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-lowcontrast.png",
+      "tag": "низкий контраст",
+      "method": "highpass",
+      "methodLabel": "highPass",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amplify": 1.5
+      },
+      "elapsedMs": 186.94,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.241,
+        "std": 18.705,
+        "min": 88,
+        "max": 170,
+        "p1": 94,
+        "p99": 170,
+        "median": 134,
+        "entropy": 5.8363,
+        "sharpness": 292.122,
+        "localContrast": 7.732,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.489,
+          "g": 137.866,
+          "b": 139.257
+        },
+        "meanSaturation": 0.1591
+      },
+      "result": {
+        "mean": 128.017,
+        "std": 9.49,
+        "min": 42,
+        "max": 194,
+        "p1": 93,
+        "p99": 161,
+        "median": 128,
+        "entropy": 3.0992,
+        "sharpness": 575.415,
+        "localContrast": 5.863,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.017,
+          "g": 128.017,
+          "b": 128.017
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -7.224,
+        "std": -9.215,
+        "entropy": -2.7371,
+        "sharpness": 283.293,
+        "localContrast": -1.869
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-lowcontrast.png",
+      "tag": "низкий контраст",
+      "method": "linear-p1p99",
+      "methodLabel": "linearContrast p1/p99",
+      "params": {
+        "black": 94,
+        "white": 170,
+        "mode": "luma"
+      },
+      "elapsedMs": 10.62,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.241,
+        "std": 18.705,
+        "min": 88,
+        "max": 170,
+        "p1": 94,
+        "p99": 170,
+        "median": 134,
+        "entropy": 5.8363,
+        "sharpness": 292.122,
+        "localContrast": 7.732,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.489,
+          "g": 137.866,
+          "b": 139.257
+        },
+        "meanSaturation": 0.1591
+      },
+      "result": {
+        "mean": 138.33,
+        "std": 62.671,
+        "min": 0,
+        "max": 255,
+        "p1": 1,
+        "p99": 254,
+        "median": 133,
+        "entropy": 7.1097,
+        "sharpness": 3280.992,
+        "localContrast": 25.913,
+        "atMinPercent": 0.846,
+        "atMaxPercent": 0.972,
+        "channelClipPercent": 1.953,
+        "channelMeans": {
+          "r": 131.582,
+          "g": 140.952,
+          "b": 142.344
+        },
+        "meanSaturation": 0.1921
+      },
+      "delta": {
+        "mean": 3.089,
+        "std": 43.966,
+        "entropy": 1.2734,
+        "sharpness": 2988.87,
+        "localContrast": 18.181
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-lowcontrast.png",
+      "tag": "низкий контраст",
+      "method": "auto-linear",
+      "methodLabel": "autoLinearContrast 0.5%",
+      "params": {
+        "clipPercent": 0.5,
+        "perChannel": true,
+        "mode": "rgb"
+      },
+      "elapsedMs": 9.86,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.241,
+        "std": 18.705,
+        "min": 88,
+        "max": 170,
+        "p1": 94,
+        "p99": 170,
+        "median": 134,
+        "entropy": 5.8363,
+        "sharpness": 292.122,
+        "localContrast": 7.732,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.489,
+          "g": 137.866,
+          "b": 139.257
+        },
+        "meanSaturation": 0.1591
+      },
+      "result": {
+        "mean": 140.921,
+        "std": 61.341,
+        "min": 0,
+        "max": 255,
+        "p1": 5,
+        "p99": 254,
+        "median": 136,
+        "entropy": 7.1239,
+        "sharpness": 3132.586,
+        "localContrast": 25.352,
+        "atMinPercent": 0.029,
+        "atMaxPercent": 0.972,
+        "channelClipPercent": 2.627,
+        "channelMeans": {
+          "r": 121.135,
+          "g": 148.556,
+          "b": 153.2
+        },
+        "meanSaturation": 0.4559
+      },
+      "delta": {
+        "mean": 5.68,
+        "std": 42.636,
+        "entropy": 1.2876,
+        "sharpness": 2840.464,
+        "localContrast": 17.62
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-lowcontrast.png",
+      "tag": "низкий контраст",
+      "method": "equalize-rgb",
+      "methodLabel": "equalizeHistogram RGB",
+      "params": {
+        "mode": "rgb"
+      },
+      "elapsedMs": 9.05,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.241,
+        "std": 18.705,
+        "min": 88,
+        "max": 170,
+        "p1": 94,
+        "p99": 170,
+        "median": 134,
+        "entropy": 5.8363,
+        "sharpness": 292.122,
+        "localContrast": 7.732,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.489,
+          "g": 137.866,
+          "b": 139.257
+        },
+        "meanSaturation": 0.1591
+      },
+      "result": {
+        "mean": 130.512,
+        "std": 69.559,
+        "min": 0,
+        "max": 255,
+        "p1": 4,
+        "p99": 253,
+        "median": 132,
+        "entropy": 7.1399,
+        "sharpness": 3915.13,
+        "localContrast": 28.788,
+        "atMinPercent": 0.045,
+        "atMaxPercent": 0.966,
+        "channelClipPercent": 2.326,
+        "channelMeans": {
+          "r": 130.064,
+          "g": 130.709,
+          "b": 130.525
+        },
+        "meanSaturation": 0.4094
+      },
+      "delta": {
+        "mean": -4.729,
+        "std": 50.854,
+        "entropy": 1.3036,
+        "sharpness": 3623.008,
+        "localContrast": 21.056
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-lowcontrast.png",
+      "tag": "низкий контраст",
+      "method": "equalize-hsv",
+      "methodLabel": "equalizeHistogram HSV",
+      "params": {
+        "mode": "hsv"
+      },
+      "elapsedMs": 30.32,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.241,
+        "std": 18.705,
+        "min": 88,
+        "max": 170,
+        "p1": 94,
+        "p99": 170,
+        "median": 134,
+        "entropy": 5.8363,
+        "sharpness": 292.122,
+        "localContrast": 7.732,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.489,
+          "g": 137.866,
+          "b": 139.257
+        },
+        "meanSaturation": 0.1591
+      },
+      "result": {
+        "mean": 120.712,
+        "std": 72.411,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 255,
+        "median": 120,
+        "entropy": 7.0066,
+        "sharpness": 4151.562,
+        "localContrast": 29.256,
+        "atMinPercent": 0.195,
+        "atMaxPercent": 1.432,
+        "channelClipPercent": 2.267,
+        "channelMeans": {
+          "r": 115.583,
+          "g": 122.375,
+          "b": 125.411
+        },
+        "meanSaturation": 0.1584
+      },
+      "delta": {
+        "mean": -14.529,
+        "std": 53.706,
+        "entropy": 1.1703,
+        "sharpness": 3859.44,
+        "localContrast": 21.524
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-lowcontrast.png",
+      "tag": "низкий контраст",
+      "method": "equalize-gray",
+      "methodLabel": "equalizeHistogram gray",
+      "params": {
+        "mode": "gray"
+      },
+      "elapsedMs": 9.87,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.241,
+        "std": 18.705,
+        "min": 88,
+        "max": 170,
+        "p1": 94,
+        "p99": 170,
+        "median": 134,
+        "entropy": 5.8363,
+        "sharpness": 292.122,
+        "localContrast": 7.732,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.489,
+          "g": 137.866,
+          "b": 139.257
+        },
+        "meanSaturation": 0.1591
+      },
+      "result": {
+        "mean": 130.41,
+        "std": 73.852,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 255,
+        "median": 133,
+        "entropy": 5.7946,
+        "sharpness": 4413.877,
+        "localContrast": 30.418,
+        "atMinPercent": 0.168,
+        "atMaxPercent": 1.433,
+        "channelClipPercent": 1.601,
+        "channelMeans": {
+          "r": 130.41,
+          "g": 130.41,
+          "b": 130.41
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -4.831,
+        "std": 55.147,
+        "entropy": -0.0417,
+        "sharpness": 4121.755,
+        "localContrast": 22.686
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-lowcontrast.png",
+      "tag": "низкий контраст",
+      "method": "clahe",
+      "methodLabel": "CLAHE HSV 8×8",
+      "params": {
+        "tilesX": 8,
+        "tilesY": 8,
+        "clipLimit": 2,
+        "mode": "hsv"
+      },
+      "elapsedMs": 83.33,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.241,
+        "std": 18.705,
+        "min": 88,
+        "max": 170,
+        "p1": 94,
+        "p99": 170,
+        "median": 134,
+        "entropy": 5.8363,
+        "sharpness": 292.122,
+        "localContrast": 7.732,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.489,
+          "g": 137.866,
+          "b": 139.257
+        },
+        "meanSaturation": 0.1591
+      },
+      "result": {
+        "mean": 137.274,
+        "std": 67.717,
+        "min": 0,
+        "max": 255,
+        "p1": 13,
+        "p99": 255,
+        "median": 134,
+        "entropy": 7.7762,
+        "sharpness": 3443.645,
+        "localContrast": 30.45,
+        "atMinPercent": 0.073,
+        "atMaxPercent": 1.432,
+        "channelClipPercent": 2.151,
+        "channelMeans": {
+          "r": 131.712,
+          "g": 139.611,
+          "b": 139.83
+        },
+        "meanSaturation": 0.1589
+      },
+      "delta": {
+        "mean": 2.033,
+        "std": 49.012,
+        "entropy": 1.9399,
+        "sharpness": 3151.523,
+        "localContrast": 22.718
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-dark.png",
+      "tag": "тень",
+      "method": "unsharp",
+      "methodLabel": "unsharpMask",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 1.2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 184.58,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 52.282,
+        "std": 38.672,
+        "min": 0,
+        "max": 140,
+        "p1": 0,
+        "p99": 139,
+        "median": 41,
+        "entropy": 6.5284,
+        "sharpness": 1323.188,
+        "localContrast": 15.22,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.507,
+        "channelMeans": {
+          "r": 41.907,
+          "g": 55.434,
+          "b": 63.571
+        },
+        "meanSaturation": 0.6308
+      },
+      "result": {
+        "mean": 53.857,
+        "std": 45.492,
+        "min": 0,
+        "max": 248,
+        "p1": 0,
+        "p99": 188,
+        "median": 41,
+        "entropy": 6.7184,
+        "sharpness": 5008.024,
+        "localContrast": 20.964,
+        "atMinPercent": 5.176,
+        "atMaxPercent": 0,
+        "channelClipPercent": 8.647,
+        "channelMeans": {
+          "r": 43.59,
+          "g": 56.968,
+          "b": 65.099
+        },
+        "meanSaturation": 0.6127
+      },
+      "delta": {
+        "mean": 1.575,
+        "std": 6.82,
+        "entropy": 0.19,
+        "sharpness": 3684.836,
+        "localContrast": 5.744
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-dark.png",
+      "tag": "тень",
+      "method": "laplacian",
+      "methodLabel": "laplacianSharpen",
+      "params": {
+        "neighbors": 4,
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 68.47,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 52.282,
+        "std": 38.672,
+        "min": 0,
+        "max": 140,
+        "p1": 0,
+        "p99": 139,
+        "median": 41,
+        "entropy": 6.5284,
+        "sharpness": 1323.188,
+        "localContrast": 15.22,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.507,
+        "channelMeans": {
+          "r": 41.907,
+          "g": 55.434,
+          "b": 63.571
+        },
+        "meanSaturation": 0.6308
+      },
+      "result": {
+        "mean": 53.273,
+        "std": 40.256,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 176,
+        "median": 43,
+        "entropy": 6.687,
+        "sharpness": 11741.452,
+        "localContrast": 16.451,
+        "atMinPercent": 2.29,
+        "atMaxPercent": 0.03,
+        "channelClipPercent": 5.095,
+        "channelMeans": {
+          "r": 42.988,
+          "g": 56.3,
+          "b": 64.984
+        },
+        "meanSaturation": 0.6061
+      },
+      "delta": {
+        "mean": 0.991,
+        "std": 1.584,
+        "entropy": 0.1586,
+        "sharpness": 10418.264,
+        "localContrast": 1.231
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-dark.png",
+      "tag": "тень",
+      "method": "highboost",
+      "methodLabel": "highBoost",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 216.58,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 52.282,
+        "std": 38.672,
+        "min": 0,
+        "max": 140,
+        "p1": 0,
+        "p99": 139,
+        "median": 41,
+        "entropy": 6.5284,
+        "sharpness": 1323.188,
+        "localContrast": 15.22,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.507,
+        "channelMeans": {
+          "r": 41.907,
+          "g": 55.434,
+          "b": 63.571
+        },
+        "meanSaturation": 0.6308
+      },
+      "result": {
+        "mean": 55.38,
+        "std": 50.424,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 227,
+        "median": 41,
+        "entropy": 6.7283,
+        "sharpness": 7869.006,
+        "localContrast": 24.479,
+        "atMinPercent": 7.037,
+        "atMaxPercent": 0.241,
+        "channelClipPercent": 10.736,
+        "channelMeans": {
+          "r": 45.162,
+          "g": 58.467,
+          "b": 66.628
+        },
+        "meanSaturation": 0.5988
+      },
+      "delta": {
+        "mean": 3.098,
+        "std": 11.752,
+        "entropy": 0.1999,
+        "sharpness": 6545.818,
+        "localContrast": 9.259
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-dark.png",
+      "tag": "тень",
+      "method": "sharpen3x3",
+      "methodLabel": "sharpen3x3",
+      "params": {
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 49.56,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 52.282,
+        "std": 38.672,
+        "min": 0,
+        "max": 140,
+        "p1": 0,
+        "p99": 139,
+        "median": 41,
+        "entropy": 6.5284,
+        "sharpness": 1323.188,
+        "localContrast": 15.22,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.507,
+        "channelMeans": {
+          "r": 41.907,
+          "g": 55.434,
+          "b": 63.571
+        },
+        "meanSaturation": 0.6308
+      },
+      "result": {
+        "mean": 55.531,
+        "std": 51.049,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 255,
+        "median": 41,
+        "entropy": 6.6388,
+        "sharpness": 16011.341,
+        "localContrast": 25.642,
+        "atMinPercent": 6.976,
+        "atMaxPercent": 1.573,
+        "channelClipPercent": 11.498,
+        "channelMeans": {
+          "r": 45.303,
+          "g": 58.596,
+          "b": 66.9
+        },
+        "meanSaturation": 0.5904
+      },
+      "delta": {
+        "mean": 3.249,
+        "std": 12.377,
+        "entropy": 0.1104,
+        "sharpness": 14688.153,
+        "localContrast": 10.422
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-dark.png",
+      "tag": "тень",
+      "method": "highpass",
+      "methodLabel": "highPass",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amplify": 1.5
+      },
+      "elapsedMs": 213.13,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 52.282,
+        "std": 38.672,
+        "min": 0,
+        "max": 140,
+        "p1": 0,
+        "p99": 139,
+        "median": 41,
+        "entropy": 6.5284,
+        "sharpness": 1323.188,
+        "localContrast": 15.22,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.507,
+        "channelMeans": {
+          "r": 41.907,
+          "g": 55.434,
+          "b": 63.571
+        },
+        "meanSaturation": 0.6308
+      },
+      "result": {
+        "mean": 128.007,
+        "std": 19.397,
+        "min": 0,
+        "max": 255,
+        "p1": 63,
+        "p99": 202,
+        "median": 128,
+        "entropy": 3.6725,
+        "sharpness": 2643.562,
+        "localContrast": 11.499,
+        "atMinPercent": 0.008,
+        "atMaxPercent": 0.002,
+        "channelClipPercent": 0.01,
+        "channelMeans": {
+          "r": 128.007,
+          "g": 128.007,
+          "b": 128.007
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": 75.725,
+        "std": -19.275,
+        "entropy": -2.8559,
+        "sharpness": 1320.374,
+        "localContrast": -3.721
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-dark.png",
+      "tag": "тень",
+      "method": "linear-p1p99",
+      "methodLabel": "linearContrast p1/p99",
+      "params": {
+        "black": 0,
+        "white": 139,
+        "mode": "luma"
+      },
+      "elapsedMs": 10.63,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 52.282,
+        "std": 38.672,
+        "min": 0,
+        "max": 140,
+        "p1": 0,
+        "p99": 139,
+        "median": 41,
+        "entropy": 6.5284,
+        "sharpness": 1323.188,
+        "localContrast": 15.22,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.507,
+        "channelMeans": {
+          "r": 41.907,
+          "g": 55.434,
+          "b": 63.571
+        },
+        "meanSaturation": 0.6308
+      },
+      "result": {
+        "mean": 96.025,
+        "std": 70.969,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 255,
+        "median": 75,
+        "entropy": 7.161,
+        "sharpness": 4439.744,
+        "localContrast": 27.944,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 1.307,
+        "channelClipPercent": 2.203,
+        "channelMeans": {
+          "r": 85.65,
+          "g": 99.177,
+          "b": 107.307
+        },
+        "meanSaturation": 0.4347
+      },
+      "delta": {
+        "mean": 43.743,
+        "std": 32.297,
+        "entropy": 0.6326,
+        "sharpness": 3116.556,
+        "localContrast": 12.724
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-dark.png",
+      "tag": "тень",
+      "method": "auto-linear",
+      "methodLabel": "autoLinearContrast 0.5%",
+      "params": {
+        "clipPercent": 0.5,
+        "perChannel": true,
+        "mode": "rgb"
+      },
+      "elapsedMs": 9.72,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 52.282,
+        "std": 38.672,
+        "min": 0,
+        "max": 140,
+        "p1": 0,
+        "p99": 139,
+        "median": 41,
+        "entropy": 6.5284,
+        "sharpness": 1323.188,
+        "localContrast": 15.22,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.507,
+        "channelMeans": {
+          "r": 41.907,
+          "g": 55.434,
+          "b": 63.571
+        },
+        "meanSaturation": 0.6308
+      },
+      "result": {
+        "mean": 95.314,
+        "std": 70.511,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 253,
+        "median": 75,
+        "entropy": 7.1693,
+        "sharpness": 4398.537,
+        "localContrast": 27.727,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0.441,
+        "channelClipPercent": 2.828,
+        "channelMeans": {
+          "r": 76.319,
+          "g": 100.964,
+          "b": 115.779
+        },
+        "meanSaturation": 0.6306
+      },
+      "delta": {
+        "mean": 43.032,
+        "std": 31.839,
+        "entropy": 0.6409,
+        "sharpness": 3075.349,
+        "localContrast": 12.507
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-dark.png",
+      "tag": "тень",
+      "method": "equalize-rgb",
+      "methodLabel": "equalizeHistogram RGB",
+      "params": {
+        "mode": "rgb"
+      },
+      "elapsedMs": 8.88,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 52.282,
+        "std": 38.672,
+        "min": 0,
+        "max": 140,
+        "p1": 0,
+        "p99": 139,
+        "median": 41,
+        "entropy": 6.5284,
+        "sharpness": 1323.188,
+        "localContrast": 15.22,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.507,
+        "channelMeans": {
+          "r": 41.907,
+          "g": 55.434,
+          "b": 63.571
+        },
+        "meanSaturation": 0.6308
+      },
+      "result": {
+        "mean": 127.803,
+        "std": 69.579,
+        "min": 0,
+        "max": 255,
+        "p1": 1,
+        "p99": 252,
+        "median": 129,
+        "entropy": 7.3336,
+        "sharpness": 3957.228,
+        "localContrast": 28.892,
+        "atMinPercent": 0.895,
+        "atMaxPercent": 0.44,
+        "channelClipPercent": 2.828,
+        "channelMeans": {
+          "r": 127.653,
+          "g": 127.837,
+          "b": 128.264
+        },
+        "meanSaturation": 0.4129
+      },
+      "delta": {
+        "mean": 75.521,
+        "std": 30.907,
+        "entropy": 0.8052,
+        "sharpness": 2634.04,
+        "localContrast": 13.672
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-dark.png",
+      "tag": "тень",
+      "method": "equalize-hsv",
+      "methodLabel": "equalizeHistogram HSV",
+      "params": {
+        "mode": "hsv"
+      },
+      "elapsedMs": 31.06,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 52.282,
+        "std": 38.672,
+        "min": 0,
+        "max": 140,
+        "p1": 0,
+        "p99": 139,
+        "median": 41,
+        "entropy": 6.5284,
+        "sharpness": 1323.188,
+        "localContrast": 15.22,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.507,
+        "channelMeans": {
+          "r": 41.907,
+          "g": 55.434,
+          "b": 63.571
+        },
+        "meanSaturation": 0.6308
+      },
+      "result": {
+        "mean": 88.279,
+        "std": 70.969,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 253,
+        "median": 68,
+        "entropy": 7.0808,
+        "sharpness": 4479.525,
+        "localContrast": 27.983,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0.441,
+        "channelClipPercent": 2.828,
+        "channelMeans": {
+          "r": 71.603,
+          "g": 92.966,
+          "b": 107.62
+        },
+        "meanSaturation": 0.6299
+      },
+      "delta": {
+        "mean": 35.997,
+        "std": 32.297,
+        "entropy": 0.5524,
+        "sharpness": 3156.337,
+        "localContrast": 12.763
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-dark.png",
+      "tag": "тень",
+      "method": "equalize-gray",
+      "methodLabel": "equalizeHistogram gray",
+      "params": {
+        "mode": "gray"
+      },
+      "elapsedMs": 10.1,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 52.282,
+        "std": 38.672,
+        "min": 0,
+        "max": 140,
+        "p1": 0,
+        "p99": 139,
+        "median": 41,
+        "entropy": 6.5284,
+        "sharpness": 1323.188,
+        "localContrast": 15.22,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.507,
+        "channelMeans": {
+          "r": 41.907,
+          "g": 55.434,
+          "b": 63.571
+        },
+        "meanSaturation": 0.6308
+      },
+      "result": {
+        "mean": 128.3,
+        "std": 74.017,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 254,
+        "median": 127,
+        "entropy": 6.4085,
+        "sharpness": 4467.166,
+        "localContrast": 30.913,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0.504,
+        "channelClipPercent": 1.534,
+        "channelMeans": {
+          "r": 128.3,
+          "g": 128.3,
+          "b": 128.3
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": 76.018,
+        "std": 35.345,
+        "entropy": -0.1199,
+        "sharpness": 3143.978,
+        "localContrast": 15.693
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-dark.png",
+      "tag": "тень",
+      "method": "clahe",
+      "methodLabel": "CLAHE HSV 8×8",
+      "params": {
+        "tilesX": 8,
+        "tilesY": 8,
+        "clipLimit": 2,
+        "mode": "hsv"
+      },
+      "elapsedMs": 51.74,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 52.282,
+        "std": 38.672,
+        "min": 0,
+        "max": 140,
+        "p1": 0,
+        "p99": 139,
+        "median": 41,
+        "entropy": 6.5284,
+        "sharpness": 1323.188,
+        "localContrast": 15.22,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.507,
+        "channelMeans": {
+          "r": 41.907,
+          "g": 55.434,
+          "b": 63.571
+        },
+        "meanSaturation": 0.6308
+      },
+      "result": {
+        "mean": 91.057,
+        "std": 71.591,
+        "min": 0,
+        "max": 255,
+        "p1": 1,
+        "p99": 253,
+        "median": 71,
+        "entropy": 7.616,
+        "sharpness": 4567.951,
+        "localContrast": 30.188,
+        "atMinPercent": 0.947,
+        "atMaxPercent": 0.441,
+        "channelClipPercent": 3.094,
+        "channelMeans": {
+          "r": 74.251,
+          "g": 97.379,
+          "b": 102.41
+        },
+        "meanSaturation": 0.6305
+      },
+      "delta": {
+        "mean": 38.775,
+        "std": 32.919,
+        "entropy": 1.0876,
+        "sharpness": 3244.763,
+        "localContrast": 14.968
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-overexposed.png",
+      "tag": "пересвет",
+      "method": "unsharp",
+      "methodLabel": "unsharpMask",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 1.2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 167.13,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 202.121,
+        "std": 33.389,
+        "min": 115,
+        "max": 255,
+        "p1": 126,
+        "p99": 255,
+        "median": 200,
+        "entropy": 6.1772,
+        "sharpness": 949.452,
+        "localContrast": 13.812,
+        "atMinPercent": 0,
+        "atMaxPercent": 13.19,
+        "channelClipPercent": 16.279,
+        "channelMeans": {
+          "r": 189.691,
+          "g": 207.09,
+          "b": 209.36
+        },
+        "meanSaturation": 0.1908
+      },
+      "result": {
+        "mean": 200.316,
+        "std": 38.292,
+        "min": 6,
+        "max": 255,
+        "p1": 84,
+        "p99": 255,
+        "median": 201,
+        "entropy": 6.3381,
+        "sharpness": 3188.816,
+        "localContrast": 18.904,
+        "atMinPercent": 0,
+        "atMaxPercent": 14.748,
+        "channelClipPercent": 18.208,
+        "channelMeans": {
+          "r": 187.863,
+          "g": 205.288,
+          "b": 207.623
+        },
+        "meanSaturation": 0.1922
+      },
+      "delta": {
+        "mean": -1.805,
+        "std": 4.903,
+        "entropy": 0.1609,
+        "sharpness": 2239.364,
+        "localContrast": 5.092
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-overexposed.png",
+      "tag": "пересвет",
+      "method": "laplacian",
+      "methodLabel": "laplacianSharpen",
+      "params": {
+        "neighbors": 4,
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 56.72,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 202.121,
+        "std": 33.389,
+        "min": 115,
+        "max": 255,
+        "p1": 126,
+        "p99": 255,
+        "median": 200,
+        "entropy": 6.1772,
+        "sharpness": 949.452,
+        "localContrast": 13.812,
+        "atMinPercent": 0,
+        "atMaxPercent": 13.19,
+        "channelClipPercent": 16.279,
+        "channelMeans": {
+          "r": 189.691,
+          "g": 207.09,
+          "b": 209.36
+        },
+        "meanSaturation": 0.1908
+      },
+      "result": {
+        "mean": 201.352,
+        "std": 33.954,
+        "min": 0,
+        "max": 255,
+        "p1": 123,
+        "p99": 255,
+        "median": 201,
+        "entropy": 6.4206,
+        "sharpness": 7277.859,
+        "localContrast": 15.048,
+        "atMinPercent": 0.005,
+        "atMaxPercent": 11.102,
+        "channelClipPercent": 14.269,
+        "channelMeans": {
+          "r": 188.875,
+          "g": 206.381,
+          "b": 208.39
+        },
+        "meanSaturation": 0.1874
+      },
+      "delta": {
+        "mean": -0.769,
+        "std": 0.565,
+        "entropy": 0.2434,
+        "sharpness": 6328.407,
+        "localContrast": 1.236
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-overexposed.png",
+      "tag": "пересвет",
+      "method": "highboost",
+      "methodLabel": "highBoost",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 164.34,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 202.121,
+        "std": 33.389,
+        "min": 115,
+        "max": 255,
+        "p1": 126,
+        "p99": 255,
+        "median": 200,
+        "entropy": 6.1772,
+        "sharpness": 949.452,
+        "localContrast": 13.812,
+        "atMinPercent": 0,
+        "atMaxPercent": 13.19,
+        "channelClipPercent": 16.279,
+        "channelMeans": {
+          "r": 189.691,
+          "g": 207.09,
+          "b": 209.36
+        },
+        "meanSaturation": 0.1908
+      },
+      "result": {
+        "mean": 198.979,
+        "std": 42.306,
+        "min": 0,
+        "max": 255,
+        "p1": 51,
+        "p99": 255,
+        "median": 201,
+        "entropy": 6.4021,
+        "sharpness": 5240.385,
+        "localContrast": 22.356,
+        "atMinPercent": 0.052,
+        "atMaxPercent": 15.414,
+        "channelClipPercent": 18.977,
+        "channelMeans": {
+          "r": 186.557,
+          "g": 203.926,
+          "b": 206.314
+        },
+        "meanSaturation": 0.1953
+      },
+      "delta": {
+        "mean": -3.142,
+        "std": 8.917,
+        "entropy": 0.2249,
+        "sharpness": 4290.933,
+        "localContrast": 8.544
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-overexposed.png",
+      "tag": "пересвет",
+      "method": "sharpen3x3",
+      "methodLabel": "sharpen3x3",
+      "params": {
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 51.17,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 202.121,
+        "std": 33.389,
+        "min": 115,
+        "max": 255,
+        "p1": 126,
+        "p99": 255,
+        "median": 200,
+        "entropy": 6.1772,
+        "sharpness": 949.452,
+        "localContrast": 13.812,
+        "atMinPercent": 0,
+        "atMaxPercent": 13.19,
+        "channelClipPercent": 16.279,
+        "channelMeans": {
+          "r": 189.691,
+          "g": 207.09,
+          "b": 209.36
+        },
+        "meanSaturation": 0.1908
+      },
+      "result": {
+        "mean": 198.884,
+        "std": 43.973,
+        "min": 0,
+        "max": 255,
+        "p1": 20,
+        "p99": 255,
+        "median": 201,
+        "entropy": 6.4129,
+        "sharpness": 9430.611,
+        "localContrast": 24.173,
+        "atMinPercent": 0.505,
+        "atMaxPercent": 15.149,
+        "channelClipPercent": 19.163,
+        "channelMeans": {
+          "r": 186.453,
+          "g": 203.845,
+          "b": 206.192
+        },
+        "meanSaturation": 0.1936
+      },
+      "delta": {
+        "mean": -3.237,
+        "std": 10.584,
+        "entropy": 0.2357,
+        "sharpness": 8481.159,
+        "localContrast": 10.361
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-overexposed.png",
+      "tag": "пересвет",
+      "method": "highpass",
+      "methodLabel": "highPass",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amplify": 1.5
+      },
+      "elapsedMs": 162.46,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 202.121,
+        "std": 33.389,
+        "min": 115,
+        "max": 255,
+        "p1": 126,
+        "p99": 255,
+        "median": 200,
+        "entropy": 6.1772,
+        "sharpness": 949.452,
+        "localContrast": 13.812,
+        "atMinPercent": 0,
+        "atMaxPercent": 13.19,
+        "channelClipPercent": 16.279,
+        "channelMeans": {
+          "r": 189.691,
+          "g": 207.09,
+          "b": 209.36
+        },
+        "meanSaturation": 0.1908
+      },
+      "result": {
+        "mean": 128.009,
+        "std": 16.772,
+        "min": 0,
+        "max": 251,
+        "p1": 66,
+        "p99": 185,
+        "median": 128,
+        "entropy": 3.61,
+        "sharpness": 1886.765,
+        "localContrast": 10.475,
+        "atMinPercent": 0.007,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0.007,
+        "channelMeans": {
+          "r": 128.009,
+          "g": 128.009,
+          "b": 128.009
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -74.112,
+        "std": -16.617,
+        "entropy": -2.5672,
+        "sharpness": 937.313,
+        "localContrast": -3.337
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-overexposed.png",
+      "tag": "пересвет",
+      "method": "linear-p1p99",
+      "methodLabel": "linearContrast p1/p99",
+      "params": {
+        "black": 126,
+        "white": 255,
+        "mode": "luma"
+      },
+      "elapsedMs": 10.64,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 202.121,
+        "std": 33.389,
+        "min": 115,
+        "max": 255,
+        "p1": 126,
+        "p99": 255,
+        "median": 200,
+        "entropy": 6.1772,
+        "sharpness": 949.452,
+        "localContrast": 13.812,
+        "atMinPercent": 0,
+        "atMaxPercent": 13.19,
+        "channelClipPercent": 16.279,
+        "channelMeans": {
+          "r": 189.691,
+          "g": 207.09,
+          "b": 209.36
+        },
+        "meanSaturation": 0.1908
+      },
+      "result": {
+        "mean": 150.58,
+        "std": 65.88,
+        "min": 0,
+        "max": 255,
+        "p1": 2,
+        "p99": 255,
+        "median": 147,
+        "entropy": 6.8397,
+        "sharpness": 3694.178,
+        "localContrast": 27.261,
+        "atMinPercent": 0.829,
+        "atMaxPercent": 12.724,
+        "channelClipPercent": 13.768,
+        "channelMeans": {
+          "r": 138.16,
+          "g": 155.547,
+          "b": 157.816
+        },
+        "meanSaturation": 0.2881
+      },
+      "delta": {
+        "mean": -51.541,
+        "std": 32.491,
+        "entropy": 0.6625,
+        "sharpness": 2744.726,
+        "localContrast": 13.449
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-overexposed.png",
+      "tag": "пересвет",
+      "method": "auto-linear",
+      "methodLabel": "autoLinearContrast 0.5%",
+      "params": {
+        "clipPercent": 0.5,
+        "perChannel": true,
+        "mode": "rgb"
+      },
+      "elapsedMs": 9.74,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 202.121,
+        "std": 33.389,
+        "min": 115,
+        "max": 255,
+        "p1": 126,
+        "p99": 255,
+        "median": 200,
+        "entropy": 6.1772,
+        "sharpness": 949.452,
+        "localContrast": 13.812,
+        "atMinPercent": 0,
+        "atMaxPercent": 13.19,
+        "channelClipPercent": 16.279,
+        "channelMeans": {
+          "r": 189.691,
+          "g": 207.09,
+          "b": 209.36
+        },
+        "meanSaturation": 0.1908
+      },
+      "result": {
+        "mean": 152.822,
+        "std": 64.572,
+        "min": 0,
+        "max": 255,
+        "p1": 5,
+        "p99": 255,
+        "median": 149,
+        "entropy": 6.8435,
+        "sharpness": 3544.344,
+        "localContrast": 26.718,
+        "atMinPercent": 0.028,
+        "atMaxPercent": 12.724,
+        "channelClipPercent": 16.827,
+        "channelMeans": {
+          "r": 131.662,
+          "g": 161.085,
+          "b": 165.485
+        },
+        "meanSaturation": 0.4505
+      },
+      "delta": {
+        "mean": -49.299,
+        "std": 31.183,
+        "entropy": 0.6663,
+        "sharpness": 2594.892,
+        "localContrast": 12.906
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-overexposed.png",
+      "tag": "пересвет",
+      "method": "equalize-rgb",
+      "methodLabel": "equalizeHistogram RGB",
+      "params": {
+        "mode": "rgb"
+      },
+      "elapsedMs": 9.08,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 202.121,
+        "std": 33.389,
+        "min": 115,
+        "max": 255,
+        "p1": 126,
+        "p99": 255,
+        "median": 200,
+        "entropy": 6.1772,
+        "sharpness": 949.452,
+        "localContrast": 13.812,
+        "atMinPercent": 0,
+        "atMaxPercent": 13.19,
+        "channelClipPercent": 16.279,
+        "channelMeans": {
+          "r": 189.691,
+          "g": 207.09,
+          "b": 209.36
+        },
+        "meanSaturation": 0.1908
+      },
+      "result": {
+        "mean": 132.045,
+        "std": 73.3,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 255,
+        "median": 131,
+        "entropy": 6.806,
+        "sharpness": 4394.263,
+        "localContrast": 30.006,
+        "atMinPercent": 0.064,
+        "atMaxPercent": 12.545,
+        "channelClipPercent": 16.544,
+        "channelMeans": {
+          "r": 131.727,
+          "g": 131.841,
+          "b": 133.678
+        },
+        "meanSaturation": 0.413
+      },
+      "delta": {
+        "mean": -70.076,
+        "std": 39.911,
+        "entropy": 0.6288,
+        "sharpness": 3444.811,
+        "localContrast": 16.194
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-overexposed.png",
+      "tag": "пересвет",
+      "method": "equalize-hsv",
+      "methodLabel": "equalizeHistogram HSV",
+      "params": {
+        "mode": "hsv"
+      },
+      "elapsedMs": 30.22,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 202.121,
+        "std": 33.389,
+        "min": 115,
+        "max": 255,
+        "p1": 126,
+        "p99": 255,
+        "median": 200,
+        "entropy": 6.1772,
+        "sharpness": 949.452,
+        "localContrast": 13.812,
+        "atMinPercent": 0,
+        "atMaxPercent": 13.19,
+        "channelClipPercent": 16.279,
+        "channelMeans": {
+          "r": 189.691,
+          "g": 207.09,
+          "b": 209.36
+        },
+        "meanSaturation": 0.1908
+      },
+      "result": {
+        "mean": 123.129,
+        "std": 79.765,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 255,
+        "median": 115,
+        "entropy": 6.6568,
+        "sharpness": 5171.656,
+        "localContrast": 31.728,
+        "atMinPercent": 0.195,
+        "atMaxPercent": 13.19,
+        "channelClipPercent": 16.474,
+        "channelMeans": {
+          "r": 116.981,
+          "g": 125.305,
+          "b": 128.613
+        },
+        "meanSaturation": 0.1908
+      },
+      "delta": {
+        "mean": -78.992,
+        "std": 46.376,
+        "entropy": 0.4796,
+        "sharpness": 4222.204,
+        "localContrast": 17.916
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-overexposed.png",
+      "tag": "пересвет",
+      "method": "equalize-gray",
+      "methodLabel": "equalizeHistogram gray",
+      "params": {
+        "mode": "gray"
+      },
+      "elapsedMs": 10.04,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 202.121,
+        "std": 33.389,
+        "min": 115,
+        "max": 255,
+        "p1": 126,
+        "p99": 255,
+        "median": 200,
+        "entropy": 6.1772,
+        "sharpness": 949.452,
+        "localContrast": 13.812,
+        "atMinPercent": 0,
+        "atMaxPercent": 13.19,
+        "channelClipPercent": 16.279,
+        "channelMeans": {
+          "r": 189.691,
+          "g": 207.09,
+          "b": 209.36
+        },
+        "meanSaturation": 0.1908
+      },
+      "result": {
+        "mean": 131.344,
+        "std": 76.676,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 255,
+        "median": 129,
+        "entropy": 6.0814,
+        "sharpness": 4756.744,
+        "localContrast": 31.002,
+        "atMinPercent": 0.189,
+        "atMaxPercent": 13.19,
+        "channelClipPercent": 13.379,
+        "channelMeans": {
+          "r": 131.344,
+          "g": 131.344,
+          "b": 131.344
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -70.777,
+        "std": 43.287,
+        "entropy": -0.0958,
+        "sharpness": 3807.292,
+        "localContrast": 17.19
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-overexposed.png",
+      "tag": "пересвет",
+      "method": "clahe",
+      "methodLabel": "CLAHE HSV 8×8",
+      "params": {
+        "tilesX": 8,
+        "tilesY": 8,
+        "clipLimit": 2,
+        "mode": "hsv"
+      },
+      "elapsedMs": 55,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 202.121,
+        "std": 33.389,
+        "min": 115,
+        "max": 255,
+        "p1": 126,
+        "p99": 255,
+        "median": 200,
+        "entropy": 6.1772,
+        "sharpness": 949.452,
+        "localContrast": 13.812,
+        "atMinPercent": 0,
+        "atMaxPercent": 13.19,
+        "channelClipPercent": 16.279,
+        "channelMeans": {
+          "r": 189.691,
+          "g": 207.09,
+          "b": 209.36
+        },
+        "meanSaturation": 0.1908
+      },
+      "result": {
+        "mean": 150.229,
+        "std": 71.073,
+        "min": 0,
+        "max": 255,
+        "p1": 15,
+        "p99": 255,
+        "median": 146,
+        "entropy": 7.3094,
+        "sharpness": 3884.064,
+        "localContrast": 31.715,
+        "atMinPercent": 0.067,
+        "atMaxPercent": 13.19,
+        "channelClipPercent": 16.345,
+        "channelMeans": {
+          "r": 142.47,
+          "g": 153.397,
+          "b": 154.14
+        },
+        "meanSaturation": 0.1905
+      },
+      "delta": {
+        "mean": -51.892,
+        "std": 37.684,
+        "entropy": 1.1322,
+        "sharpness": 2934.612,
+        "localContrast": 17.903
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-mixed.png",
+      "tag": "смешанное",
+      "method": "unsharp",
+      "methodLabel": "unsharpMask",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 1.2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 181.58,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.722,
+        "std": 17.788,
+        "min": 67,
+        "max": 204,
+        "p1": 98,
+        "p99": 177,
+        "median": 135,
+        "entropy": 6.1905,
+        "sharpness": 1759.014,
+        "localContrast": 11.085,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 129.502,
+          "g": 138.157,
+          "b": 139.494
+        },
+        "meanSaturation": 0.2077
+      },
+      "result": {
+        "mean": 135.722,
+        "std": 25.229,
+        "min": 30,
+        "max": 251,
+        "p1": 79,
+        "p99": 195,
+        "median": 135,
+        "entropy": 6.7031,
+        "sharpness": 8458.542,
+        "localContrast": 21.024,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 129.503,
+          "g": 138.157,
+          "b": 139.494
+        },
+        "meanSaturation": 0.2101
+      },
+      "delta": {
+        "mean": 0,
+        "std": 7.441,
+        "entropy": 0.5126,
+        "sharpness": 6699.528,
+        "localContrast": 9.939
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-mixed.png",
+      "tag": "смешанное",
+      "method": "laplacian",
+      "methodLabel": "laplacianSharpen",
+      "params": {
+        "neighbors": 4,
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 63.52,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.722,
+        "std": 17.788,
+        "min": 67,
+        "max": 204,
+        "p1": 98,
+        "p99": 177,
+        "median": 135,
+        "entropy": 6.1905,
+        "sharpness": 1759.014,
+        "localContrast": 11.085,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 129.502,
+          "g": 138.157,
+          "b": 139.494
+        },
+        "meanSaturation": 0.2077
+      },
+      "result": {
+        "mean": 135.711,
+        "std": 36.797,
+        "min": 0,
+        "max": 255,
+        "p1": 50,
+        "p99": 221,
+        "median": 136,
+        "entropy": 7.2468,
+        "sharpness": 41297.503,
+        "localContrast": 34.184,
+        "atMinPercent": 0.003,
+        "atMaxPercent": 0.029,
+        "channelClipPercent": 0.378,
+        "channelMeans": {
+          "r": 129.496,
+          "g": 138.153,
+          "b": 139.432
+        },
+        "meanSaturation": 0.2229
+      },
+      "delta": {
+        "mean": -0.011,
+        "std": 19.009,
+        "entropy": 1.0563,
+        "sharpness": 39538.489,
+        "localContrast": 23.099
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-mixed.png",
+      "tag": "смешанное",
+      "method": "highboost",
+      "methodLabel": "highBoost",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 181.73,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.722,
+        "std": 17.788,
+        "min": 67,
+        "max": 204,
+        "p1": 98,
+        "p99": 177,
+        "median": 135,
+        "entropy": 6.1905,
+        "sharpness": 1759.014,
+        "localContrast": 11.085,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 129.502,
+          "g": 138.157,
+          "b": 139.494
+        },
+        "meanSaturation": 0.2077
+      },
+      "result": {
+        "mean": 135.721,
+        "std": 31.22,
+        "min": 6,
+        "max": 255,
+        "p1": 64,
+        "p99": 209,
+        "median": 135,
+        "entropy": 7.0109,
+        "sharpness": 15699.804,
+        "localContrast": 27.886,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.001,
+        "channelClipPercent": 0.017,
+        "channelMeans": {
+          "r": 129.503,
+          "g": 138.155,
+          "b": 139.495
+        },
+        "meanSaturation": 0.2132
+      },
+      "delta": {
+        "mean": -0.001,
+        "std": 13.432,
+        "entropy": 0.8204,
+        "sharpness": 13940.79,
+        "localContrast": 16.801
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-mixed.png",
+      "tag": "смешанное",
+      "method": "sharpen3x3",
+      "methodLabel": "sharpen3x3",
+      "params": {
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 57.53,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.722,
+        "std": 17.788,
+        "min": 67,
+        "max": 204,
+        "p1": 98,
+        "p99": 177,
+        "median": 135,
+        "entropy": 6.1905,
+        "sharpness": 1759.014,
+        "localContrast": 11.085,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 129.502,
+          "g": 138.157,
+          "b": 139.494
+        },
+        "meanSaturation": 0.2077
+      },
+      "result": {
+        "mean": 135.527,
+        "std": 51.778,
+        "min": 0,
+        "max": 255,
+        "p1": 14,
+        "p99": 251,
+        "median": 136,
+        "entropy": 7.7011,
+        "sharpness": 77536.905,
+        "localContrast": 49.933,
+        "atMinPercent": 0.174,
+        "atMaxPercent": 0.529,
+        "channelClipPercent": 1.879,
+        "channelMeans": {
+          "r": 129.438,
+          "g": 137.884,
+          "b": 139.357
+        },
+        "meanSaturation": 0.2341
+      },
+      "delta": {
+        "mean": -0.195,
+        "std": 33.99,
+        "entropy": 1.5106,
+        "sharpness": 75777.891,
+        "localContrast": 38.848
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "detail-mixed.png",
+      "tag": "смешанное",
+      "method": "highpass",
+      "methodLabel": "highPass",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amplify": 1.5
+      },
+      "elapsedMs": 178.23,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.722,
+        "std": 17.788,
+        "min": 67,
+        "max": 204,
+        "p1": 98,
+        "p99": 177,
+        "median": 135,
+        "entropy": 6.1905,
+        "sharpness": 1759.014,
+        "localContrast": 11.085,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 129.502,
+          "g": 138.157,
+          "b": 139.494
+        },
+        "meanSaturation": 0.2077
+      },
+      "result": {
+        "mean": 128,
+        "std": 13.272,
+        "min": 71,
+        "max": 195,
+        "p1": 97,
+        "p99": 159,
+        "median": 128,
+        "entropy": 5.7771,
+        "sharpness": 3914.741,
+        "localContrast": 13.244,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128,
+          "g": 128,
+          "b": 128
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -7.722,
+        "std": -4.516,
+        "entropy": -0.4134,
+        "sharpness": 2155.727,
+        "localContrast": 2.159
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-mixed.png",
+      "tag": "смешанное",
+      "method": "linear-p1p99",
+      "methodLabel": "linearContrast p1/p99",
+      "params": {
+        "black": 98,
+        "white": 177,
+        "mode": "luma"
+      },
+      "elapsedMs": 19.02,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.722,
+        "std": 17.788,
+        "min": 67,
+        "max": 204,
+        "p1": 98,
+        "p99": 177,
+        "median": 135,
+        "entropy": 6.1905,
+        "sharpness": 1759.014,
+        "localContrast": 11.085,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 129.502,
+          "g": 138.157,
+          "b": 139.494
+        },
+        "meanSaturation": 0.2077
+      },
+      "result": {
+        "mean": 121.827,
+        "std": 56.328,
+        "min": 0,
+        "max": 255,
+        "p1": 6,
+        "p99": 248,
+        "median": 119,
+        "entropy": 7.805,
+        "sharpness": 17488.277,
+        "localContrast": 35.017,
+        "atMinPercent": 0.013,
+        "atMaxPercent": 0.01,
+        "channelClipPercent": 1.713,
+        "channelMeans": {
+          "r": 115.654,
+          "g": 124.24,
+          "b": 125.588
+        },
+        "meanSaturation": 0.2787
+      },
+      "delta": {
+        "mean": -13.895,
+        "std": 38.54,
+        "entropy": 1.6145,
+        "sharpness": 15729.263,
+        "localContrast": 23.932
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-mixed.png",
+      "tag": "смешанное",
+      "method": "auto-linear",
+      "methodLabel": "autoLinearContrast 0.5%",
+      "params": {
+        "clipPercent": 0.5,
+        "perChannel": true,
+        "mode": "rgb"
+      },
+      "elapsedMs": 6.68,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.722,
+        "std": 17.788,
+        "min": 67,
+        "max": 204,
+        "p1": 98,
+        "p99": 177,
+        "median": 135,
+        "entropy": 6.1905,
+        "sharpness": 1759.014,
+        "localContrast": 11.085,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 129.502,
+          "g": 138.157,
+          "b": 139.494
+        },
+        "meanSaturation": 0.2077
+      },
+      "result": {
+        "mean": 127.562,
+        "std": 42.105,
+        "min": 0,
+        "max": 255,
+        "p1": 37,
+        "p99": 224,
+        "median": 126,
+        "entropy": 7.4297,
+        "sharpness": 10062.341,
+        "localContrast": 26.434,
+        "atMinPercent": 0.001,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.082,
+        "channelMeans": {
+          "r": 119.544,
+          "g": 130.345,
+          "b": 134.253
+        },
+        "meanSaturation": 0.4424
+      },
+      "delta": {
+        "mean": -8.16,
+        "std": 24.317,
+        "entropy": 1.2392,
+        "sharpness": 8303.327,
+        "localContrast": 15.349
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-mixed.png",
+      "tag": "смешанное",
+      "method": "equalize-rgb",
+      "methodLabel": "equalizeHistogram RGB",
+      "params": {
+        "mode": "rgb"
+      },
+      "elapsedMs": 6.1,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.722,
+        "std": 17.788,
+        "min": 67,
+        "max": 204,
+        "p1": 98,
+        "p99": 177,
+        "median": 135,
+        "entropy": 6.1905,
+        "sharpness": 1759.014,
+        "localContrast": 11.085,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 129.502,
+          "g": 138.157,
+          "b": 139.494
+        },
+        "meanSaturation": 0.2077
+      },
+      "result": {
+        "mean": 129.175,
+        "std": 60.723,
+        "min": 0,
+        "max": 255,
+        "p1": 17,
+        "p99": 243,
+        "median": 127,
+        "entropy": 7.8585,
+        "sharpness": 22165.371,
+        "localContrast": 38.696,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0.387,
+        "channelMeans": {
+          "r": 128.993,
+          "g": 129.314,
+          "b": 128.939
+        },
+        "meanSaturation": 0.5702
+      },
+      "delta": {
+        "mean": -6.547,
+        "std": 42.935,
+        "entropy": 1.668,
+        "sharpness": 20406.357,
+        "localContrast": 27.611
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-mixed.png",
+      "tag": "смешанное",
+      "method": "equalize-hsv",
+      "methodLabel": "equalizeHistogram HSV",
+      "params": {
+        "mode": "hsv"
+      },
+      "elapsedMs": 54.6,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.722,
+        "std": 17.788,
+        "min": 67,
+        "max": 204,
+        "p1": 98,
+        "p99": 177,
+        "median": 135,
+        "entropy": 6.1905,
+        "sharpness": 1759.014,
+        "localContrast": 11.085,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 129.502,
+          "g": 138.157,
+          "b": 139.494
+        },
+        "meanSaturation": 0.2077
+      },
+      "result": {
+        "mean": 114.787,
+        "std": 65.029,
+        "min": 0,
+        "max": 253,
+        "p1": 3,
+        "p99": 234,
+        "median": 115,
+        "entropy": 7.8854,
+        "sharpness": 27344.254,
+        "localContrast": 42.322,
+        "atMinPercent": 0.19,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0.264,
+        "channelMeans": {
+          "r": 109.559,
+          "g": 116.542,
+          "b": 119.445
+        },
+        "meanSaturation": 0.2064
+      },
+      "delta": {
+        "mean": -20.935,
+        "std": 47.241,
+        "entropy": 1.6949,
+        "sharpness": 25585.24,
+        "localContrast": 31.237
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-mixed.png",
+      "tag": "смешанное",
+      "method": "equalize-gray",
+      "methodLabel": "equalizeHistogram gray",
+      "params": {
+        "mode": "gray"
+      },
+      "elapsedMs": 15.19,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.722,
+        "std": 17.788,
+        "min": 67,
+        "max": 204,
+        "p1": 98,
+        "p99": 177,
+        "median": 135,
+        "entropy": 6.1905,
+        "sharpness": 1759.014,
+        "localContrast": 11.085,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 129.502,
+          "g": 138.157,
+          "b": 139.494
+        },
+        "meanSaturation": 0.2077
+      },
+      "result": {
+        "mean": 129.508,
+        "std": 73.534,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 253,
+        "median": 131,
+        "entropy": 6.131,
+        "sharpness": 30906.223,
+        "localContrast": 45.771,
+        "atMinPercent": 0.17,
+        "atMaxPercent": 0.219,
+        "channelClipPercent": 0.389,
+        "channelMeans": {
+          "r": 129.508,
+          "g": 129.508,
+          "b": 129.508
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -6.214,
+        "std": 55.746,
+        "entropy": -0.0595,
+        "sharpness": 29147.209,
+        "localContrast": 34.686
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "detail-mixed.png",
+      "tag": "смешанное",
+      "method": "clahe",
+      "methodLabel": "CLAHE HSV 8×8",
+      "params": {
+        "tilesX": 8,
+        "tilesY": 8,
+        "clipLimit": 2,
+        "mode": "hsv"
+      },
+      "elapsedMs": 72.47,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.722,
+        "std": 17.788,
+        "min": 67,
+        "max": 204,
+        "p1": 98,
+        "p99": 177,
+        "median": 135,
+        "entropy": 6.1905,
+        "sharpness": 1759.014,
+        "localContrast": 11.085,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 129.502,
+          "g": 138.157,
+          "b": 139.494
+        },
+        "meanSaturation": 0.2077
+      },
+      "result": {
+        "mean": 110.819,
+        "std": 43.004,
+        "min": 0,
+        "max": 244,
+        "p1": 20,
+        "p99": 205,
+        "median": 110,
+        "entropy": 7.4537,
+        "sharpness": 17013.503,
+        "localContrast": 33.399,
+        "atMinPercent": 0.005,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0.008,
+        "channelMeans": {
+          "r": 105.811,
+          "g": 112.802,
+          "b": 113.744
+        },
+        "meanSaturation": 0.2076
+      },
+      "delta": {
+        "mean": -24.903,
+        "std": 25.216,
+        "entropy": 1.2632,
+        "sharpness": 15254.489,
+        "localContrast": 22.314
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "gradient-narrow.png",
+      "tag": "градиент",
+      "method": "unsharp",
+      "methodLabel": "unsharpMask",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 1.2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 170.13,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 124.48,
+        "std": 11.739,
+        "min": 105,
+        "max": 150,
+        "p1": 108,
+        "p99": 148,
+        "median": 122,
+        "entropy": 5.1534,
+        "sharpness": 20.684,
+        "localContrast": 1.575,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.479
+        },
+        "meanSaturation": 0.0115
+      },
+      "result": {
+        "mean": 124.479,
+        "std": 12.279,
+        "min": 76,
+        "max": 178,
+        "p1": 106,
+        "p99": 150,
+        "median": 122,
+        "entropy": 5.3252,
+        "sharpness": 95.513,
+        "localContrast": 2.662,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.478,
+          "g": 124.48,
+          "b": 124.478
+        },
+        "meanSaturation": 0.0115
+      },
+      "delta": {
+        "mean": -0.001,
+        "std": 0.54,
+        "entropy": 0.1718,
+        "sharpness": 74.829,
+        "localContrast": 1.087
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "gradient-narrow.png",
+      "tag": "градиент",
+      "method": "laplacian",
+      "methodLabel": "laplacianSharpen",
+      "params": {
+        "neighbors": 4,
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 67.91,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 124.48,
+        "std": 11.739,
+        "min": 105,
+        "max": 150,
+        "p1": 108,
+        "p99": 148,
+        "median": 122,
+        "entropy": 5.1534,
+        "sharpness": 20.684,
+        "localContrast": 1.575,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.479
+        },
+        "meanSaturation": 0.0115
+      },
+      "result": {
+        "mean": 124.48,
+        "std": 11.935,
+        "min": 70,
+        "max": 188,
+        "p1": 106,
+        "p99": 149,
+        "median": 122,
+        "entropy": 5.3798,
+        "sharpness": 263.411,
+        "localContrast": 3.007,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.48
+        },
+        "meanSaturation": 0.0115
+      },
+      "delta": {
+        "mean": 0,
+        "std": 0.196,
+        "entropy": 0.2264,
+        "sharpness": 242.727,
+        "localContrast": 1.432
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "gradient-narrow.png",
+      "tag": "градиент",
+      "method": "highboost",
+      "methodLabel": "highBoost",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 169.37,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 124.48,
+        "std": 11.739,
+        "min": 105,
+        "max": 150,
+        "p1": 108,
+        "p99": 148,
+        "median": 122,
+        "entropy": 5.1534,
+        "sharpness": 20.684,
+        "localContrast": 1.575,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.479
+        },
+        "meanSaturation": 0.0115
+      },
+      "result": {
+        "mean": 124.482,
+        "std": 12.781,
+        "min": 55,
+        "max": 196,
+        "p1": 103,
+        "p99": 152,
+        "median": 122,
+        "entropy": 5.4716,
+        "sharpness": 176.779,
+        "localContrast": 3.441,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.481,
+          "g": 124.483,
+          "b": 124.481
+        },
+        "meanSaturation": 0.0115
+      },
+      "delta": {
+        "mean": 0.002,
+        "std": 1.042,
+        "entropy": 0.3182,
+        "sharpness": 156.095,
+        "localContrast": 1.866
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "gradient-narrow.png",
+      "tag": "градиент",
+      "method": "sharpen3x3",
+      "methodLabel": "sharpen3x3",
+      "params": {
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 54.92,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 124.48,
+        "std": 11.739,
+        "min": 105,
+        "max": 150,
+        "p1": 108,
+        "p99": 148,
+        "median": 122,
+        "entropy": 5.1534,
+        "sharpness": 20.684,
+        "localContrast": 1.575,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.479
+        },
+        "meanSaturation": 0.0115
+      },
+      "result": {
+        "mean": 124.48,
+        "std": 13.218,
+        "min": 34,
+        "max": 223,
+        "p1": 102,
+        "p99": 153,
+        "median": 122,
+        "entropy": 5.6005,
+        "sharpness": 592.955,
+        "localContrast": 4.83,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.479
+        },
+        "meanSaturation": 0.0115
+      },
+      "delta": {
+        "mean": 0,
+        "std": 1.479,
+        "entropy": 0.4471,
+        "sharpness": 572.271,
+        "localContrast": 3.255
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "gradient-narrow.png",
+      "tag": "градиент",
+      "method": "highpass",
+      "methodLabel": "highPass",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amplify": 1.5
+      },
+      "elapsedMs": 167.22,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 124.48,
+        "std": 11.739,
+        "min": 105,
+        "max": 150,
+        "p1": 108,
+        "p99": 148,
+        "median": 122,
+        "entropy": 5.1534,
+        "sharpness": 20.684,
+        "localContrast": 1.575,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.479
+        },
+        "meanSaturation": 0.0115
+      },
+      "result": {
+        "mean": 128.016,
+        "std": 2.407,
+        "min": 89,
+        "max": 163,
+        "p1": 121,
+        "p99": 136,
+        "median": 128,
+        "entropy": 2.351,
+        "sharpness": 43.344,
+        "localContrast": 1.525,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.016,
+          "g": 128.016,
+          "b": 128.016
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": 3.536,
+        "std": -9.332,
+        "entropy": -2.8024,
+        "sharpness": 22.66,
+        "localContrast": -0.05
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "gradient-narrow.png",
+      "tag": "градиент",
+      "method": "linear-p1p99",
+      "methodLabel": "linearContrast p1/p99",
+      "params": {
+        "black": 108,
+        "white": 148,
+        "mode": "luma"
+      },
+      "elapsedMs": 18.03,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 124.48,
+        "std": 11.739,
+        "min": 105,
+        "max": 150,
+        "p1": 108,
+        "p99": 148,
+        "median": 122,
+        "entropy": 5.1534,
+        "sharpness": 20.684,
+        "localContrast": 1.575,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.479
+        },
+        "meanSaturation": 0.0115
+      },
+      "result": {
+        "mean": 105.083,
+        "std": 74.493,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 255,
+        "median": 88,
+        "entropy": 7.6734,
+        "sharpness": 827.267,
+        "localContrast": 9.873,
+        "atMinPercent": 1.15,
+        "atMaxPercent": 1.054,
+        "channelClipPercent": 1.958,
+        "channelMeans": {
+          "r": 105.084,
+          "g": 105.084,
+          "b": 105.084
+        },
+        "meanSaturation": 0.0356
+      },
+      "delta": {
+        "mean": -19.397,
+        "std": 62.754,
+        "entropy": 2.52,
+        "sharpness": 806.583,
+        "localContrast": 8.298
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "gradient-narrow.png",
+      "tag": "градиент",
+      "method": "auto-linear",
+      "methodLabel": "autoLinearContrast 0.5%",
+      "params": {
+        "clipPercent": 0.5,
+        "perChannel": true,
+        "mode": "rgb"
+      },
+      "elapsedMs": 7.91,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 124.48,
+        "std": 11.739,
+        "min": 105,
+        "max": 150,
+        "p1": 108,
+        "p99": 148,
+        "median": 122,
+        "entropy": 5.1534,
+        "sharpness": 20.684,
+        "localContrast": 1.575,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.479
+        },
+        "meanSaturation": 0.0115
+      },
+      "result": {
+        "mean": 103.746,
+        "std": 69.439,
+        "min": 0,
+        "max": 255,
+        "p1": 4,
+        "p99": 244,
+        "median": 88,
+        "entropy": 7.6253,
+        "sharpness": 724.637,
+        "localContrast": 9.317,
+        "atMinPercent": 0.547,
+        "atMaxPercent": 0.324,
+        "channelClipPercent": 1.482,
+        "channelMeans": {
+          "r": 103.739,
+          "g": 103.749,
+          "b": 103.741
+        },
+        "meanSaturation": 0.1292
+      },
+      "delta": {
+        "mean": -20.734,
+        "std": 57.7,
+        "entropy": 2.4719,
+        "sharpness": 703.953,
+        "localContrast": 7.742
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "gradient-narrow.png",
+      "tag": "градиент",
+      "method": "equalize-rgb",
+      "methodLabel": "equalizeHistogram RGB",
+      "params": {
+        "mode": "rgb"
+      },
+      "elapsedMs": 7.39,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 124.48,
+        "std": 11.739,
+        "min": 105,
+        "max": 150,
+        "p1": 108,
+        "p99": 148,
+        "median": 122,
+        "entropy": 5.1534,
+        "sharpness": 20.684,
+        "localContrast": 1.575,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.479
+        },
+        "meanSaturation": 0.0115
+      },
+      "result": {
+        "mean": 131.453,
+        "std": 71.879,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 253,
+        "median": 132,
+        "entropy": 7.8167,
+        "sharpness": 1177.795,
+        "localContrast": 11.029,
+        "atMinPercent": 0.089,
+        "atMaxPercent": 0.446,
+        "channelClipPercent": 0.653,
+        "channelMeans": {
+          "r": 131.461,
+          "g": 131.465,
+          "b": 131.393
+        },
+        "meanSaturation": 0.1582
+      },
+      "delta": {
+        "mean": 6.973,
+        "std": 60.14,
+        "entropy": 2.6633,
+        "sharpness": 1157.111,
+        "localContrast": 9.454
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "gradient-narrow.png",
+      "tag": "градиент",
+      "method": "equalize-hsv",
+      "methodLabel": "equalizeHistogram HSV",
+      "params": {
+        "mode": "hsv"
+      },
+      "elapsedMs": 48.82,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 124.48,
+        "std": 11.739,
+        "min": 105,
+        "max": 150,
+        "p1": 108,
+        "p99": 148,
+        "median": 122,
+        "entropy": 5.1534,
+        "sharpness": 20.684,
+        "localContrast": 1.575,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.479
+        },
+        "meanSaturation": 0.0115
+      },
+      "result": {
+        "mean": 131.195,
+        "std": 71.375,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 252,
+        "median": 134,
+        "entropy": 6.3769,
+        "sharpness": 1557.719,
+        "localContrast": 11.767,
+        "atMinPercent": 0.172,
+        "atMaxPercent": 0.378,
+        "channelClipPercent": 0.68,
+        "channelMeans": {
+          "r": 131.194,
+          "g": 131.195,
+          "b": 131.193
+        },
+        "meanSaturation": 0.0105
+      },
+      "delta": {
+        "mean": 6.715,
+        "std": 59.636,
+        "entropy": 1.2235,
+        "sharpness": 1537.035,
+        "localContrast": 10.192
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "gradient-narrow.png",
+      "tag": "градиент",
+      "method": "equalize-gray",
+      "methodLabel": "equalizeHistogram gray",
+      "params": {
+        "mode": "gray"
+      },
+      "elapsedMs": 14.68,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 124.48,
+        "std": 11.739,
+        "min": 105,
+        "max": 150,
+        "p1": 108,
+        "p99": 148,
+        "median": 122,
+        "entropy": 5.1534,
+        "sharpness": 20.684,
+        "localContrast": 1.575,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.479
+        },
+        "meanSaturation": 0.0115
+      },
+      "result": {
+        "mean": 131.956,
+        "std": 71.72,
+        "min": 0,
+        "max": 255,
+        "p1": 4,
+        "p99": 253,
+        "median": 133,
+        "entropy": 5.1534,
+        "sharpness": 1562.284,
+        "localContrast": 11.851,
+        "atMinPercent": 0.089,
+        "atMaxPercent": 0.446,
+        "channelClipPercent": 0.535,
+        "channelMeans": {
+          "r": 131.956,
+          "g": 131.956,
+          "b": 131.956
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": 7.476,
+        "std": 59.981,
+        "entropy": 0,
+        "sharpness": 1541.6,
+        "localContrast": 10.276
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "gradient-narrow.png",
+      "tag": "градиент",
+      "method": "clahe",
+      "methodLabel": "CLAHE HSV 8×8",
+      "params": {
+        "tilesX": 8,
+        "tilesY": 8,
+        "clipLimit": 2,
+        "mode": "hsv"
+      },
+      "elapsedMs": 62.57,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 124.48,
+        "std": 11.739,
+        "min": 105,
+        "max": 150,
+        "p1": 108,
+        "p99": 148,
+        "median": 122,
+        "entropy": 5.1534,
+        "sharpness": 20.684,
+        "localContrast": 1.575,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.479
+        },
+        "meanSaturation": 0.0115
+      },
+      "result": {
+        "mean": 123.3,
+        "std": 60.095,
+        "min": 0,
+        "max": 255,
+        "p1": 15,
+        "p99": 238,
+        "median": 121,
+        "entropy": 7.7788,
+        "sharpness": 4215.517,
+        "localContrast": 19.736,
+        "atMinPercent": 0.069,
+        "atMaxPercent": 0.378,
+        "channelClipPercent": 0.579,
+        "channelMeans": {
+          "r": 123.299,
+          "g": 123.3,
+          "b": 123.298
+        },
+        "meanSaturation": 0.0111
+      },
+      "delta": {
+        "mean": -1.18,
+        "std": 48.356,
+        "entropy": 2.6254,
+        "sharpness": 4194.833,
+        "localContrast": 18.161
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "text-lowcontrast.png",
+      "tag": "текст",
+      "method": "unsharp",
+      "methodLabel": "unsharpMask",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 1.2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 156.92,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 195.107,
+        "std": 10.834,
+        "min": 109,
+        "max": 219,
+        "p1": 134,
+        "p99": 202,
+        "median": 198,
+        "entropy": 1.6386,
+        "sharpness": 413.858,
+        "localContrast": 5.232,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 195.107,
+          "g": 195.107,
+          "b": 193.107
+        },
+        "meanSaturation": 0.0103
+      },
+      "result": {
+        "mean": 195.079,
+        "std": 17.23,
+        "min": 36,
+        "max": 255,
+        "p1": 96,
+        "p99": 225,
+        "median": 198,
+        "entropy": 2.3336,
+        "sharpness": 1932.487,
+        "localContrast": 9.11,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.041,
+        "channelClipPercent": 0.037,
+        "channelMeans": {
+          "r": 195.079,
+          "g": 195.079,
+          "b": 193.08
+        },
+        "meanSaturation": 0.0104
+      },
+      "delta": {
+        "mean": -0.028,
+        "std": 6.396,
+        "entropy": 0.695,
+        "sharpness": 1518.629,
+        "localContrast": 3.878
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "text-lowcontrast.png",
+      "tag": "текст",
+      "method": "laplacian",
+      "methodLabel": "laplacianSharpen",
+      "params": {
+        "neighbors": 4,
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 51.77,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 195.107,
+        "std": 10.834,
+        "min": 109,
+        "max": 219,
+        "p1": 134,
+        "p99": 202,
+        "median": 198,
+        "entropy": 1.6386,
+        "sharpness": 413.858,
+        "localContrast": 5.232,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 195.107,
+          "g": 195.107,
+          "b": 193.107
+        },
+        "meanSaturation": 0.0103
+      },
+      "result": {
+        "mean": 194.979,
+        "std": 15.544,
+        "min": 0,
+        "max": 255,
+        "p1": 124,
+        "p99": 240,
+        "median": 198,
+        "entropy": 2.3317,
+        "sharpness": 3635.148,
+        "localContrast": 7.908,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.626,
+        "channelClipPercent": 0.612,
+        "channelMeans": {
+          "r": 194.979,
+          "g": 194.979,
+          "b": 192.99
+        },
+        "meanSaturation": 0.0103
+      },
+      "delta": {
+        "mean": -0.128,
+        "std": 4.71,
+        "entropy": 0.6931,
+        "sharpness": 3221.29,
+        "localContrast": 2.676
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "text-lowcontrast.png",
+      "tag": "текст",
+      "method": "highboost",
+      "methodLabel": "highBoost",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amount": 2,
+        "threshold": 0,
+        "lumaOnly": true
+      },
+      "elapsedMs": 154.17,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 195.107,
+        "std": 10.834,
+        "min": 109,
+        "max": 219,
+        "p1": 134,
+        "p99": 202,
+        "median": 198,
+        "entropy": 1.6386,
+        "sharpness": 413.858,
+        "localContrast": 5.232,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 195.107,
+          "g": 195.107,
+          "b": 193.107
+        },
+        "meanSaturation": 0.0103
+      },
+      "result": {
+        "mean": 195.008,
+        "std": 21.791,
+        "min": 0,
+        "max": 255,
+        "p1": 73,
+        "p99": 241,
+        "median": 198,
+        "entropy": 2.4237,
+        "sharpness": 3476.087,
+        "localContrast": 11.818,
+        "atMinPercent": 0.002,
+        "atMaxPercent": 0.435,
+        "channelClipPercent": 0.42,
+        "channelMeans": {
+          "r": 195.008,
+          "g": 195.008,
+          "b": 193.016
+        },
+        "meanSaturation": 0.0106
+      },
+      "delta": {
+        "mean": -0.099,
+        "std": 10.957,
+        "entropy": 0.7851,
+        "sharpness": 3062.229,
+        "localContrast": 6.586
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "text-lowcontrast.png",
+      "tag": "текст",
+      "method": "sharpen3x3",
+      "methodLabel": "sharpen3x3",
+      "params": {
+        "strength": 1,
+        "lumaOnly": true
+      },
+      "elapsedMs": 49.6,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 195.107,
+        "std": 10.834,
+        "min": 109,
+        "max": 219,
+        "p1": 134,
+        "p99": 202,
+        "median": 198,
+        "entropy": 1.6386,
+        "sharpness": 413.858,
+        "localContrast": 5.232,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 195.107,
+          "g": 195.107,
+          "b": 193.107
+        },
+        "meanSaturation": 0.0103
+      },
+      "result": {
+        "mean": 194.749,
+        "std": 26.148,
+        "min": 0,
+        "max": 255,
+        "p1": 47,
+        "p99": 255,
+        "median": 198,
+        "entropy": 2.3647,
+        "sharpness": 8128.564,
+        "localContrast": 14.183,
+        "atMinPercent": 0.392,
+        "atMaxPercent": 1.636,
+        "channelClipPercent": 1.994,
+        "channelMeans": {
+          "r": 194.749,
+          "g": 194.749,
+          "b": 192.788
+        },
+        "meanSaturation": 0.0112
+      },
+      "delta": {
+        "mean": -0.358,
+        "std": 15.314,
+        "entropy": 0.7261,
+        "sharpness": 7714.706,
+        "localContrast": 8.951
+      }
+    },
+    {
+      "kind": "sharpening",
+      "image": "text-lowcontrast.png",
+      "tag": "текст",
+      "method": "highpass",
+      "methodLabel": "highPass",
+      "params": {
+        "sigma": 1.4,
+        "radius": 4,
+        "amplify": 1.5
+      },
+      "elapsedMs": 153.56,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 195.107,
+        "std": 10.834,
+        "min": 109,
+        "max": 219,
+        "p1": 134,
+        "p99": 202,
+        "median": 198,
+        "entropy": 1.6386,
+        "sharpness": 413.858,
+        "localContrast": 5.232,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 195.107,
+          "g": 195.107,
+          "b": 193.107
+        },
+        "meanSaturation": 0.0103
+      },
+      "result": {
+        "mean": 128.047,
+        "std": 9.599,
+        "min": 37,
+        "max": 211,
+        "p1": 82,
+        "p99": 160,
+        "median": 128,
+        "entropy": 2.0534,
+        "sharpness": 879.376,
+        "localContrast": 5.364,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.047,
+          "g": 128.047,
+          "b": 128.047
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -67.06,
+        "std": -1.235,
+        "entropy": 0.4148,
+        "sharpness": 465.518,
+        "localContrast": 0.132
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "text-lowcontrast.png",
+      "tag": "текст",
+      "method": "linear-p1p99",
+      "methodLabel": "linearContrast p1/p99",
+      "params": {
+        "black": 134,
+        "white": 202,
+        "mode": "luma"
+      },
+      "elapsedMs": 8.14,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 195.107,
+        "std": 10.834,
+        "min": 109,
+        "max": 219,
+        "p1": 134,
+        "p99": 202,
+        "median": 198,
+        "entropy": 1.6386,
+        "sharpness": 413.858,
+        "localContrast": 5.232,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 195.107,
+          "g": 195.107,
+          "b": 193.107
+        },
+        "meanSaturation": 0.0103
+      },
+      "result": {
+        "mean": 228.416,
+        "std": 38.48,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 254,
+        "median": 239,
+        "entropy": 1.5738,
+        "sharpness": 5253.848,
+        "localContrast": 18.834,
+        "atMinPercent": 1.015,
+        "atMaxPercent": 0.786,
+        "channelClipPercent": 1.539,
+        "channelMeans": {
+          "r": 228.416,
+          "g": 228.416,
+          "b": 226.436
+        },
+        "meanSaturation": 0.0097
+      },
+      "delta": {
+        "mean": 33.309,
+        "std": 27.646,
+        "entropy": -0.0648,
+        "sharpness": 4839.99,
+        "localContrast": 13.602
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "text-lowcontrast.png",
+      "tag": "текст",
+      "method": "auto-linear",
+      "methodLabel": "autoLinearContrast 0.5%",
+      "params": {
+        "clipPercent": 0.5,
+        "perChannel": true,
+        "mode": "rgb"
+      },
+      "elapsedMs": 9.61,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 195.107,
+        "std": 10.834,
+        "min": 109,
+        "max": 219,
+        "p1": 134,
+        "p99": 202,
+        "median": 198,
+        "entropy": 1.6386,
+        "sharpness": 413.858,
+        "localContrast": 5.232,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 195.107,
+          "g": 195.107,
+          "b": 193.107
+        },
+        "meanSaturation": 0.0103
+      },
+      "result": {
+        "mean": 225.693,
+        "std": 34.694,
+        "min": 0,
+        "max": 255,
+        "p1": 26,
+        "p99": 248,
+        "median": 235,
+        "entropy": 1.6055,
+        "sharpness": 4314.725,
+        "localContrast": 16.826,
+        "atMinPercent": 0.511,
+        "atMaxPercent": 0.572,
+        "channelClipPercent": 1.083,
+        "channelMeans": {
+          "r": 225.693,
+          "g": 225.693,
+          "b": 225.693
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": 30.586,
+        "std": 23.86,
+        "entropy": -0.0331,
+        "sharpness": 3900.867,
+        "localContrast": 11.594
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "text-lowcontrast.png",
+      "tag": "текст",
+      "method": "equalize-rgb",
+      "methodLabel": "equalizeHistogram RGB",
+      "params": {
+        "mode": "rgb"
+      },
+      "elapsedMs": 9.32,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 195.107,
+        "std": 10.834,
+        "min": 109,
+        "max": 219,
+        "p1": 134,
+        "p99": 202,
+        "median": 198,
+        "entropy": 1.6386,
+        "sharpness": 413.858,
+        "localContrast": 5.232,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 195.107,
+          "g": 195.107,
+          "b": 193.107
+        },
+        "meanSaturation": 0.0103
+      },
+      "result": {
+        "mean": 213.135,
+        "std": 80.079,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 253,
+        "median": 246,
+        "entropy": 1.5009,
+        "sharpness": 24677.365,
+        "localContrast": 50.847,
+        "atMinPercent": 0.185,
+        "atMaxPercent": 0.204,
+        "channelClipPercent": 0.389,
+        "channelMeans": {
+          "r": 213.135,
+          "g": 213.135,
+          "b": 213.135
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": 18.028,
+        "std": 69.245,
+        "entropy": -0.1377,
+        "sharpness": 24263.507,
+        "localContrast": 45.615
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "text-lowcontrast.png",
+      "tag": "текст",
+      "method": "equalize-hsv",
+      "methodLabel": "equalizeHistogram HSV",
+      "params": {
+        "mode": "hsv"
+      },
+      "elapsedMs": 26.1,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 195.107,
+        "std": 10.834,
+        "min": 109,
+        "max": 219,
+        "p1": 134,
+        "p99": 202,
+        "median": 198,
+        "entropy": 1.6386,
+        "sharpness": 413.858,
+        "localContrast": 5.232,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 195.107,
+          "g": 195.107,
+          "b": 193.107
+        },
+        "meanSaturation": 0.0103
+      },
+      "result": {
+        "mean": 213.135,
+        "std": 80.079,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 253,
+        "median": 246,
+        "entropy": 1.5009,
+        "sharpness": 24614.166,
+        "localContrast": 50.792,
+        "atMinPercent": 0.185,
+        "atMaxPercent": 0.204,
+        "channelClipPercent": 0.321,
+        "channelMeans": {
+          "r": 213.135,
+          "g": 213.135,
+          "b": 211.397
+        },
+        "meanSaturation": 0.0071
+      },
+      "delta": {
+        "mean": 18.028,
+        "std": 69.245,
+        "entropy": -0.1377,
+        "sharpness": 24200.308,
+        "localContrast": 45.56
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "text-lowcontrast.png",
+      "tag": "текст",
+      "method": "equalize-gray",
+      "methodLabel": "equalizeHistogram gray",
+      "params": {
+        "mode": "gray"
+      },
+      "elapsedMs": 9.25,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 195.107,
+        "std": 10.834,
+        "min": 109,
+        "max": 219,
+        "p1": 134,
+        "p99": 202,
+        "median": 198,
+        "entropy": 1.6386,
+        "sharpness": 413.858,
+        "localContrast": 5.232,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 195.107,
+          "g": 195.107,
+          "b": 193.107
+        },
+        "meanSaturation": 0.0103
+      },
+      "result": {
+        "mean": 213.135,
+        "std": 80.079,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 253,
+        "median": 246,
+        "entropy": 1.5009,
+        "sharpness": 24677.365,
+        "localContrast": 50.847,
+        "atMinPercent": 0.185,
+        "atMaxPercent": 0.204,
+        "channelClipPercent": 0.389,
+        "channelMeans": {
+          "r": 213.135,
+          "g": 213.135,
+          "b": 213.135
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": 18.028,
+        "std": 69.245,
+        "entropy": -0.1377,
+        "sharpness": 24263.507,
+        "localContrast": 45.615
+      }
+    },
+    {
+      "kind": "contrast",
+      "image": "text-lowcontrast.png",
+      "tag": "текст",
+      "method": "clahe",
+      "methodLabel": "CLAHE HSV 8×8",
+      "params": {
+        "tilesX": 8,
+        "tilesY": 8,
+        "clipLimit": 2,
+        "mode": "hsv"
+      },
+      "elapsedMs": 31.89,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 195.107,
+        "std": 10.834,
+        "min": 109,
+        "max": 219,
+        "p1": 134,
+        "p99": 202,
+        "median": 198,
+        "entropy": 1.6386,
+        "sharpness": 413.858,
+        "localContrast": 5.232,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 195.107,
+          "g": 195.107,
+          "b": 193.107
+        },
+        "meanSaturation": 0.0103
+      },
+      "result": {
+        "mean": 216.555,
+        "std": 44.88,
+        "min": 0,
+        "max": 255,
+        "p1": 27,
+        "p99": 255,
+        "median": 224,
+        "entropy": 6.1636,
+        "sharpness": 5347.461,
+        "localContrast": 25.219,
+        "atMinPercent": 0.283,
+        "atMaxPercent": 11.234,
+        "channelClipPercent": 7.772,
+        "channelMeans": {
+          "r": 216.555,
+          "g": 216.555,
+          "b": 214.452
+        },
+        "meanSaturation": 0.0097
+      },
+      "delta": {
+        "mean": 21.448,
+        "std": 34.046,
+        "entropy": 4.525,
+        "sharpness": 4933.603,
+        "localContrast": 19.987
+      }
+    },
+    {
+      "kind": "sobel",
+      "image": "detail-sharp.png",
+      "tag": "эталон",
+      "method": "sobel",
+      "methodLabel": "sobelGradient",
+      "params": {
+        "edge": "reflect"
+      },
+      "elapsedMs": 137.04,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.814,
+        "std": 58.247,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.2547,
+        "sharpness": 2831.658,
+        "localContrast": 24.043,
+        "atMinPercent": 0.016,
+        "atMaxPercent": 0.505,
+        "channelClipPercent": 1.448,
+        "channelMeans": {
+          "r": 125.967,
+          "g": 155.052,
+          "b": 159.454
+        },
+        "meanSaturation": 0.4185
+      },
+      "result": {
+        "mean": 18.006,
+        "std": 42.067,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 201,
+        "median": 1,
+        "entropy": 4.0405,
+        "sharpness": 9430.414,
+        "localContrast": 22.594,
+        "atMinPercent": 27.163,
+        "atMaxPercent": 0,
+        "channelClipPercent": 27.163,
+        "channelMeans": {
+          "r": 18.006,
+          "g": 18.006,
+          "b": 18.006
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -128.808,
+        "std": -16.18,
+        "entropy": -3.2142,
+        "sharpness": 6598.756,
+        "localContrast": -1.449
+      },
+      "metrics": {
+        "meanGradient": 71.574,
+        "gradientStd": 167.167,
+        "strongEdgeRatio": 0.1469,
+        "maxGradient": 1013.302,
+        "meanMagnitudeNormalized": 18.006,
+        "directionCoverage": 1,
+        "directionEntropyBits": 4.71,
+        "meanDirectionDeg": 266.41,
+        "directionCoherence": 0.0429
+      }
+    },
+    {
+      "kind": "sobel",
+      "image": "detail-blurred.png",
+      "tag": "размытие",
+      "method": "sobel",
+      "methodLabel": "sobelGradient",
+      "params": {
+        "edge": "reflect"
+      },
+      "elapsedMs": 205.03,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 146.83,
+        "std": 48.799,
+        "min": 11,
+        "max": 255,
+        "p1": 60,
+        "p99": 249,
+        "median": 143,
+        "entropy": 7.4738,
+        "sharpness": 86.197,
+        "localContrast": 13.304,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.537,
+        "channelMeans": {
+          "r": 125.936,
+          "g": 155.027,
+          "b": 159.427
+        },
+        "meanSaturation": 0.3957
+      },
+      "result": {
+        "mean": 27.146,
+        "std": 35.409,
+        "min": 0,
+        "max": 255,
+        "p1": 1,
+        "p99": 164,
+        "median": 12,
+        "entropy": 5.9727,
+        "sharpness": 411.535,
+        "localContrast": 18.488,
+        "atMinPercent": 0.186,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0.187,
+        "channelMeans": {
+          "r": 27.146,
+          "g": 27.146,
+          "b": 27.146
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -119.684,
+        "std": -13.39,
+        "entropy": -1.5011,
+        "sharpness": 325.338,
+        "localContrast": 5.184
+      },
+      "metrics": {
+        "meanGradient": 30.528,
+        "gradientStd": 39.817,
+        "strongEdgeRatio": 0.041,
+        "maxGradient": 286.761,
+        "meanMagnitudeNormalized": 27.146,
+        "directionCoverage": 1,
+        "directionEntropyBits": 5.0801,
+        "meanDirectionDeg": 94.17,
+        "directionCoherence": 0.0352
+      }
+    },
+    {
+      "kind": "sobel",
+      "image": "detail-noisy.png",
+      "tag": "шум",
+      "method": "sobel",
+      "methodLabel": "sobelGradient",
+      "params": {
+        "edge": "reflect"
+      },
+      "elapsedMs": 210.7,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 145.638,
+        "std": 59.103,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.7758,
+        "sharpness": 8835.494,
+        "localContrast": 32.608,
+        "atMinPercent": 0.223,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.584,
+        "channelMeans": {
+          "r": 124.944,
+          "g": 153.803,
+          "b": 157.864
+        },
+        "meanSaturation": 0.4666
+      },
+      "result": {
+        "mean": 30.531,
+        "std": 37.711,
+        "min": 0,
+        "max": 255,
+        "p1": 2,
+        "p99": 194,
+        "median": 19,
+        "entropy": 6.0995,
+        "sharpness": 9210.128,
+        "localContrast": 25.048,
+        "atMinPercent": 0.073,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0.074,
+        "channelMeans": {
+          "r": 30.531,
+          "g": 30.531,
+          "b": 30.531
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -115.107,
+        "std": -21.392,
+        "entropy": -1.6763,
+        "sharpness": 374.634,
+        "localContrast": -7.56
+      },
+      "metrics": {
+        "meanGradient": 122.649,
+        "gradientStd": 151.487,
+        "strongEdgeRatio": 0.2262,
+        "maxGradient": 1024.391,
+        "meanMagnitudeNormalized": 30.531,
+        "directionCoverage": 1,
+        "directionEntropyBits": 5.1619,
+        "meanDirectionDeg": 101.07,
+        "directionCoherence": 0.0012
+      }
+    },
+    {
+      "kind": "sobel",
+      "image": "detail-lowcontrast.png",
+      "tag": "низкий контраст",
+      "method": "sobel",
+      "methodLabel": "sobelGradient",
+      "params": {
+        "edge": "reflect"
+      },
+      "elapsedMs": 182.57,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.241,
+        "std": 18.705,
+        "min": 88,
+        "max": 170,
+        "p1": 94,
+        "p99": 170,
+        "median": 134,
+        "entropy": 5.8363,
+        "sharpness": 292.122,
+        "localContrast": 7.732,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.489,
+          "g": 137.866,
+          "b": 139.257
+        },
+        "meanSaturation": 0.1591
+      },
+      "result": {
+        "mean": 18.067,
+        "std": 42.221,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 202,
+        "median": 1,
+        "entropy": 4.1776,
+        "sharpness": 9555.864,
+        "localContrast": 22.861,
+        "atMinPercent": 40.294,
+        "atMaxPercent": 0,
+        "channelClipPercent": 40.295,
+        "channelMeans": {
+          "r": 18.067,
+          "g": 18.067,
+          "b": 18.067
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -117.174,
+        "std": 23.516,
+        "entropy": -1.6587,
+        "sharpness": 9263.742,
+        "localContrast": 15.129
+      },
+      "metrics": {
+        "meanGradient": 23.013,
+        "gradientStd": 53.752,
+        "strongEdgeRatio": 0.0626,
+        "maxGradient": 324.763,
+        "meanMagnitudeNormalized": 18.067,
+        "directionCoverage": 1,
+        "directionEntropyBits": 4.6861,
+        "meanDirectionDeg": 266.59,
+        "directionCoherence": 0.0447
+      }
+    },
+    {
+      "kind": "sobel",
+      "image": "detail-dark.png",
+      "tag": "тень",
+      "method": "sobel",
+      "methodLabel": "sobelGradient",
+      "params": {
+        "edge": "reflect"
+      },
+      "elapsedMs": 181.31,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 52.282,
+        "std": 38.672,
+        "min": 0,
+        "max": 140,
+        "p1": 0,
+        "p99": 139,
+        "median": 41,
+        "entropy": 6.5284,
+        "sharpness": 1323.188,
+        "localContrast": 15.22,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.507,
+        "channelMeans": {
+          "r": 41.907,
+          "g": 55.434,
+          "b": 63.571
+        },
+        "meanSaturation": 0.6308
+      },
+      "result": {
+        "mean": 19.303,
+        "std": 46.839,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 216,
+        "median": 1,
+        "entropy": 4.1873,
+        "sharpness": 11909.911,
+        "localContrast": 24.513,
+        "atMinPercent": 33.115,
+        "atMaxPercent": 0,
+        "channelClipPercent": 33.115,
+        "channelMeans": {
+          "r": 19.303,
+          "g": 19.303,
+          "b": 19.303
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -32.979,
+        "std": 8.167,
+        "entropy": -2.3411,
+        "sharpness": 10586.723,
+        "localContrast": 9.293
+      },
+      "metrics": {
+        "meanGradient": 44.882,
+        "gradientStd": 109.138,
+        "strongEdgeRatio": 0.1044,
+        "maxGradient": 594.044,
+        "meanMagnitudeNormalized": 19.303,
+        "directionCoverage": 1,
+        "directionEntropyBits": 4.6804,
+        "meanDirectionDeg": 268.73,
+        "directionCoherence": 0.0659
+      }
+    },
+    {
+      "kind": "sobel",
+      "image": "detail-overexposed.png",
+      "tag": "пересвет",
+      "method": "sobel",
+      "methodLabel": "sobelGradient",
+      "params": {
+        "edge": "reflect"
+      },
+      "elapsedMs": 180.2,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 202.121,
+        "std": 33.389,
+        "min": 115,
+        "max": 255,
+        "p1": 126,
+        "p99": 255,
+        "median": 200,
+        "entropy": 6.1772,
+        "sharpness": 949.452,
+        "localContrast": 13.812,
+        "atMinPercent": 0,
+        "atMaxPercent": 13.19,
+        "channelClipPercent": 16.279,
+        "channelMeans": {
+          "r": 189.691,
+          "g": 207.09,
+          "b": 209.36
+        },
+        "meanSaturation": 0.1908
+      },
+      "result": {
+        "mean": 18.502,
+        "std": 42.971,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 202,
+        "median": 1,
+        "entropy": 4.1827,
+        "sharpness": 9605.883,
+        "localContrast": 23.518,
+        "atMinPercent": 32.893,
+        "atMaxPercent": 0.001,
+        "channelClipPercent": 32.894,
+        "channelMeans": {
+          "r": 18.502,
+          "g": 18.502,
+          "b": 18.502
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -183.619,
+        "std": 9.582,
+        "entropy": -1.9945,
+        "sharpness": 8656.431,
+        "localContrast": 9.706
+      },
+      "metrics": {
+        "meanGradient": 40.562,
+        "gradientStd": 94.449,
+        "strongEdgeRatio": 0.1027,
+        "maxGradient": 560.296,
+        "meanMagnitudeNormalized": 18.502,
+        "directionCoverage": 1,
+        "directionEntropyBits": 4.7145,
+        "meanDirectionDeg": 266.23,
+        "directionCoherence": 0.0502
+      }
+    },
+    {
+      "kind": "sobel",
+      "image": "detail-mixed.png",
+      "tag": "смешанное",
+      "method": "sobel",
+      "methodLabel": "sobelGradient",
+      "params": {
+        "edge": "reflect"
+      },
+      "elapsedMs": 209.23,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 135.722,
+        "std": 17.788,
+        "min": 67,
+        "max": 204,
+        "p1": 98,
+        "p99": 177,
+        "median": 135,
+        "entropy": 6.1905,
+        "sharpness": 1759.014,
+        "localContrast": 11.085,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 129.502,
+          "g": 138.157,
+          "b": 139.494
+        },
+        "meanSaturation": 0.2077
+      },
+      "result": {
+        "mean": 48.189,
+        "std": 26.352,
+        "min": 0,
+        "max": 255,
+        "p1": 5,
+        "p99": 125,
+        "median": 45,
+        "entropy": 6.6616,
+        "sharpness": 8378.006,
+        "localContrast": 25.267,
+        "atMinPercent": 0.012,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0.012,
+        "channelMeans": {
+          "r": 48.189,
+          "g": 48.189,
+          "b": 48.189
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -87.533,
+        "std": 8.564,
+        "entropy": 0.4711,
+        "sharpness": 6618.992,
+        "localContrast": 14.182
+      },
+      "metrics": {
+        "meanGradient": 43.8,
+        "gradientStd": 23.95,
+        "strongEdgeRatio": 0.0039,
+        "maxGradient": 231.773,
+        "meanMagnitudeNormalized": 48.189,
+        "directionCoverage": 1,
+        "directionEntropyBits": 5.1693,
+        "meanDirectionDeg": 108.67,
+        "directionCoherence": 0.0024
+      }
+    },
+    {
+      "kind": "sobel",
+      "image": "gradient-narrow.png",
+      "tag": "градиент",
+      "method": "sobel",
+      "methodLabel": "sobelGradient",
+      "params": {
+        "edge": "reflect"
+      },
+      "elapsedMs": 210.47,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 124.48,
+        "std": 11.739,
+        "min": 105,
+        "max": 150,
+        "p1": 108,
+        "p99": 148,
+        "median": 122,
+        "entropy": 5.1534,
+        "sharpness": 20.684,
+        "localContrast": 1.575,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.479
+        },
+        "meanSaturation": 0.0115
+      },
+      "result": {
+        "mean": 7.091,
+        "std": 19.512,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 119,
+        "median": 4,
+        "entropy": 3.5142,
+        "sharpness": 864.527,
+        "localContrast": 7.311,
+        "atMinPercent": 1.419,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.419,
+        "channelMeans": {
+          "r": 7.091,
+          "g": 7.091,
+          "b": 7.091
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -117.389,
+        "std": 7.773,
+        "entropy": -1.6392,
+        "sharpness": 843.843,
+        "localContrast": 5.736
+      },
+      "metrics": {
+        "meanGradient": 5.134,
+        "gradientStd": 14.124,
+        "strongEdgeRatio": 0.0038,
+        "maxGradient": 184.612,
+        "meanMagnitudeNormalized": 7.091,
+        "directionCoverage": 1,
+        "directionEntropyBits": 4.9636,
+        "meanDirectionDeg": 27.15,
+        "directionCoherence": 0.1388
+      }
+    },
+    {
+      "kind": "sobel",
+      "image": "text-lowcontrast.png",
+      "tag": "текст",
+      "method": "sobel",
+      "methodLabel": "sobelGradient",
+      "params": {
+        "edge": "reflect"
+      },
+      "elapsedMs": 163.69,
+      "width": 900,
+      "height": 600,
+      "source": {
+        "mean": 195.107,
+        "std": 10.834,
+        "min": 109,
+        "max": 219,
+        "p1": 134,
+        "p99": 202,
+        "median": 198,
+        "entropy": 1.6386,
+        "sharpness": 413.858,
+        "localContrast": 5.232,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 195.107,
+          "g": 195.107,
+          "b": 193.107
+        },
+        "meanSaturation": 0.0103
+      },
+      "result": {
+        "mean": 10.74,
+        "std": 33.431,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 176,
+        "median": 0,
+        "entropy": 2.1948,
+        "sharpness": 3509.111,
+        "localContrast": 15.819,
+        "atMinPercent": 75.988,
+        "atMaxPercent": 0,
+        "channelClipPercent": 75.988,
+        "channelMeans": {
+          "r": 10.74,
+          "g": 10.74,
+          "b": 10.74
+        },
+        "meanSaturation": 0
+      },
+      "delta": {
+        "mean": -184.367,
+        "std": 22.597,
+        "entropy": 0.5562,
+        "sharpness": 3095.253,
+        "localContrast": 10.587
+      },
+      "metrics": {
+        "meanGradient": 15.643,
+        "gradientStd": 48.638,
+        "strongEdgeRatio": 0.0485,
+        "maxGradient": 370.912,
+        "meanMagnitudeNormalized": 10.74,
+        "directionCoverage": 1,
+        "directionEntropyBits": 4.7051,
+        "meanDirectionDeg": 86.15,
+        "directionCoherence": 0.0418
+      }
+    }
+  ],
+  "charts": [
+    {
+      "file": "lowcontrast-linear.svg",
+      "image": "detail-lowcontrast.png",
+      "method": "auto-linear",
+      "before": {
+        "mean": 135.241,
+        "std": 18.705,
+        "min": 88,
+        "max": 170,
+        "p1": 94,
+        "p99": 170,
+        "median": 134,
+        "entropy": 5.8363,
+        "sharpness": 292.122,
+        "localContrast": 7.732,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.489,
+          "g": 137.866,
+          "b": 139.257
+        },
+        "meanSaturation": 0.1591
+      },
+      "after": {
+        "mean": 140.921,
+        "std": 61.341,
+        "min": 0,
+        "max": 255,
+        "p1": 5,
+        "p99": 254,
+        "median": 136,
+        "entropy": 7.1239,
+        "sharpness": 3132.586,
+        "localContrast": 25.352,
+        "atMinPercent": 0.029,
+        "atMaxPercent": 0.972,
+        "channelClipPercent": 2.627,
+        "channelMeans": {
+          "r": 121.135,
+          "g": 148.556,
+          "b": 153.2
+        },
+        "meanSaturation": 0.4559
+      },
+      "elapsedMs": 9.86
+    },
+    {
+      "file": "lowcontrast-equalize-hsv.svg",
+      "image": "detail-lowcontrast.png",
+      "method": "equalize-hsv",
+      "before": {
+        "mean": 135.241,
+        "std": 18.705,
+        "min": 88,
+        "max": 170,
+        "p1": 94,
+        "p99": 170,
+        "median": 134,
+        "entropy": 5.8363,
+        "sharpness": 292.122,
+        "localContrast": 7.732,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.489,
+          "g": 137.866,
+          "b": 139.257
+        },
+        "meanSaturation": 0.1591
+      },
+      "after": {
+        "mean": 120.712,
+        "std": 72.411,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 255,
+        "median": 120,
+        "entropy": 7.0066,
+        "sharpness": 4151.562,
+        "localContrast": 29.256,
+        "atMinPercent": 0.195,
+        "atMaxPercent": 1.432,
+        "channelClipPercent": 2.267,
+        "channelMeans": {
+          "r": 115.583,
+          "g": 122.375,
+          "b": 125.411
+        },
+        "meanSaturation": 0.1584
+      },
+      "elapsedMs": 30.32
+    },
+    {
+      "file": "lowcontrast-clahe.svg",
+      "image": "detail-lowcontrast.png",
+      "method": "clahe",
+      "before": {
+        "mean": 135.241,
+        "std": 18.705,
+        "min": 88,
+        "max": 170,
+        "p1": 94,
+        "p99": 170,
+        "median": 134,
+        "entropy": 5.8363,
+        "sharpness": 292.122,
+        "localContrast": 7.732,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 128.489,
+          "g": 137.866,
+          "b": 139.257
+        },
+        "meanSaturation": 0.1591
+      },
+      "after": {
+        "mean": 137.274,
+        "std": 67.717,
+        "min": 0,
+        "max": 255,
+        "p1": 13,
+        "p99": 255,
+        "median": 134,
+        "entropy": 7.7762,
+        "sharpness": 3443.645,
+        "localContrast": 30.45,
+        "atMinPercent": 0.073,
+        "atMaxPercent": 1.432,
+        "channelClipPercent": 2.151,
+        "channelMeans": {
+          "r": 131.712,
+          "g": 139.611,
+          "b": 139.83
+        },
+        "meanSaturation": 0.1589
+      },
+      "elapsedMs": 83.33
+    },
+    {
+      "file": "dark-equalize-hsv.svg",
+      "image": "detail-dark.png",
+      "method": "equalize-hsv",
+      "before": {
+        "mean": 52.282,
+        "std": 38.672,
+        "min": 0,
+        "max": 140,
+        "p1": 0,
+        "p99": 139,
+        "median": 41,
+        "entropy": 6.5284,
+        "sharpness": 1323.188,
+        "localContrast": 15.22,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.507,
+        "channelMeans": {
+          "r": 41.907,
+          "g": 55.434,
+          "b": 63.571
+        },
+        "meanSaturation": 0.6308
+      },
+      "after": {
+        "mean": 88.279,
+        "std": 70.969,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 253,
+        "median": 68,
+        "entropy": 7.0808,
+        "sharpness": 4479.525,
+        "localContrast": 27.983,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0.441,
+        "channelClipPercent": 2.828,
+        "channelMeans": {
+          "r": 71.603,
+          "g": 92.966,
+          "b": 107.62
+        },
+        "meanSaturation": 0.6299
+      },
+      "elapsedMs": 31.06
+    },
+    {
+      "file": "dark-clahe.svg",
+      "image": "detail-dark.png",
+      "method": "clahe",
+      "before": {
+        "mean": 52.282,
+        "std": 38.672,
+        "min": 0,
+        "max": 140,
+        "p1": 0,
+        "p99": 139,
+        "median": 41,
+        "entropy": 6.5284,
+        "sharpness": 1323.188,
+        "localContrast": 15.22,
+        "atMinPercent": 1.029,
+        "atMaxPercent": 0,
+        "channelClipPercent": 1.507,
+        "channelMeans": {
+          "r": 41.907,
+          "g": 55.434,
+          "b": 63.571
+        },
+        "meanSaturation": 0.6308
+      },
+      "after": {
+        "mean": 91.057,
+        "std": 71.591,
+        "min": 0,
+        "max": 255,
+        "p1": 1,
+        "p99": 253,
+        "median": 71,
+        "entropy": 7.616,
+        "sharpness": 4567.951,
+        "localContrast": 30.188,
+        "atMinPercent": 0.947,
+        "atMaxPercent": 0.441,
+        "channelClipPercent": 3.094,
+        "channelMeans": {
+          "r": 74.251,
+          "g": 97.379,
+          "b": 102.41
+        },
+        "meanSaturation": 0.6305
+      },
+      "elapsedMs": 51.74
+    },
+    {
+      "file": "blurred-unsharp.svg",
+      "image": "detail-blurred.png",
+      "method": "unsharp",
+      "before": {
+        "mean": 146.83,
+        "std": 48.799,
+        "min": 11,
+        "max": 255,
+        "p1": 60,
+        "p99": 249,
+        "median": 143,
+        "entropy": 7.4738,
+        "sharpness": 86.197,
+        "localContrast": 13.304,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.537,
+        "channelMeans": {
+          "r": 125.936,
+          "g": 155.027,
+          "b": 159.427
+        },
+        "meanSaturation": 0.3957
+      },
+      "after": {
+        "mean": 146.818,
+        "std": 49.857,
+        "min": 0,
+        "max": 255,
+        "p1": 55,
+        "p99": 251,
+        "median": 143,
+        "entropy": 7.5516,
+        "sharpness": 398.657,
+        "localContrast": 15.352,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.285,
+        "channelClipPercent": 0.816,
+        "channelMeans": {
+          "r": 125.923,
+          "g": 155.016,
+          "b": 159.412
+        },
+        "meanSaturation": 0.3971
+      },
+      "elapsedMs": 205.04
+    },
+    {
+      "file": "blurred-laplacian.svg",
+      "image": "detail-blurred.png",
+      "method": "laplacian",
+      "before": {
+        "mean": 146.83,
+        "std": 48.799,
+        "min": 11,
+        "max": 255,
+        "p1": 60,
+        "p99": 249,
+        "median": 143,
+        "entropy": 7.4738,
+        "sharpness": 86.197,
+        "localContrast": 13.304,
+        "atMinPercent": 0,
+        "atMaxPercent": 0.085,
+        "channelClipPercent": 0.537,
+        "channelMeans": {
+          "r": 125.936,
+          "g": 155.027,
+          "b": 159.427
+        },
+        "meanSaturation": 0.3957
+      },
+      "after": {
+        "mean": 146.8,
+        "std": 48.475,
+        "min": 0,
+        "max": 255,
+        "p1": 56,
+        "p99": 251,
+        "median": 143,
+        "entropy": 7.5555,
+        "sharpness": 1892.466,
+        "localContrast": 15.422,
+        "atMinPercent": 0.001,
+        "atMaxPercent": 0.331,
+        "channelClipPercent": 1.117,
+        "channelMeans": {
+          "r": 125.897,
+          "g": 155.013,
+          "b": 159.339
+        },
+        "meanSaturation": 0.3955
+      },
+      "elapsedMs": 68.22
+    },
+    {
+      "file": "gradient-linear.svg",
+      "image": "gradient-narrow.png",
+      "method": "auto-linear",
+      "before": {
+        "mean": 124.48,
+        "std": 11.739,
+        "min": 105,
+        "max": 150,
+        "p1": 108,
+        "p99": 148,
+        "median": 122,
+        "entropy": 5.1534,
+        "sharpness": 20.684,
+        "localContrast": 1.575,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.479
+        },
+        "meanSaturation": 0.0115
+      },
+      "after": {
+        "mean": 103.746,
+        "std": 69.439,
+        "min": 0,
+        "max": 255,
+        "p1": 4,
+        "p99": 244,
+        "median": 88,
+        "entropy": 7.6253,
+        "sharpness": 724.637,
+        "localContrast": 9.317,
+        "atMinPercent": 0.547,
+        "atMaxPercent": 0.324,
+        "channelClipPercent": 1.482,
+        "channelMeans": {
+          "r": 103.739,
+          "g": 103.749,
+          "b": 103.741
+        },
+        "meanSaturation": 0.1292
+      },
+      "elapsedMs": 7.91
+    },
+    {
+      "file": "gradient-equalize-hsv.svg",
+      "image": "gradient-narrow.png",
+      "method": "equalize-hsv",
+      "before": {
+        "mean": 124.48,
+        "std": 11.739,
+        "min": 105,
+        "max": 150,
+        "p1": 108,
+        "p99": 148,
+        "median": 122,
+        "entropy": 5.1534,
+        "sharpness": 20.684,
+        "localContrast": 1.575,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 124.479,
+          "g": 124.481,
+          "b": 124.479
+        },
+        "meanSaturation": 0.0115
+      },
+      "after": {
+        "mean": 131.195,
+        "std": 71.375,
+        "min": 0,
+        "max": 255,
+        "p1": 3,
+        "p99": 252,
+        "median": 134,
+        "entropy": 6.3769,
+        "sharpness": 1557.719,
+        "localContrast": 11.767,
+        "atMinPercent": 0.172,
+        "atMaxPercent": 0.378,
+        "channelClipPercent": 0.68,
+        "channelMeans": {
+          "r": 131.194,
+          "g": 131.195,
+          "b": 131.193
+        },
+        "meanSaturation": 0.0105
+      },
+      "elapsedMs": 48.82
+    },
+    {
+      "file": "mixed-clahe.svg",
+      "image": "detail-mixed.png",
+      "method": "clahe",
+      "before": {
+        "mean": 135.722,
+        "std": 17.788,
+        "min": 67,
+        "max": 204,
+        "p1": 98,
+        "p99": 177,
+        "median": 135,
+        "entropy": 6.1905,
+        "sharpness": 1759.014,
+        "localContrast": 11.085,
+        "atMinPercent": 0,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0,
+        "channelMeans": {
+          "r": 129.502,
+          "g": 138.157,
+          "b": 139.494
+        },
+        "meanSaturation": 0.2077
+      },
+      "after": {
+        "mean": 110.819,
+        "std": 43.004,
+        "min": 0,
+        "max": 244,
+        "p1": 20,
+        "p99": 205,
+        "median": 110,
+        "entropy": 7.4537,
+        "sharpness": 17013.503,
+        "localContrast": 33.399,
+        "atMinPercent": 0.005,
+        "atMaxPercent": 0,
+        "channelClipPercent": 0.008,
+        "channelMeans": {
+          "r": 105.811,
+          "g": 112.802,
+          "b": 113.744
+        },
+        "meanSaturation": 0.2076
+      },
+      "elapsedMs": 72.47
+    },
+    {
+      "file": "noisy-unsharp.svg",
+      "image": "detail-noisy.png",
+      "method": "unsharp-threshold",
+      "before": {
+        "mean": 145.638,
+        "std": 59.103,
+        "min": 0,
+        "max": 255,
+        "p1": 19,
+        "p99": 254,
+        "median": 142,
+        "entropy": 7.7758,
+        "sharpness": 8835.494,
+        "localContrast": 32.608,
+        "atMinPercent": 0.223,
+        "atMaxPercent": 0.883,
+        "channelClipPercent": 7.584,
+        "channelMeans": {
+          "r": 124.944,
+          "g": 153.803,
+          "b": 157.864
+        },
+        "meanSaturation": 0.4666
+      },
+      "after": {
+        "mean": 144.187,
+        "std": 68.742,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 255,
+        "median": 143,
+        "entropy": 7.7263,
+        "sharpness": 27444.333,
+        "localContrast": 48.435,
+        "atMinPercent": 1.895,
+        "atMaxPercent": 5.8,
+        "channelClipPercent": 15.503,
+        "channelMeans": {
+          "r": 123.922,
+          "g": 152.169,
+          "b": 156.231
+        },
+        "meanSaturation": 0.4617
+      },
+      "afterThreshold12": {
+        "mean": 144.222,
+        "std": 68.135,
+        "min": 0,
+        "max": 255,
+        "p1": 0,
+        "p99": 255,
+        "median": 143,
+        "entropy": 7.7288,
+        "sharpness": 25797.68,
+        "localContrast": 47.348,
+        "atMinPercent": 1.889,
+        "atMaxPercent": 5.43,
+        "channelClipPercent": 15.46,
+        "channelMeans": {
+          "r": 123.911,
+          "g": 152.218,
+          "b": 156.313
+        },
+        "meanSaturation": 0.4618
+      },
+      "elapsedMs": 205.92
+    }
+  ]
+}
