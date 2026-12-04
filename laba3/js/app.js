@@ -3,6 +3,7 @@ import { METHODS, Lab3Model } from './model/lab3Model.js';
 import { Lab3View } from './view/lab3View.js';
 
 const MAX_PIXELS = 24_000_000;
+const STANDALONE = typeof window !== 'undefined' && window.__LAB3_STANDALONE__ === true;
 
 const FALLBACK_GALLERY = [
   {
@@ -98,6 +99,9 @@ function updateGallery() {
 }
 
 async function loadManifest() {
+  if (typeof window !== 'undefined' && Array.isArray(window.__LAB3_MANIFEST__) && window.__LAB3_MANIFEST__.length > 0) {
+    return window.__LAB3_MANIFEST__;
+  }
   try {
     const response = await fetch('images/manifest.json', { cache: 'no-store' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -161,10 +165,25 @@ function bufferFromSource(source, name) {
   return new ImageBuffer(targetWidth, targetHeight, imageData.data);
 }
 
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error('не удалось прочитать файл изображения'));
+    reader.onabort = () => reject(new Error('чтение файла изображения прервано'));
+    reader.readAsDataURL(file);
+  });
+}
+
 async function bufferFromBlob(blob, name) {
   let source = null;
   let objectUrl = null;
   try {
+    if (STANDALONE) {
+      const dataUrl = await fileToDataUrl(blob);
+      source = await imageElement(dataUrl);
+      return bufferFromSource(source, name);
+    }
     if (typeof createImageBitmap === 'function') {
       try {
         source = await createImageBitmap(blob);
@@ -220,7 +239,13 @@ async function loadDemo(file, methodOverride = null) {
 
   try {
     const name = basename(item.file || file);
-    const buffer = await bufferFromUrl(`images/${name}`, name);
+    let buffer;
+    if (STANDALONE && window.__LAB3_DEMO_URLS__ && window.__LAB3_DEMO_URLS__[name]) {
+      const image = await imageElement(window.__LAB3_DEMO_URLS__[name]);
+      buffer = bufferFromSource(image, name);
+    } else {
+      buffer = await bufferFromUrl(`images/${name}`, name);
+    }
     if (sequence !== loadSequence) return;
     setLoadedSource(buffer, name, true);
 

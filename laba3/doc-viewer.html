@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Документация — Лабораторная работа 3</title>
+  <link rel="stylesheet" href="css/doc.css">
+</head>
+<body>
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-nav-link" href="index.html">← К приложению</a>
+
+      <div class="doc-heading">
+        <p class="doc-eyebrow">Лабораторная работа 3</p>
+        <h1 class="doc-title" id="doc-title">Документация</h1>
+      </div>
+
+      <a class="doc-raw-link" id="md-raw-link" href="README.md" target="_blank" rel="noopener">
+        Открыть исходный Markdown
+      </a>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <section class="doc-error" id="doc-error" hidden aria-live="polite">
+      <h2 class="doc-error-title">Не удалось загрузить документ</h2>
+      <p>
+        Не удалось загрузить документ. Откройте приложение через локальный HTTP-сервер
+        (например, start-windows.bat, start-macos.command или python3 -m http.server 8000),
+        а не через file://.
+      </p>
+      <pre class="doc-error-details"><code id="doc-error-details"></code></pre>
+    </section>
+
+    <div class="doc-layout">
+      <aside class="doc-sidebar toc" id="toc" hidden aria-label="Содержание документа">
+        <p class="toc-title">Содержание</p>
+      </aside>
+
+      <article class="doc-content" id="doc-content">
+        <p class="doc-status">Загрузка документа…</p>
+      </article>
+    </div>
+  </main>
+
+  <noscript>
+    <div class="doc-noscript">
+      Для просмотра документации требуется JavaScript. Включите его в настройках браузера
+      и откройте страницу через локальный HTTP-сервер.
+    </div>
+  </noscript>
+
+  <script type="module" src="js/docs/docViewer.js"></script>
+</body>
+</html>

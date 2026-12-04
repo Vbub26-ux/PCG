@@ -6,6 +6,7 @@ function clampByte(v) {
 }
 
 export function supportsParallel() {
+  if (typeof window !== 'undefined' && (window.__LAB3_STANDALONE__ === true || window.location.protocol === 'file:')) return false;
   return typeof Worker === 'function' && typeof window !== 'undefined';
 }
 

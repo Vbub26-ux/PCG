@@ -1618,3 +1618,54 @@ select:disabled {
     transition-duration: .001ms !important;
   }
 }
+
+/* File protocol warning --------------------------------------------------- */
+
+/* Shown by a small classic inline script in index.html when the page is
+   opened directly from disk (file://), where ES modules and image loading
+   are blocked by the browser. Hidden by default via the [hidden] rule above. */
+.file-warning {
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid #f0cf8c;
+  background: var(--amber-soft);
+  color: #6b4306;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.file-warning-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 20px 13px;
+}
+
+.file-warning-inner b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.file-warning-inner p {
+  margin: 3px 0;
+}
+
+.file-warning-inner p:last-child {
+  margin-bottom: 0;
+}
+
+.file-warning code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(180, 83, 9, .12);
+  color: #6b4306;
+  font-family: var(--mono);
+  font-size: .92em;
+}
+
+@media (max-width: 760px) {
+  .file-warning-inner {
+    padding: 11px 16px 12px;
+  }
+}

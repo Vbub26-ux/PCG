@@ -4,6 +4,8 @@
 
 Работа выполнена в виде статического веб-приложения на нативных HTML, CSS, JavaScript и ES-модулях. Внешних библиотек и этапа сборки нет. Все операции над изображением выполняются вручную над RGBA-буфером; Canvas применяется для декодирования/кодирования файлов и отрисовки, но не для фильтрации. Проект готов к размещению на GitHub Pages.
 
+Эта же страница доступна в браузере в отформатированном виде: [`doc-viewer.html?src=docs/REPORT.md`](../doc-viewer.html?src=docs%2FREPORT.md). Исходный Markdown сохранён как источник.
+
 Источник числовых данных в разделах 5–9 — файлы [`analysis/results.md`](analysis/results.md), [`analysis/results.json`](analysis/results.json) и [`analysis/summary.md`](analysis/summary.md). Все измерения получены одним прогоном на машине разработки в Node v24.20.0 без прогрева. Это ориентиры для сравнения методов, а не строгий бенчмарк.
 
 ## 1. Цель и постановка задачи
@@ -738,8 +740,12 @@ python3 -m http.server 8000            # запуск приложения: http
 | Файл | Назначение |
 | --- | --- |
 | [`index.html`](../index.html) | Разметка, панели, canvas, гистограмма, справка |
+| [`doc-viewer.html`](../doc-viewer.html) | HTML-просмотрщик README и отчёта |
 | [`css/style.css`](../css/style.css) | Стили и адаптивная вёрстка |
+| [`css/doc.css`](../css/doc.css) | Стили HTML-просмотрщика документации |
 | [`js/app.js`](../js/app.js) | Загрузка файлов, связывание модели и представления, PNG, commit |
+| [`js/docs/markdown.js`](../js/docs/markdown.js) | Преобразование markdown → HTML |
+| [`js/docs/docViewer.js`](../js/docs/docViewer.js) | Загрузка и навигация документации |
 | [`js/core/imageBuffer.js`](../js/core/imageBuffer.js) | RGBA-буфер, пиксельный доступ, luma, режимы краёв |
 | [`js/core/color.js`](../js/core/color.js) | luma, RGB ↔ HSV |
 | [`js/core/filters.js`](../js/core/filters.js) | Гаусс, box, unsharp, лапласиан, high-boost, sharpness, Sobel |
@@ -755,6 +761,10 @@ python3 -m http.server 8000            # запуск приложения: http
 | [`tools/analyze.mjs`](../tools/analyze.mjs) | Генерация анализа и SVG |
 | [`tools/png.mjs`](../tools/png.mjs) | PNG-декодер для Node |
 | [`tools/generate_test_images.py`](../tools/generate_test_images.py) | Генератор тестовой базы |
+| [`serve.mjs`](../serve.mjs) | Локальный статический сервер без зависимостей |
+| [`start-windows.bat`](../start-windows.bat) | Запуск сервера в Windows |
+| [`start-macos.command`](../start-macos.command) | Запуск сервера в macOS |
+| [`start-linux.sh`](../start-linux.sh) | Запуск сервера в Linux |
 | [`analysis/summary.md`](analysis/summary.md) | Краткое резюме с ключевыми числами |
 | [`analysis/results.md`](analysis/results.md) | Полные таблицы результатов |
 | [`analysis/results.json`](analysis/results.json) | Машинно-читаемые результаты |
@@ -763,3 +773,13 @@ python3 -m http.server 8000            # запуск приложения: http
 
 Все числовые значения в разделах 5–9 взяты из `analysis/results.md` и `analysis/summary.md`, сгенерированных `node tools/analyze.mjs`. Если значение в таблице отсутствует, оно не подставлялось. Проценты изменений рассчитаны по этим же числам. Времена — один прогон на машине разработки, без прогрева и усреднения; они приведены как ориентир, а не как строгий бенчмарк.
 
+## Приложение: запуск и просмотр документации
+
+- **Windows:** `start-windows.bat`.
+- **macOS:** `sh start-macos.command`.
+- **Linux:** `sh start-linux.sh`.
+- **Универсально:** `node serve.mjs` или `npm start`; сервер сам откроет <http://127.0.0.1:8000/> и при необходимости выберет свободный порт 8000–8020.
+
+Открывать `index.html` через `file://` нельзя: ES-модули, `fetch` и Web Workers требуют HTTP-origin, а браузер блокирует их загрузку с локального файла. В этом случае приложение показывает красно-янтарный баннер с объяснением, что нужен локальный сервер.
+
+Для GitHub Pages: коммит с `laba3` нужно отправить в репозиторий (`git push origin main`); деплой выполняется через `.github/workflows/deploy.yml`, а в **Settings → Pages → Source** должен быть выбран **GitHub Actions**.

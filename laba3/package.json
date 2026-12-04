@@ -6,6 +6,7 @@
   "description": "Лабораторная работа 3 (вариант 3): фильтры высоких частот, гистограммы, CLAHE, без зависимостей",
   "scripts": {
     "test": "node --test",
-    "dev": "python3 -m http.server 8000"
+    "dev": "python3 -m http.server 8000",
+    "start": "node serve.mjs"
   }
 }

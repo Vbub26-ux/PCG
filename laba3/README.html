@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Лабораторная работа 3 — Вариант 3: высокочастотные фильтры, гистограммы и линейное контрастирование</title>
+  <style>
+:root {
+  --bg: #eef3fb;
+  --bg-soft: #f7f9fe;
+  --card: #ffffff;
+  --text: #162033;
+  --text-soft: #33415c;
+  --muted: #64748b;
+  --muted-2: #94a3b8;
+  --border: #dfe6f1;
+  --border-strong: #c9d5e8;
+  --accent: #2f6bff;
+  --accent-strong: #1f53d8;
+  --accent-soft: #e9efff;
+  --amber: #f59e0b;
+  --amber-strong: #b45309;
+  --amber-soft: #fff4df;
+  --danger: #d92d20;
+  --danger-soft: #fff0ee;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+  --shadow: 0 18px 45px rgba(23, 40, 78, .09), 0 2px 8px rgba(23, 40, 78, .04);
+  --shadow-sm: 0 8px 20px rgba(23, 40, 78, .07);
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(1100px 440px at 12% -140px, #e4ecff 0%, rgba(228, 236, 255, 0) 62%),
+    radial-gradient(900px 380px at 88% -180px, #fff1d4 0%, rgba(255, 241, 212, 0) 58%),
+    var(--bg);
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.doc-header {
+  position: relative;
+  border-bottom: 1px solid rgba(201, 213, 232, .7);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .72), rgba(238, 243, 251, 0)),
+    linear-gradient(90deg, rgba(47, 107, 255, .07), rgba(245, 158, 11, .06));
+}
+
+.doc-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+
+.doc-nav-link,
+.doc-raw-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .72);
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: border-color .15s ease, color .15s ease, background .15s ease;
+}
+
+.doc-nav-link:hover,
+.doc-raw-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.doc-heading {
+  flex: 1 1 320px;
+  min-width: 240px;
+  text-align: center;
+}
+
+.doc-eyebrow {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.doc-title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Layout ------------------------------------------------------------------ */
+
+.doc-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 24px 56px;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(210px, 270px) minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+}
+
+.doc-content {
+  min-width: 0;
+  padding: clamp(22px, 4vw, 46px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  overflow-wrap: break-word;
+}
+
+.doc-status {
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Table of contents ------------------------------------------------------- */
+
+.doc-sidebar {
+  position: sticky;
+  top: 24px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .82);
+  box-shadow: var(--shadow-sm);
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+}
+
+.toc-title {
+  margin: 0 0 10px;
+  padding: 0 6px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.toc-list > ul,
+.toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc ul ul {
+  margin: 2px 0 4px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+
+.toc li > ul:empty {
+  display: none;
+}
+
+.toc a {
+  display: block;
+  padding: 5px 8px;
+  border-radius: 7px;
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background .15s ease, color .15s ease;
+}
+
+.toc a:hover {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.toc a.active {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.toc-level-1 > a {
+  font-weight: 700;
+}
+
+.toc-level-3 > a {
+  font-size: 12.5px;
+}
+
+/* Typography -------------------------------------------------------------- */
+
+.doc-content h1,
+.doc-content h2,
+.doc-content h3,
+.doc-content h4,
+.doc-content h5,
+.doc-content h6 {
+  color: var(--text);
+  font-weight: 800;
+  line-height: 1.25;
+  scroll-margin-top: 20px;
+}
+
+.doc-content h1 {
+  margin: 0 0 .65em;
+  padding-bottom: .35em;
+  border-bottom: 2px solid var(--accent-soft);
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+}
+
+.doc-content h2 {
+  margin: 2.2em 0 .7em;
+  padding-bottom: .3em;
+  border-bottom: 1px solid var(--border);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+}
+
+.doc-content h3 {
+  margin: 1.8em 0 .55em;
+  font-size: 1.24rem;
+}
+
+.doc-content h4 {
+  margin: 1.5em 0 .45em;
+  font-size: 1.08rem;
+}
+
+.doc-content h5,
+.doc-content h6 {
+  margin: 1.3em 0 .4em;
+  color: var(--text-soft);
+  font-size: 1rem;
+}
+
+.doc-content p {
+  margin: 0 0 1em;
+  color: var(--text-soft);
+  line-height: 1.72;
+}
+
+.doc-content strong {
+  color: var(--text);
+  font-weight: 750;
+}
+
+.doc-content a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-decoration-color: rgba(47, 107, 255, .35);
+  text-underline-offset: 2px;
+}
+
+.doc-content a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.doc-content hr {
+  height: 0;
+  margin: 2em 0;
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+/* Lists ------------------------------------------------------------------- */
+
+.doc-content ul,
+.doc-content ol {
+  margin: 0 0 1.1em;
+  padding-left: 1.45em;
+  color: var(--text-soft);
+}
+
+.doc-content li {
+  margin: .35em 0;
+  line-height: 1.65;
+}
+
+.doc-content li > ul,
+.doc-content li > ol {
+  margin: .35em 0 .35em;
+}
+
+.doc-content li::marker {
+  color: var(--accent);
+}
+
+.doc-content .task-item {
+  list-style: none;
+  margin-left: -1.25em;
+}
+
+.doc-content .task-item input {
+  width: 1em;
+  height: 1em;
+  margin: 0 .5em 0 0;
+  accent-color: var(--accent);
+  vertical-align: -1px;
+}
+
+/* Blockquotes ------------------------------------------------------------- */
+
+.doc-content blockquote {
+  margin: 1.3em 0;
+  padding: .8em 1.1em;
+  border-left: 4px solid var(--amber);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--amber-soft);
+  color: #6b4a10;
+}
+
+.doc-content blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.doc-content blockquote p {
+  color: inherit;
+}
+
+/* Code -------------------------------------------------------------------- */
+
+.doc-content code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #eef2f9;
+  color: #33415c;
+  font-family: var(--mono);
+  font-size: .88em;
+  overflow-wrap: break-word;
+}
+
+.doc-content pre,
+.doc-content .doc-code {
+  margin: 1.3em 0;
+  padding: 16px 18px;
+  border: 1px solid #1c2b46;
+  border-radius: 12px;
+  background: #0f1c33;
+  color: #e6edf7;
+  overflow-x: auto;
+  line-height: 1.55;
+  tab-size: 4;
+}
+
+.doc-content pre code,
+.doc-content .doc-code code {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--mono);
+  font-size: .86rem;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* Tables ------------------------------------------------------------------ */
+
+.table-wrap {
+  width: 100%;
+  margin: 1.4em 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  background: var(--card);
+  -webkit-overflow-scrolling: touch;
+}
+
+.doc-content table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: .92rem;
+  line-height: 1.5;
+}
+
+.doc-content th,
+.doc-content td {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.doc-content th {
+  background: #f2f6ff;
+  color: var(--text);
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.doc-content tbody tr:nth-child(even) {
+  background: #f8faff;
+}
+
+.doc-content tbody tr:hover {
+  background: #eef4ff;
+}
+
+.doc-content .align-left {
+  text-align: left;
+}
+
+.doc-content .align-center {
+  text-align: center;
+}
+
+.doc-content .align-right {
+  text-align: right;
+}
+
+.doc-content td code,
+.doc-content th code {
+  white-space: nowrap;
+}
+
+/* Images ------------------------------------------------------------------ */
+
+.doc-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.4em auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+}
+
+/* Error and noscript ------------------------------------------------------ */
+
+.doc-error {
+  margin: 0 0 24px;
+  padding: 22px 24px;
+  border: 1px solid #f3b8b3;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  color: #7a1a12;
+  box-shadow: var(--shadow-sm);
+}
+
+.doc-error-title {
+  margin: 0 0 10px;
+  color: var(--danger);
+  font-size: 1.2rem;
+}
+
+.doc-error p {
+  margin: 0 0 12px;
+  line-height: 1.65;
+}
+
+.doc-error-details {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #f0c4bf;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: #7a1a12;
+  overflow-x: auto;
+}
+
+.doc-error-details code {
+  font-family: var(--mono);
+  font-size: .82rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.doc-noscript {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 18px 22px;
+  border: 1px solid var(--amber);
+  border-radius: var(--radius);
+  background: var(--amber-soft);
+  color: var(--amber-strong);
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 980px) {
+  .doc-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .doc-sidebar {
+    position: static;
+    max-height: none;
+    order: -1;
+  }
+
+  .doc-header-inner {
+    justify-content: center;
+  }
+
+  .doc-heading {
+    flex-basis: 100%;
+    order: -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .doc-main {
+    padding: 18px 14px 40px;
+  }
+
+  .doc-header-inner {
+    padding: 16px 14px;
+  }
+
+  .doc-sidebar {
+    display: none;
+  }
+
+  .doc-content {
+    padding: 20px 16px 28px;
+    border-radius: var(--radius);
+  }
+
+  .doc-content table {
+    min-width: 460px;
+  }
+}
+
+  </style>
+  <style>
+    .doc-topbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; max-width: 960px; margin: 0 auto; padding: 12px 20px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    .doc-topbar a { color: #2f6bff; text-decoration: none; font-weight: 600; }
+    .doc-topbar a:hover { text-decoration: underline; }
+    .doc-topbar .doc-source-note { color: #64748b; }
+  </style>
+</head>
+<body>
+  <nav class="doc-topbar" aria-label="Навигация документа">
+    <a href="index.html">← К приложению</a>
+    <span class="doc-source-note">Исходный Markdown: README.md</span>
+  </nav>
+  <article class="doc-content">
+<h1 id="laboratornaya-rabota-3-variant-3-vysokochastotnye-filtry-gistogrammy-i-lineynoe-kontrastirovanie">Лабораторная работа 3 — Вариант 3: высокочастотные фильтры, гистограммы и линейное контрастирование</h1>
+<p>Веб-приложение для цифровой обработки изображений, реализованное на нативных HTML, CSS, JavaScript и ES-модулях. Внешних библиотек и сборки нет: все фильтры работают с RGBA-буфером вручную, пиксель за пикселем. Canvas применяется для декодирования/кодирования файлов и отрисовки интерфейса, но не для фильтрации. Проект готов к публикации на GitHub Pages. Документация в браузере открывается через <code>doc-viewer.html?src=README.md</code> и <code>doc-viewer.html?src=docs/REPORT.md</code>; ссылки в шапке приложения ведут туда.</p>
+<p>Вариант 3 объединяет две группы методов: высокочастотные фильтры, подчёркивающие контуры и микродетали, и преобразования гистограммы — линейное контрастирование, автоматическое растяжение диапазона, эквализацию и CLAHE. Дополнительно реализованы пункты группы 10A: ручной доступ к RGBA, пять стратегий обработки краёв, разделяемые свёртки, CLAHE, многопоточная свёртка через Web Workers и карта направлений Собеля.</p>
+<h2 id="1-sootvetstvie-zadaniyu">1. Соответствие заданию</h2>
+<div class="table-wrap"><table><thead><tr><th>Пункт задания</th><th>Что именно реализовано</th><th>Где смотреть</th></tr></thead><tbody><tr><td>Вариант 3: высокочастотные фильтры</td><td>Unsharp Mask, лапласиан 4- и 8-связный, High-Boost, резкость 3×3, high-pass; параметры σ, radius, amount, threshold, strength, lumaOnly</td><td><code>js/core/filters.js</code>, <code>js/model/lab3Model.js</code></td></tr><tr><td>Вариант 3: построение гистограмм</td><td>Гистограммы luma, R, G, B и V; статистика μ, σ, min, max, медиана, p1, p99, энтропия; переключение каналов и логарифмическая шкала</td><td><code>js/core/histogram.js</code>, <code>js/view/histogramChart.js</code></td></tr><tr><td>Вариант 3: эквализация гистограммы</td><td>Эквализация RGB, эквализация V в HSV, эквализация яркости в Ч/Б, CLAHE</td><td><code>js/core/histogram.js</code></td></tr><tr><td>Вариант 3: линейное контрастирование</td><td>Ручные чёрная и белая точки, режимы RGB/luma, автоматические границы по процентилям</td><td><code>js/core/histogram.js</code></td></tr><tr><td>Группа 10A: ручной доступ к RGBA</td><td><code>ImageBuffer</code> хранит <code>Uint8ClampedArray</code> длины <code>width × height × 4</code>; <code>getPixel</code>, <code>setPixel</code>, <code>luma</code>, <code>clone</code>; все циклы написаны вручную</td><td><code>js/core/imageBuffer.js</code></td></tr><tr><td>Группа 10A: обработка краёв</td><td>Пять режимов: clamp, reflect, mirror, wrap, zero; выбор доступен в параметрах фильтров</td><td><code>js/core/imageBuffer.js</code>, <code>js/model/lab3Model.js</code></td></tr><tr><td>Группа 10A: разделяемые фильтры</td><td>Гауссово и box-размытие выполняются двумя одномерными проходами; результат сверен с полной 2D-свёрткой в тестах</td><td><code>js/core/filters.js</code>, <code>tests/core.test.mjs</code></td></tr><tr><td>Группа 10A: CLAHE</td><td>Тайлы <code>tilesX × tilesY</code>, ограничение гистограммы <code>clipLimit</code>, перераспределение излишка, билинейная интерполяция LUT</td><td><code>js/core/histogram.js</code></td></tr><tr><td>Группа 10A: многопоточная свёртка</td><td>Пул Web Workers, горизонтальные полосы с перекрытием-halo, transferable buffers, честный откат на синхронный расчёт</td><td><code>js/core/parallel.js</code>, <code>js/core/blurWorker.js</code></td></tr><tr><td>Группа 10A: Sobel</td><td>Карта модуля градиента и цветная карта направлений: угол → оттенок HSV, модуль → яркость</td><td><code>js/core/filters.js</code></td></tr><tr><td>Отчёт и анализ</td><td>README, аналитический отчёт, 11 SVG-гистограмм, <code>results.json</code>, <code>results.md</code>, <code>summary.md</code></td><td><code>docs/REPORT.md</code>, <code>docs/analysis/</code></td></tr></tbody></table></div>
+<h2 id="2-vozmozhnosti-prilozheniya">2. Возможности приложения</h2>
+<ul><li>Загрузка файла через диалог и drag-and-drop; поддержка PNG, JPEG, WebP, GIF, BMP.</li><li>Девять встроенных тестовых изображений 900 × 600 с описанием, тегом и рекомендуемым методом.</li><li>Сравнение «до/после» на полноразмерных canvas; масштаб отображения «Вписать», 100 % и 200 %.</li><li>Гистограммы по каналам luma, R, G, B, V; наложение «до» и «после»; логарифмическая шкала; маркеры средних значений.</li><li>Статистика яркости: среднее, СКО, минимум, максимум, медиана, p1, p99, энтропия и метрика резкости (дисперсия лапласиана).</li><li>Сохранение результата в PNG, в том числе второй кнопкой в панели сравнения.</li><li>Кнопка «Принять результат»: результат становится новым исходником для повторной обработки.</li><li>Шестнадцать методов, сгруппированных по назначению, с описанием и собственным набором параметров.</li><li>Параметры: σ, радиус ядра, сила усиления, порог шума, сила резкости, чёрная/белая точки, процент отсечения, число тайлов CLAHE, предел отсечения, режим RGB/luma/HSV, обработка краёв, число потоков.</li><li>Модальное окно справки с формулами, описанием методов, архитектуры и ограничений.</li><li>Индикатор прогресса, статусная строка, toast-уведомления и число фактически использованных потоков.</li><li>Адаптивная вёрстка для широких и узких экранов; клавиатурная навигация по вкладкам гистограммы и закрытие справки по Escape.</li><li>Просмотр README и отчёта как HTML-страниц с корректной кодировкой UTF-8 через встроенный <code>doc-viewer.html</code> (без внешних библиотек).</li><li>Отсутствие внешних зависимостей и сборки; приложение можно открыть с любого статического HTTP-сервера.</li></ul>
+<h2 id="3-metody-obrabotki">3. Методы обработки</h2>
+<p>Всего реализовано ровно 16 методов. Ниже — назначение и ключевые параметры; формулы приведены в <code>docs/REPORT.md</code>.</p>
+<h3 id="31-povyshenie-rezkosti-6-metodov">3.1. Повышение резкости (6 методов)</h3>
+<div class="table-wrap"><table><thead><tr><th>Метод</th><th>Назначение</th><th>Ключевые параметры</th></tr></thead><tbody><tr><td>Unsharp Mask</td><td>Вычитает из изображения его размытую копию и добавляет высокочастотную разность обратно; базовый инструмент восстановления микроконтраста</td><td>σ, radius, amount, threshold, edge, lumaOnly, threads</td></tr><tr><td>Лапласиан, 4 соседа</td><td>Подчёркивает горизонтальные и вертикальные перепады второй производной; сильнее акцентирует контуры, чем unsharp</td><td>strength, edge, lumaOnly</td></tr><tr><td>Лапласиан, 8 соседей</td><td>Учитывает диагональные перепады; даёт более полное выделение контуров, но сильнее усиливает шум</td><td>strength, edge, lumaOnly</td></tr><tr><td>High-Boost</td><td>Обобщённый unsharp с коэффициентом <code>amount &gt; 1</code>; применяется при сильном размытии, но повышает риск ореолов</td><td>σ, radius, amount, threshold, edge, lumaOnly, threads</td></tr><tr><td>Резкость 3×3</td><td>Компактное ядро <code>5·центр − сумма четырёх соседей</code>; быстрый вариант с одним параметром силы</td><td>strength, edge, lumaOnly</td></tr><tr><td>High-pass</td><td>Показывает только высокочастотную составляющую как серую карту с уровнем 128; диагностический, а не улучшающий фильтр</td><td>σ, radius, amplify, edge</td></tr></tbody></table></div>
+<h3 id="32-gistogrammy-i-kontrast-6-metodov">3.2. Гистограммы и контраст (6 методов)</h3>
+<div class="table-wrap"><table><thead><tr><th>Метод</th><th>Назначение</th><th>Ключевые параметры</th></tr></thead><tbody><tr><td>Линейное контрастирование</td><td>Растягивает диапазон <code>[black, white]</code> на <code>0…255</code>; значения вне диапазона отсекаются</td><td>black, white, mode (RGB/luma)</td></tr><tr><td>Автоконтраст по процентилям</td><td>Автоматически выбирает чёрную и белую точки, отбрасывая хвосты гистограммы</td><td>clipPercent, mode, perChannel</td></tr><tr><td>Эквализация RGB</td><td>Строит отдельную CDF для R, G, B; выравнивает распределение, но может изменить цветовой баланс</td><td>—</td></tr><tr><td>Эквализация V в HSV</td><td>Эквализует только яркость V; оттенок и насыщенность в модели сохраняются</td><td>—</td></tr><tr><td>Эквализация яркости в Ч/Б</td><td>Эквализует luma и выдаёт градации серого; удобно для анализа структуры</td><td>—</td></tr><tr><td>CLAHE</td><td>Адаптивная эквализация по тайлам с ограничением контраста и билинейной интерполяцией LUT</td><td>tilesX, tilesY, clipLimit, mode (HSV/ЧБ/RGB)</td></tr></tbody></table></div>
+<h3 id="33-analiz-kraev-2-metoda">3.3. Анализ краёв (2 метода)</h3>
+<div class="table-wrap"><table><thead><tr><th>Метод</th><th>Назначение</th><th>Ключевые параметры</th></tr></thead><tbody><tr><td>Карта градиента Собеля</td><td>Нормирует модуль градиента <code>√(Gx² + Gy²)</code> в серую шкалу; яркие пиксели — сильные перепады</td><td>edge</td></tr><tr><td>Карта направлений Собеля</td><td>Кодирует угол <code>atan2(Gy, Gx)</code> в оттенок HSV, а модуль — в яркость; показывает ориентацию контуров</td><td>edge</td></tr></tbody></table></div>
+<h3 id="34-vspomogatelnye-filtry-2-metoda">3.4. Вспомогательные фильтры (2 метода)</h3>
+<div class="table-wrap"><table><thead><tr><th>Метод</th><th>Назначение</th><th>Ключевые параметры</th></tr></thead><tbody><tr><td>Гауссово размытие</td><td>Разделяемая свёртка с гауссовым ядром; база для unsharp mask и high-boost, может считаться в пуле воркеров</td><td>σ, radius, edge, threads</td></tr><tr><td>Box blur</td><td>Прямоугольное усреднение; быстрое справочное размытие для сравнения с гауссовым и проверки краёв</td><td>radius, edge</td></tr></tbody></table></div>
+<h2 id="4-baza-testovykh-izobrazheniy">4. База тестовых изображений</h2>
+<p>Девять синтетических сцен по 900 × 600 пикселей. Все статистики ниже взяты из <code>docs/analysis/results.md</code> (раздел 1) и получены по каналу luma; <code>H</code> — энтропия в битах, «резкость» — дисперсия лапласиана, «локальный контраст» — среднее СКО в блоках 16 × 16.</p>
+<div class="table-wrap"><table><thead><tr><th>Файл</th><th>Тег</th><th>Назначение</th><th class="align-right">μ</th><th class="align-right">σ</th><th class="align-right">min / max</th><th class="align-right">H</th><th class="align-right">Резкость</th><th class="align-right">Локальный контраст</th><th>Рекомендуемый метод</th></tr></thead><tbody><tr><td><code>detail-sharp.png</code></td><td>эталон</td><td>Чистая детальная сцена: текстуры, текст, цветовые поля; база сравнения</td><td class="align-right">146.81</td><td class="align-right">58.25</td><td class="align-right">0 / 255</td><td class="align-right">7.255</td><td class="align-right">2831.7</td><td class="align-right">24.04</td><td>Unsharp Mask</td></tr><tr><td><code>detail-blurred.png</code></td><td>размытие</td><td>Та же сцена после гауссова размытия σ = 2.5 и слабого шума σ = 3; потеря микродеталей</td><td class="align-right">146.83</td><td class="align-right">48.80</td><td class="align-right">11 / 255</td><td class="align-right">7.474</td><td class="align-right">86.2</td><td class="align-right">13.30</td><td>Unsharp Mask</td></tr><tr><td><code>detail-noisy.png</code></td><td>шум</td><td>Гауссов цветной шум σ = 24 и соль-перец 0.4 %; проверка порога и устойчивости</td><td class="align-right">145.64</td><td class="align-right">59.10</td><td class="align-right">0 / 255</td><td class="align-right">7.776</td><td class="align-right">8835.5</td><td class="align-right">32.61</td><td>Unsharp Mask с threshold</td></tr><tr><td><code>detail-lowcontrast.png</code></td><td>низкий контраст</td><td>Сцена сжата в диапазон примерно <code>[88, 170]</code>; узкая гистограмма без краёв</td><td class="align-right">135.24</td><td class="align-right">18.70</td><td class="align-right">88 / 170</td><td class="align-right">5.836</td><td class="align-right">292.1</td><td class="align-right">7.73</td><td>Линейное контрастирование</td></tr><tr><td><code>detail-dark.png</code></td><td>тень</td><td>Недоэкспонированная сцена: гамма 2.2 и множитель 0.55; детали скрыты у нуля</td><td class="align-right">52.28</td><td class="align-right">38.67</td><td class="align-right">0 / 140</td><td class="align-right">6.528</td><td class="align-right">1323.2</td><td class="align-right">15.22</td><td>CLAHE</td></tr><tr><td><code>detail-overexposed.png</code></td><td>пересвет</td><td>Яркая сцена <code>0.6·i + 115</code> с отсечением светов; светлые области сливаются</td><td class="align-right">202.12</td><td class="align-right">33.39</td><td class="align-right">115 / 255</td><td class="align-right">6.177</td><td class="align-right">949.5</td><td class="align-right">13.81</td><td>CLAHE</td></tr><tr><td><code>detail-mixed.png</code></td><td>смешанное</td><td>Низкий контраст <code>[92, 168]</code>, размытие σ = 1.8 и шум σ = 14 одновременно</td><td class="align-right">135.72</td><td class="align-right">17.79</td><td class="align-right">67 / 204</td><td class="align-right">6.191</td><td class="align-right">1759.0</td><td class="align-right">11.09</td><td>CLAHE</td></tr><tr><td><code>gradient-narrow.png</code></td><td>градиент</td><td>Плавный двунаправленный градиент в диапазоне <code>[105, 150]</code> с малоконтрастными фигурами</td><td class="align-right">124.48</td><td class="align-right">11.74</td><td class="align-right">105 / 150</td><td class="align-right">5.153</td><td class="align-right">20.7</td><td class="align-right">1.57</td><td>Эквализация HSV</td></tr><tr><td><code>text-lowcontrast.png</code></td><td>текст</td><td>Светло-серый фон, тёмно-серый мелкий текст, цифры и шахматка; тонкие линии</td><td class="align-right">195.11</td><td class="align-right">10.83</td><td class="align-right">109 / 219</td><td class="align-right">1.639</td><td class="align-right">413.9</td><td class="align-right">5.23</td><td>CLAHE</td></tr></tbody></table></div>
+<p>Почему база подходит для варианта 3:</p>
+<ul><li><code>detail-sharp.png</code> и <code>detail-blurred.png</code> образуют пару «до/после размытия» с одинаковым сюжетом, поэтому рост резкости можно сравнивать при почти неизменной семантике сцены.</li><li><code>detail-noisy.png</code> проверяет не только усиление, но и цену усиления: шумовая составляющая уже велика (σ = 59.10, резкость 8835.5), поэтому видно, какие методы усиливают артефакты.</li><li><code>detail-lowcontrast.png</code> и <code>gradient-narrow.png</code> дают узкие гистограммы разной формы: первую можно растянуть линейно, вторая показывает различие между растяжением диапазона и эквализацией.</li><li><code>detail-dark.png</code> и <code>detail-overexposed.png</code> представляют две противоположные ошибки экспозиции; на них проверяется, что CLAHE работает локально, а глобальная эквализация пересвечивает или перенасыщает сцену.</li><li><code>detail-mixed.png</code> — самый сложный случай: низкий контраст, размытие и шум одновременно, поэтому он отделяет адаптивные методы от глобальных.</li><li><code>text-lowcontrast.png</code> имеет очень низкую энтропию (1.639): глобальная эквализация может «раздуть» фон и потерять тонкие линии, а локальный метод сохраняет структуру.</li></ul>
+<h2 id="5-arkhitektura">5. Архитектура</h2>
+<p>Приложение разделено на три обязательных слоя и два связующих модуля.</p>
+<div class="table-wrap"><table><thead><tr><th>Слой</th><th>Модули</th><th>Ответственность</th></tr></thead><tbody><tr><td>Presentation</td><td><code>index.html</code>, <code>css/style.css</code>, <code>js/view/lab3View.js</code>, <code>js/view/histogramChart.js</code></td><td>Разметка, элементы управления, canvas «до/после», гистограмма, статистика, справка, прогресс, toast-уведомления</td></tr><tr><td>Memory &amp; Pixel Access</td><td><code>js/core/imageBuffer.js</code>, <code>js/core/color.js</code></td><td>Хранение RGBA-буфера, проверка размеров, доступ к пикселям, luma, преобразования RGB ↔ HSV, индексация краёв</td></tr><tr><td>Processing</td><td><code>js/core/filters.js</code>, <code>js/core/histogram.js</code>, <code>js/core/parallel.js</code>, <code>js/core/blurWorker.js</code></td><td>Свёртки, резкость, Sobel, гистограммы, линейный контраст, эквализация, CLAHE, пул воркеров</td></tr><tr><td>Model / orchestration</td><td><code>js/model/lab3Model.js</code>, <code>js/app.js</code></td><td>Состояние, параметры, подписки, асинхронное выполнение, прогресс, ошибки, загрузка файлов, сохранение PNG</td></tr></tbody></table></div>
+<pre class="doc-code"><code class="language-text">laba3/
+├── index.html                 # Разметка приложения и модальное окно справки
+├── doc-viewer.html            # HTML-просмотрщик README/REPORT
+├── css/style.css              # Стили, адаптивная вёрстка, темы элементов
+├── css/doc.css                # Стили HTML-просмотрщика документации
+├── js/
+│   ├── app.js                 # Связывание модели и представления, загрузка файлов, сохранение PNG
+│   ├── core/
+│   │   ├── imageBuffer.js     # RGBA-буфер, getPixel/setPixel, luma, режимы краёв
+│   │   ├── color.js           # luma, rgbToHsv, hsvToRgb
+│   │   ├── filters.js         # Гаусс, box, unsharp, лапласиан, high-boost, Sobel
+│   │   ├── histogram.js       # Гистограммы, статистика, линейный контраст, эквализация, CLAHE
+│   │   ├── parallel.js        # Пул Web Workers и полосовая свёртка
+│   │   └── blurWorker.js      # Воркер: свёртка полосы с halo
+│   ├── docs/
+│   │   ├── markdown.js        # markdown → HTML
+│   │   └── docViewer.js       # загрузка и навигация документации
+│   ├── model/lab3Model.js     # Состояние, метаданные 16 методов, параметры, apply/commit/reset
+│   └── view/
+│       ├── lab3View.js        # Рендеринг состояния, canvas, элементы управления, справка
+│       └── histogramChart.js  # Отрисовка гистограмм на canvas
+├── images/                    # 9 PNG 900×600 и manifest.json
+├── tests/
+│   ├── core.test.mjs          # 14 тестов вычислительного ядра
+│   └── model.test.mjs         # 9 тестов модели и метаданных
+├── tools/
+│   ├── analyze.mjs            # Генерация analysis/results.* и SVG-гистограмм
+│   ├── png.mjs                # Минимальный PNG-декодер для анализа в Node
+│   └── generate_test_images.py # Генератор тестовой базы (Pillow)
+├── docs/
+│   ├── REPORT.md              # Аналитический отчёт
+│   └── analysis/              # results.json, results.md, summary.md, 11 SVG
+├── serve.mjs                  # Локальный статический сервер (Node, без зависимостей)
+├── start-windows.bat          # Запуск сервера в Windows
+├── start-macos.command        # Запуск сервера в macOS
+├── start-linux.sh             # Запуск сервера в Linux
+├── package.json               # Скрипты test/dev/start; внешних зависимостей нет
+└── .nojekyll                  # Отключает Jekyll на GitHub Pages</code></pre>
+<p>Поток данных:</p>
+<pre class="doc-code"><code class="language-text">File / Blob
+  → createImageBitmap или HTMLImageElement
+  → canvas.getImageData (только декодирование, не фильтрация)
+  → ImageBuffer(width, height, RGBA Uint8ClampedArray)
+  → Lab3Model.apply()
+  → чистый фильтр из js/core (возвращает новый ImageBuffer)
+  → computeAllHistograms + histogramStats + sharpnessMetric
+  → Lab3View: canvas «после», гистограмма, статистика, прогресс
+  → сохранение PNG через putImageData/toBlob или commitResult()</code></pre>
+<p>Ключевые свойства архитектуры:</p>
+<ul><li>Вычислительные модули не используют DOM для расчётов: в <code>js/core</code> нет <code>document</code> и Canvas, а единственное обращение к <code>window</code> — проверка доступности Web Worker в <code>js/core/parallel.js</code>. Это позволяет запускать ядро в Node и покрывать тестами без браузера.</li><li>Фильтры — чистые функции: входной <code>ImageBuffer</code> не мутируется, результат возвращается новым объектом. Исключение — явные методы <code>setPixel</code> у самого буфера.</li><li>Модель не знает о разметке; представление не содержит алгоритмов. Замена интерфейса не требует изменения фильтров.</li><li><code>app.js</code> — единственное место, где файл превращается в <code>ImageBuffer</code> и где результат превращается в PNG.</li><li>Все вычисления детерминированы при одинаковых входных данных и параметрах; это проверяется тестами CLAHE и повторных запусков.</li></ul>
+<h2 id="6-algoritmy-i-formuly">6. Алгоритмы и формулы</h2>
+<h3 id="61-obrabotka-kraev">6.1. Обработка краёв</h3>
+<p>Для координаты <code>i</code> вне диапазона <code>[0, N−1]</code> функция <code>edgeIndex</code> возвращает индекс по правилу:</p>
+<div class="table-wrap"><table><thead><tr><th>Режим</th><th>Правило</th><th>Поведение на краю</th></tr></thead><tbody><tr><td><code>clamp</code></td><td><code>min(max(i, 0), N−1)</code></td><td>Крайний пиксель повторяется</td></tr><tr><td><code>reflect</code></td><td>Период <code>2N</code>; при <code>m ≥ N</code> индекс <code>2N−1−m</code></td><td>Отражение с повтором края: <code>… 3 2 1 0 │ 0 1 2 3 4 │ 3 2 …</code></td></tr><tr><td><code>mirror</code></td><td>Период <code>2(N−1)</code>; при <code>m ≥ N</code> индекс <code>2(N−1)−m</code></td><td>Отражение без повтора края: <code>… 4 3 2 1 │ 0 1 2 3 4 │ 3 2 …</code></td></tr><tr><td><code>wrap</code></td><td><code>((i mod N) + N) mod N</code></td><td>Изображение считается периодическим</td></tr><tr><td><code>zero</code></td><td><code>−1</code> за границей; цикл пропускает такой пиксель</td><td>За границей подставляется ноль</td></tr></tbody></table></div>
+<p>Режим <code>reflect</code> — стандартная полувыборочная симметрия, <code>mirror</code> — полная симметрия. Различие принципиально для свёрток: <code>reflect</code> повторяет крайний пиксель, <code>mirror</code> — нет.</p>
+<h3 id="62-gaussovo-yadro-i-razdelyaemaya-svertka">6.2. Гауссово ядро и разделяемая свёртка</h3>
+<p>Одномерное ядро:</p>
+<pre class="doc-code"><code class="language-text">Gσ(x) = exp(−x² / (2σ²)) / Σk exp(−k² / (2σ²)),   x = −r … r</code></pre>
+<p>По умолчанию <code>r = max(1, ceil(3σ))</code>; в интерфейсе радиус можно задать вручную. Двумерное ядро факторизуется: <code>G(x, y) = Gσ(x)·Gσ(y)</code>. Поэтому свёртка выполняется в два прохода — по строкам и по столбцам. Стоимость на пиксель:</p>
+<pre class="doc-code"><code class="language-text">полная 2D-свёртка: O((2r + 1)²)
+разделяемая:       O(2(2r + 1))</code></pre>
+<p>Для изображения <code>W × H</code> это <code>O((2r + 1)²·W·H)</code> против <code>O(2(2r + 1)·W·H)</code>. При <code>r = 4</code> выигрыш по числу умножений примерно в 4.5 раза, при больших радиусах — квадратичный.</p>
+<h3 id="63-unsharp-mask-i-high-boost">6.3. Unsharp Mask и High-Boost</h3>
+<pre class="doc-code"><code class="language-text">B = Gσ * I
+D = I − B
+D′ = 0, если |D| &lt; threshold, иначе D
+I′ = clamp(I + amount · D′)</code></pre>
+<p><code>amount = 1</code> соответствует классическому unsharp mask, <code>amount &gt; 1</code> — high-boost. В режиме <code>lumaOnly</code> разность считается по яркости <code>Y = 0.299R + 0.587G + 0.114B</code>, а к R, G, B добавляется одна и та же дельта, поэтому цветовой тон не сдвигается. Порог <code>threshold</code> отсекает слабые перепады, которые обычно являются шумом.</p>
+<h3 id="64-laplasian-i-rezkost-33">6.4. Лапласиан и резкость 3×3</h3>
+<pre class="doc-code"><code class="language-text">4-соседний:  ∇²I = I(x−1,y) + I(x+1,y) + I(x,y−1) + I(x,y+1) − 4I(x,y)
+8-соседний:  ∇²I = Σ8 соседей − 8I(x,y)
+I′ = clamp(I + strength · ∇²I)</code></pre>
+<p>Ядро резкости 3×3:</p>
+<pre class="doc-code"><code class="language-text">S = 5I(x,y) − [I(x−1,y) + I(x+1,y) + I(x,y−1) + I(x,y+1)]
+I′ = clamp(I + strength · (S − I)) = clamp(I + strength · (4I − Σ4))</code></pre>
+<p>Лапласиан — вторая производная, поэтому он реагирует на перепады резче unsharp, но и шум усиливает заметнее.</p>
+<h3 id="65-high-pass">6.5. High-pass</h3>
+<pre class="doc-code"><code class="language-text">I′ = clamp(128 + amplify · (Y − Yblur))</code></pre>
+<p>Результат — серая карта: средний уровень 128, отклонения показывают высокие частоты. Это визуализация, а не метод улучшения.</p>
+<h3 id="66-sobel-modul-i-napravlenie">6.6. Sobel: модуль и направление</h3>
+<pre class="doc-code"><code class="language-text">Gx = [−1 0 1; −2 0 2; −1 0 1] * I
+Gy = [−1 −2 −1; 0 0 0; 1 2 1] * I
+|G| = √(Gx² + Gy²)
+θ = atan2(Gy, Gx)</code></pre>
+<p>Карта модуля нормируется на максимум <code>|G|</code> по изображению. Карта направлений кодирует <code>θ</code> в оттенок HSV, а нормированный модуль — в яркость: цвет показывает ориентацию контура, светлые насыщенные участки — сильные перепады.</p>
+<h3 id="67-gistogramma-cdf-i-ekvalizatsiya">6.7. Гистограмма, CDF и эквализация</h3>
+<p>Для гистограммы <code>h(r)</code> и общего числа пикселей <code>N</code>:</p>
+<pre class="doc-code"><code class="language-text">CDF(r) = Σ_{k=0..r} h(k)
+s = round(255 · (CDF(r) − CDFmin) / (N − CDFmin))</code></pre>
+<p>где <code>CDFmin</code> — первое ненулевое значение CDF. В режиме RGB строится три независимых LUT для R, G и B. В режиме HSV эквализуется только <code>V = max(R, G, B)</code>, после чего пиксель возвращается в RGB с прежними <code>H</code> и <code>S</code>. В режиме Ч/Б эквализуется <code>luma</code> и результат выдаётся в градациях серого.</p>
+<h3 id="68-lineynoe-kontrastirovanie-i-avtokontrast">6.8. Линейное контрастирование и автоконтраст</h3>
+<pre class="doc-code"><code class="language-text">s = clamp((r − black) · 255 / (white − black), 0, 255)</code></pre>
+<p>При <code>white ≤ black</code> преобразование не выполняется. Автоконтраст выбирает <code>black = P_clip</code> и <code>white = P_{1−clip}</code>, где <code>P</code> — процентиль гистограммы, а <code>clipPercent</code> по умолчанию равен 0.5 %. При <code>perChannel = true</code> границы строятся отдельно для R, G и B; иначе используется общая гистограмма luma.</p>
+<h3 id="69-clahe">6.9. CLAHE</h3>
+<ol><li>Изображение делится на <code>tilesX × tilesY</code> тайлов; границы тайлов задаются равномерно, при необходимости с гарантией хотя бы одного пикселя.</li><li>Для каждого тайла строится гистограмма и ограничивается сверху:</li></ol>
+<pre class="doc-code"><code class="language-text">clip = max(1, round(clipLimit · tilePixels / 256))</code></pre>
+<ol start="3"><li>Излишек <code>Σ max(h(i) − clip, 0)</code> равномерно распределяется по занятым уровням <code>[minBin, maxBin]</code>; остаток добавляется в первые занятые бины. Распределение внутри занятого диапазона важно для очень малоконтрастных тайлов: пустые бины не размывают CDF.</li><li>По ограниченной гистограмме строится LUT с тем же сдвигом <code>CDFmin</code>.</li><li>Для каждого пикселя четыре соседних LUT смешиваются билинейно по расстоянию до центров тайлов:</li></ol>
+<pre class="doc-code"><code class="language-text">gx = clamp((x + 0.5)·nx / W − 0.5, 0, nx − 1)
+gy = clamp((y + 0.5)·ny / H − 0.5, 0, ny − 1)
+L = (1−fx)(1−fy)L00 + fx(1−fy)L10 + (1−fx)fyL01 + fx fy L11</code></pre>
+<p>Режимы CLAHE: <code>hsv</code> (обрабатывается V, цвет сохраняется), <code>gray</code> (обрабатывается luma, результат Ч/Б), <code>rgb</code> (независимо по каналам). <code>clipLimit ≤ 0</code> отключает ограничение.</p>
+<h2 id="7-proizvoditelnost-i-mnogopotochnost">7. Производительность и многопоточность</h2>
+<ul><li>Пул воркеров создаётся в <code>js/core/parallel.js</code>; число потоков ограничено <code>min(16, hardwareConcurrency)</code>, по умолчанию — <code>min(4, MAX_THREADS)</code>. Пользователь может выбрать от 1 до <code>MAX_THREADS</code>.</li><li>Параллельно считаются только методы, где основная стоимость — гауссово размытие: <code>unsharp</code>, <code>highBoost</code>, <code>gaussianBlur</code>. Остальные методы выполняются в главном потоке.</li><li>Изображение делится на горизонтальные полосы. Каждый воркер получает полосу с <code>radius</code> строк сверху и снизу (halo), считает только центральные строки и возвращает фрагмент. Halo исключает швы: вертикальная свёртка ядра не выходит за пределы полосы.</li><li>Буферы полосы и ядра передаются как transferable (<code>postMessage(payload, [stripe.buffer, kernel.buffer])</code>), без лишнего копирования.</li><li>Если <code>Worker</code> недоступен, потоков меньше двух или воркер завершился ошибкой, выполняется синхронный расчёт в главном потоке. Модель отдельно обрабатывает исключение и повторяет метод синхронно; в состоянии честно отображается <code>threadsUsed = 1</code>.</li><li>Прогресс воркеров передаётся в модель и отображается в прогресс-баре; подпись показывает число потоков и число завершённых полос.</li></ul>
+<p>Измерения из <code>docs/analysis/results.md</code> получены для изображений 900 × 600 в Node v24.20.0, одним прогоном, без прогрева, синхронными функциями ядра (не через Web Workers). Это ориентировочные значения, а не строгий бенчмарк.</p>
+<div class="table-wrap"><table><thead><tr><th>Метод (900 × 600)</th><th class="align-right">Диапазон времени, мс</th><th>Пример</th></tr></thead><tbody><tr><td>Unsharp Mask</td><td class="align-right">156.9–205.9</td><td>205.0 на <code>detail-blurred.png</code></td></tr><tr><td>High-Boost</td><td class="align-right">154.2–216.6</td><td>208.3 на <code>detail-blurred.png</code></td></tr><tr><td>Лапласиан 4</td><td class="align-right">51.8–72.8</td><td>68.2 на <code>detail-blurred.png</code></td></tr><tr><td>Резкость 3×3</td><td class="align-right">48.1–62.0</td><td>54.9 на <code>detail-blurred.png</code></td></tr><tr><td>High-pass</td><td class="align-right">153.6–213.1</td><td>199.9 на <code>detail-blurred.png</code></td></tr><tr><td>Линейный контраст</td><td class="align-right">8.1–19.7</td><td>10.6 на <code>detail-lowcontrast.png</code></td></tr><tr><td>Автоконтраст</td><td class="align-right">6.7–9.9</td><td>9.9 на <code>detail-lowcontrast.png</code></td></tr><tr><td>Эквализация RGB</td><td class="align-right">6.1–9.3</td><td>9.1 на <code>detail-lowcontrast.png</code></td></tr><tr><td>Эквализация HSV</td><td class="align-right">26.1–54.6</td><td>30.3 на <code>detail-lowcontrast.png</code></td></tr><tr><td>Эквализация Ч/Б</td><td class="align-right">9.3–15.2</td><td>9.9 на <code>detail-lowcontrast.png</code></td></tr><tr><td>CLAHE 8 × 8</td><td class="align-right">31.9–86.8</td><td>83.3 на <code>detail-lowcontrast.png</code></td></tr><tr><td>Sobel (обе карты)</td><td class="align-right">137.0–210.7</td><td>137.0 на <code>detail-sharp.png</code></td></tr></tbody></table></div>
+<p>Отдельно: на <code>detail-dark.png</code> CLAHE заняла 51.7 мс, на <code>detail-mixed.png</code> — 72.5 мс, на <code>detail-overexposed.png</code> — 55.0 мс. Unsharp на <code>detail-noisy.png</code> — 205.9 мс. Все значения — один прогон на машине разработки; браузерные и многопоточные замеры в анализ не входят.</p>
+<h2 id="8-kak-zapustit">8. Как запустить</h2>
+<p>Самый быстрый способ для каждой ОС:</p>
+<ul><li><strong>Windows:</strong> дважды щёлкните <code>start-windows.bat</code>.</li><li><strong>macOS:</strong> выполните <code>sh start-macos.command</code> (или один раз <code>chmod +x start-macos.command</code>, затем двойной щелчок).</li><li><strong>Linux:</strong> выполните <code>sh start-linux.sh</code>.</li><li><strong>Универсально, если установлен Node.js 18+:</strong> <code>node serve.mjs</code> — сервер сам откроет <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a> и выберет свободный порт в диапазоне 8000–8020, если 8000 занят.</li><li><strong>Или через npm:</strong> <code>npm start</code>.</li><li><strong>Запасной вариант с Python 3:</strong> <code>python3 -m http.server 8000</code>, затем откройте <a href="http://localhost:8000/">http://localhost:8000/</a>.</li></ul>
+<blockquote><p><strong>Важно:</strong> открывать <code>index.html</code> напрямую через <code>file://</code> нельзя — приложение не заработает. ES-модули, <code>fetch</code> и Web Workers требуют HTTP-origin, а браузер блокирует их при загрузке с локального файла (включая ограничения безопасности canvas). Если открыть <code>index.html</code> как файл, приложение теперь показывает красно-янтарный баннер с объяснением, что нужен локальный сервер.</p></blockquote>
+<p>Почему нельзя открыть <code>index.html</code> через <code>file://</code>:</p>
+<ul><li>ES-модули загружаются по правилам CORS; <code>file://</code> не даёт нормальный origin для импорта <code>js/app.js</code>.</li><li>Приложение читает <code>images/manifest.json</code> через <code>fetch</code>; для <code>file://</code> запрос блокируется.</li><li>Web Workers загружаются как модули по URL; на <code>file://</code> это также ограничено.</li></ul>
+<p>Если ничего не открывается:</p>
+<ul><li>Убедитесь, что используется сервер, а не <code>file://</code>.</li><li>Проверьте, что окно терминала с сервером остаётся открытым.</li><li>Посмотрите напечатанный в терминале URL и порт — возможно, выбран не 8000.</li><li>На Windows разрешите Node.js или Python доступ через запрос брандмауэра для localhost.</li><li>Обновите браузер до актуальной версии.</li></ul>
+<p>Приложение готово к GitHub Pages. После публикации каталога <code>laba3/</code> страница будет доступна по адресу:</p>
+<p><a href="https://vbub26-ux.github.io/PCG/laba3/">https://vbub26-ux.github.io/PCG/laba3/</a></p>
+<p>Чтобы деплой сработал, коммит с <code>laba3</code> должен быть отправлен в репозиторий (<code>git push origin main</code>); публикация выполняется через <code>.github/workflows/deploy.yml</code>. В настройках GitHub-репозитория <strong>Settings → Pages → Source</strong> должно быть выбрано <strong>GitHub Actions</strong>, а не «Deploy from a branch». В репозитории уже есть <code>.nojekyll</code> и относительные пути, поэтому дополнительная настройка не требуется.</p>
+<h2 id="9-testirovanie-i-vosproizvodimost-analiza">9. Тестирование и воспроизводимость анализа</h2>
+<pre class="doc-code"><code class="language-bash">cd laba3
+npm test                 # node --test</code></pre>
+<p>В текущем окружении: <strong>23/23 теста проходят</strong> — 14 тестов ядра и 9 тестов модели.</p>
+<p>Что покрывают 14 тестов ядра:</p>
+<ul><li>все пять режимов <code>edgeIndex</code>, включая различия <code>reflect</code> и <code>mirror</code> на массивах размера 5 и 7;</li><li><code>ImageBuffer</code>: доступ к пикселям, <code>fromGray</code>, <code>luma</code>, <code>clone</code>;</li><li>обратимость RGB ↔ HSV в пределах одного уровня квантования;</li><li>полнота гистограмм и корректность статистик;</li><li>линейный контраст, автоконтраст и клампинг;</li><li>монотонность эквализации, заполнение диапазона и сохранение оттенка в HSV;</li><li>детерминированность CLAHE, рост локального контраста и обработка неудобных размеров;</li><li>совпадение разделяемых гауссова и box-размытия с полной 2D-свёрткой (допуск ≤ 2 уровня);</li><li>конечность всех режимов краёв и различие результатов у границ;</li><li>рост резкости после лапласиана, unsharp и high-boost; серость high-pass;</li><li>соответствие углов Sobel ориентации контуров и валидность RGBA карты направлений;</li><li>совпадение полосовой свёртки <code>convolveStripeRGBA</code> с полным размытием (допуск ≤ 1 уровень);</li><li>отсутствие DOM-зависимостей у ядра и безопасный откат параллельного API в Node;</li><li>поведение LUT и гистограмм на вырожденных входах.</li></ul>
+<p>Что покрывают 9 тестов модели:</p>
+<ul><li>метаданные всех 16 методов, параметров и лимитов потоков;</li><li><code>setSource</code>: гистограммы, статистика и очистка результата;</li><li>применение линейного метода, статус <code>ready</code>, очистка <code>dirty</code>;</li><li>клампинг диапазонов и разбор checkbox;</li><li><code>reset</code> и <code>commitResult</code>;</li><li>переключение метода с сохранением числа потоков;</li><li>честный откат параллельных методов на один поток в Node;</li><li>подписки и отписки;</li><li>безопасный <code>apply()</code> без источника.</li></ul>
+<p>Пересоздать анализ и SVG-гистограммы:</p>
+<pre class="doc-code"><code class="language-bash">node tools/analyze.mjs</code></pre>
+<p>Команда перезаписывает <code>docs/analysis/results.json</code>, <code>results.md</code>, <code>summary.md</code> и 11 SVG-файлов. Она использует только встроенные модули Node и локальный PNG-декодер <code>tools/png.mjs</code>.</p>
+<p>Пересоздать тестовую базу изображений:</p>
+<pre class="doc-code"><code class="language-bash">python3 tools/generate_test_images.py</code></pre>
+<p>Генератор детерминирован (seed <code>20260303</code>), создаёт девять PNG 900 × 600 и <code>images/manifest.json</code>. Для запуска генератора нужен Python 3 и Pillow; само веб-приложение от Pillow не зависит.</p>
+<h2 id="10-kratkoe-rezyume-analiza">10. Краткое резюме анализа</h2>
+<p>Подробности — в <code>docs/REPORT.md</code> и <code>docs/analysis/summary.md</code>; исходные числа — в <code>docs/analysis/results.md</code>.</p>
+<ul><li><strong>Линейное растяжение против эквализации.</strong> На <code>detail-lowcontrast.png</code> автоконтраст 0.5 % поднимает σ с 18.70 до 61.34, а эквализация HSV — до 72.41. Линейный вариант предсказуемее по отсечению (clip 2.63 % против 2.27 %), но эквализация заполняет пустые уровни и даёт более высокий контраст.</li><li><strong>RGB против HSV.</strong> На том же изображении эквализация RGB меняет разброс средних RGB с 10.77 до 0.65 и насыщенность с 0.159 до 0.409; HSV-вариант сохраняет насыщенность (0.158) и не сдвигает оттенок. За цветовой баланс RGB-эквализация платит цветом.</li><li><strong>CLAHE на тенях и смешанных сценах.</strong> На <code>detail-dark.png</code> локальный контраст растёт с 15.22 до 30.19, на <code>detail-mixed.png</code> — с 11.09 до 33.40. На mixed CLAHE даёт p1/p99 = 20/205 и clip 0.01 %, тогда как глобальная эквализация HSV растягивает до 3/234 и clip 0.26 %.</li><li><strong>Unsharp против лапласиана и high-boost.</strong> На <code>detail-blurred.png</code> unsharp поднимает резкость с 86.2 до 398.7 при σ 49.86; лапласиан — до 1892.5 при σ 48.48; high-boost — до 732.0 при σ 50.65. Лапласиан даёт максимальный акцент, но и максимальный риск шума и ореолов.</li><li><strong>Резкость 3×3.</strong> На <code>detail-blurred.png</code> она даёт резкость 3651.7, но на <code>detail-noisy.png</code> — σ 85.21 и резкость 139201.6: компактное ядро очень агрессивно к шуму. Это быстрый, но не универсальный вариант.</li><li><strong>Порог шума.</strong> На <code>detail-noisy.png</code> unsharp с threshold 0 даёт резкость 27444.3 и σ 68.74; с threshold 12 — 25797.7 и σ 68.14. Выигрыш по резкости около −6.0 %, по σ — около −0.6; при шуме σ = 24 порог 12 отсекает лишь слабую часть перепадов.</li><li><strong>Sobel как диагностика.</strong> Средний |∇| на <code>detail-sharp.png</code> равен 71.57 против 30.53 на <code>detail-blurred.png</code>; strong edge ratio (|∇| &gt; 128) — 0.147 против 0.041. На <code>detail-noisy.png</code> средний |∇| 122.65 и strong edge ratio 0.226: метрика хорошо отделяет шум от структуры, но не является фильтром улучшения.</li><li><strong>Градиент и текст.</strong> На <code>gradient-narrow.png</code> линейное растяжение даёт σ 74.49 и H 7.673, эквализация HSV — σ 71.38 и H 6.377: V не совпадает с luma, поэтому гистограмма яркости выравнивается хуже. На <code>text-lowcontrast.png</code> все три глобальные эквализации дают одинаковые σ 80.08 и H 1.501, а CLAHE — σ 44.88 и H 6.164 при clip 7.77 %: для тонкого текста локальный метод предпочтительнее.</li></ul>
+<h2 id="11-ogranicheniya">11. Ограничения</h2>
+<ul><li>HSV-эквализация и CLAHE в режиме HSV меняют только V, поэтому в модели сохраняют оттенок и насыщенность; после 8-битного квантования и клампинга насыщенность может немного измениться (в замере 0.159 → 0.158). В RGB-режиме сдвиг насыщенности существенный (0.159 → 0.409).</li><li>Глобальная эквализация может пересветить сцену: на <code>detail-dark.png</code> средняя яркость растёт с 52.28 до 88.28, а на <code>detail-overexposed.png</code> клиппинг остаётся высоким (16.47 % у equalize HSV).</li><li>Повышение резкости усиливает шум и ореолы: на <code>detail-noisy.png</code> лапласиан даёт σ 71.73 и клип 18.9 % против 15.5 % у unsharp; high-boost — σ 74.06.</li><li>Изображения больше 24 Мп уменьшаются с высококачественной интерполяцией; исходное разрешение не сохраняется. Это ограничение памяти, а не алгоритма.</li><li>Приложение требует современный браузер с ES-модулями, Canvas 2D и (для многопоточности) Web Workers. Без воркеров расчёт идёт в одном потоке.</li><li>Windows-исполняемого файла нет: по заданию выбран веб-вариант. Приложение запускается через HTTP-сервер.</li><li>Время в <code>docs/analysis/results.md</code> — один прогон на машине разработки без прогрева. Это не строгий бенчмарк: сравнение потоков, браузеров и прогретых запусков требует отдельной методики.</li><li>Поддерживается только 8-битный RGBA; HDR, 16-битные каналы и цветовые профили не учитываются.</li><li>CLAHE — учебная реализация с билинейной интерполяцией LUT; промышленные варианты могут отличаться деталями ограничения и перераспределения.</li></ul>
+<h2 id="12-sootvetstvie-kriteriyam-otsenki">12. Соответствие критериям оценки</h2>
+<div class="table-wrap"><table><thead><tr><th>Критерий</th><th>Что предъявляется</th><th>Подтверждение</th></tr></thead><tbody><tr><td>Корректность методов варианта 3</td><td>6 методов резкости, 6 методов гистограмм/контраста, 2 метода Sobel, 2 вспомогательных</td><td><code>js/core/filters.js</code>, <code>js/core/histogram.js</code>, таблица методов выше</td></tr><tr><td>Полнота набора методов</td><td>16 методов ровно; каждый с собственными параметрами и описанием</td><td><code>js/model/lab3Model.js</code>, тест метаданных</td></tr><tr><td>Тестовая база</td><td>9 синтетических изображений 900 × 600 с разными дефектами и статистиками</td><td><code>images/</code>, <code>images/manifest.json</code>, таблица раздела 4</td></tr><tr><td>Объяснения и теория</td><td>Формулы краёв, гаусса, unsharp, лапласиана, Sobel, CDF, линейного контраста, CLAHE</td><td><code>docs/REPORT.md</code>, модальное окно справки</td></tr><tr><td>Графический интерфейс</td><td>Загрузка, галерея, «до/после», гистограмма, статистика, параметры, прогресс, сохранение</td><td><code>index.html</code>, <code>js/view/</code>, <code>css/style.css</code></td></tr><tr><td>Ручной пиксельный доступ</td><td><code>ImageBuffer</code> на <code>Uint8ClampedArray</code>, ручные циклы, без canvas-фильтров и библиотек</td><td><code>js/core/imageBuffer.js</code>, <code>js/core/filters.js</code></td></tr><tr><td>Обработка краёв</td><td>5 режимов: clamp, reflect, mirror, wrap, zero</td><td><code>js/core/imageBuffer.js</code>, тест <code>edgeIndex</code></td></tr><tr><td>Разделяемые фильтры</td><td>Гаусс и box двумя проходами; проверка совпадения с 2D-свёрткой</td><td><code>js/core/filters.js</code>, тест разделяемости</td></tr><tr><td>CLAHE</td><td>Тайлы, clip limit, перераспределение, билинейная интерполяция, режимы HSV/ЧБ/RGB</td><td><code>js/core/histogram.js</code>, тест CLAHE</td></tr><tr><td>Многопоточность</td><td>Web Workers, полосы с halo, transferable buffers, откат на синхронный расчёт</td><td><code>js/core/parallel.js</code>, <code>js/core/blurWorker.js</code></td></tr><tr><td>Sobel: угол и направление</td><td>Карта модуля и цветная карта направлений</td><td><code>js/core/filters.js</code>, тест Sobel</td></tr><tr><td>Отчёт и анализ</td><td>README, REPORT, 11 SVG, <code>results.json</code>, <code>results.md</code>, <code>summary.md</code></td><td><code>docs/</code>, <code>docs/analysis/</code></td></tr><tr><td>Автотесты</td><td>23 теста: 14 ядра + 9 модели, все проходят</td><td><code>tests/</code>, <code>npm test</code></td></tr><tr><td>Отсутствие зависимостей</td><td>Нет <code>dependencies</code>; только нативные модули и Node built-ins</td><td><code>package.json</code></td></tr></tbody></table></div>
+<p><strong>Почему это уровень 9–10.</strong> Работа закрывает не только базовый вариант 3, но и расширенные пункты 10A: ручной RGBA-доступ, пять режимов краёв, разделяемые свёртки, CLAHE с билинейной интерполяцией, многопоточную свёртку с halo и честным fallback, карту направлений Собеля. Дополнительно есть воспроизводимый анализ с метриками, 11 гистограммами, 23 автотестами и подробным отчётом с формулами и сравнением методов. Это даёт основания претендовать на 9–10 при условии успешной защиты: нужно уметь объяснить, почему выбран тот или иной метод, как устроены края и CLAHE, откуда берутся числа и какие у подхода ограничения.</p>
+<h2 id="13-dokumentatsiya">13. Документация</h2>
+<ul><li><a href="doc-viewer.html?src=README.md">README в браузере</a></li><li><a href="doc-viewer.html?src=docs%2FREPORT.md">Отчёт в браузере</a></li><li><a href="doc-viewer.html?src=docs%2Fanalysis%2Fsummary.md">Краткое резюме в браузере</a></li><li><a href="docs/REPORT.html">Аналитический отчёт</a> — постановка задачи, архитектура, формулы, методика, результаты, рекомендации.</li><li><a href="docs/analysis/summary.html">Краткое резюме анализа</a> — ключевые числа и выводы.</li><li><a href="docs/analysis/results.html">Полные результаты</a> — таблицы по всем изображениям и методам.</li><li><a href="docs/analysis/results.json">JSON с результатами</a> — машинно-читаемые данные.</li><li><a href="docs/analysis/">Гистограммы</a> — 11 SVG-файлов с распределениями до/после.</li></ul>
+<h3 id="gistogrammy-analiza">Гистограммы анализа</h3>
+<p>Все диаграммы лежат в <code>docs/analysis/</code> и открываются как SVG:</p>
+<ul><li><a href="docs/analysis/lowcontrast-linear.svg">Низкий контраст: линейное растяжение</a></li><li><a href="docs/analysis/lowcontrast-equalize-hsv.svg">Низкий контраст: эквализация HSV</a></li><li><a href="docs/analysis/lowcontrast-clahe.svg">Низкий контраст: CLAHE</a></li><li><a href="docs/analysis/dark-equalize-hsv.svg">Тень: эквализация HSV</a></li><li><a href="docs/analysis/dark-clahe.svg">Тень: CLAHE</a></li><li><a href="docs/analysis/blurred-unsharp.svg">Размытие: unsharp mask</a></li><li><a href="docs/analysis/blurred-laplacian.svg">Размытие: лапласиан</a></li><li><a href="docs/analysis/gradient-linear.svg">Градиент: линейное растяжение</a></li><li><a href="docs/analysis/gradient-equalize-hsv.svg">Градиент: эквализация HSV</a></li><li><a href="docs/analysis/mixed-clahe.svg">Смешанное: CLAHE</a></li><li><a href="docs/analysis/noisy-unsharp.svg">Шум: unsharp и порог</a></li></ul>
+  </article>
+</body>
+</html>

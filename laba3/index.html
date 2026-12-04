@@ -10,6 +10,14 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div id="file-protocol-warning" class="file-warning" hidden role="alert">
+    <div class="file-warning-inner">
+      <b>Приложение не может работать через file://</b>
+      <p>Этот файл открыт напрямую с диска, поэтому ES-модули и загрузка изображений заблокированы браузером. Запустите локальный сервер:</p>
+      <p>Windows: двойной клик по <code>start-windows.bat</code> · macOS: <code>sh start-macos.command</code> · Linux: <code>sh start-linux.sh</code></p>
+      <p>Или вручную: <code>python3 -m http.server 8000</code> и откройте <code>http://localhost:8000/</code>.</p>
+    </div>
+  </div>
   <header class="site-header">
     <div class="header-inner">
       <div class="header-text">
@@ -18,10 +26,9 @@
         <p class="subtitle">Высокочастотные фильтры · гистограммы · линейное контрастирование · CLAHE</p>
       </div>
       <nav class="header-actions" aria-label="Навигация">
-        <a class="btn btn-ghost" href="README.md">README</a>
-        <a class="btn btn-ghost" href="docs/REPORT.md">Отчёт</a>
+        <a class="btn btn-ghost" href="README.html">README</a>
+        <a class="btn btn-ghost" href="docs/REPORT.html">Отчёт</a>
         <button type="button" class="btn btn-accent" id="btn-help">Справка</button>
-        <a class="btn btn-ghost" href="../">Все лабораторные</a>
       </nav>
     </div>
   </header>
@@ -351,5 +358,11 @@
   </div>
 
   <script type="module" src="js/app.js"></script>
+  <script>
+    if (window.location.protocol === 'file:') {
+      var warning = document.getElementById('file-protocol-warning');
+      if (warning) warning.hidden = false;
+    }
+  </script>
 </body>
 </html>
