@@ -1,10 +1,4 @@
 #!/usr/bin/env node
-// Генератор тестовых изображений для парсеров заголовков (JPEG/GIF/TIFF/BMP/PNG/PCX).
-//
-// Режимы:
-//   node tools/generate-test-images.mjs              — 20 маленьких тестовых файлов → tests/images/
-//   node tools/generate-test-images.mjs --big [МиБ]  — демо-папка для демонстрации быстродействия
-//                                                     (по умолчанию 2048 МиБ ≈ 2 ГиБ) → demo-folder/
 
 import { closeSync, mkdirSync, openSync, writeFileSync, writeSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -292,17 +286,36 @@ const FILES = [
   ['pcx-24bit.pcx', buildPcx({ version: 3, nPlanes: 3, vgaPalette: false })]
 ];
 
-// ---------------------------------------------------------------------------
-// Режим --big: папка большого объёма для демонстрации быстродействия.
-// Заголовки строятся обычными билдерами, тело файла (сотни килобайт — мегабайты)
-// дописывается нулевыми кусками поверх файлового дескриптора — без zeros()/pack(),
-// поэтому память не зависит от размера файла. ПКХ-файлы с VGA-палитрой получают
-// хвост 0x0C + 768 нулей последними 769 байтами файла.
-// ---------------------------------------------------------------------------
+const VARIANT_FILES = FILES.map(([name, bytes]) => ['variant-' + name, bytes]);
+
+const UNSUPPORTED_FILES = [
+  ['unsupported-sample.webp', pack([
+    ascii('RIFF'), u32le(12), ascii('WEBP'), ascii('VP8 '), u32le(0)
+  ])],
+  ['unsupported-sample.txt', pack([ascii('This is a plain text file, not an image.\n')])],
+  ['unsupported-sample.avif', pack([
+    u32be(24), ascii('ftyp'), ascii('avif'), u32be(0), ascii('mif1'), ascii('avif')
+  ])]
+];
+
+const BROKEN_FILES = [
+  ['broken-no-sof.jpg', pack([[0xFF, 0xD8, 0xFF, 0xD9]])],
+  ['broken-no-ihdr.png', pack([
+    [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A],
+    u32be(13), ascii('IDAT')
+  ])],
+  ['broken-ifd.tif', pack([ascii('II'), u16le(42), u32le(0xFFFFFF00)])],
+  ['broken-dib.bmp', pack([
+    [0x42, 0x4D], u32le(18), [0, 0, 0, 0], u32le(18), u32le(1000)
+  ])],
+  ['broken-truncated.pcx', pack([[0x0A], zeros(63)])]
+];
+
+const EXTRA_FILES = [...VARIANT_FILES, ...UNSUPPORTED_FILES, ...BROKEN_FILES];
 
 const MIB = 1024 * 1024;
 const BIG_DEFAULT_MIB = 2048;
-const BIG_REF_MIB = 2048; // объём, на который рассчитаны доли форматов
+const BIG_REF_MIB = 2048;
 const BIG_MIN_FILE_BYTES = 16 * 1024;
 const PAD_CHUNK = Buffer.alloc(MIB);
 
@@ -360,9 +373,6 @@ function writePadded(filePath, headerBytes, totalBytes, tailBytes) {
   return header.length + body + tailLen;
 }
 
-// BMP на много мегабайт нельзя строить через buildBmpInfo с большим height
-// (imageSize прошёл бы через zeros()), поэтому заголовок строится с height = 1,
-// а затем в буфере исправляются bfSize, biHeight и biSizeImage.
 function buildBigBmpHeader(width, height, xppm, yppm) {
   const header = Buffer.from(buildBmpInfo({ width, height: 1, bpp: 24, xppm, yppm }));
   const offBits = header.readUInt32LE(10);
@@ -392,7 +402,7 @@ function planBmpJobs(count, perFile, jitter) {
     const height = Math.max(1, Math.floor((target - 54) / rowSize));
     const built = buildBigBmpHeader(width, height, ppm, ppm);
     jobs.push({
-      format: 'BMP', ext: 'bmp', prefix: 'render', bytes: built.totalBytes,
+      format: 'BMP', ext: i % 2 ? 'dib' : 'bmp', prefix: 'render', bytes: built.totalBytes,
       write: (path) => writePadded(path, built.header, built.totalBytes)
     });
   }
@@ -438,7 +448,7 @@ function planTiffJobs(count, perFile, jitter) {
       xres: res, yres: res
     };
     jobs.push({
-      format: 'TIFF', ext: 'tif', prefix: 'scan', bytes: target,
+      format: 'TIFF', ext: i % 2 ? 'tiff' : 'tif', prefix: 'scan', bytes: target,
       write: (path) => writePadded(path, buildTiff(opts), target)
     });
   }
@@ -501,6 +511,7 @@ function planJpegJobs(budgetBytes, perFile, jitter) {
     { units: 2, xd: 300, yd: 300 },
     { units: 3, xd: 28, yd: 28 }
   ];
+  const exts = ['jpg', 'jpeg', 'jfif'];
   const jobs = [];
   let left = budgetBytes;
   let j = 0;
@@ -516,8 +527,9 @@ function planJpegJobs(budgetBytes, perFile, jitter) {
       exif: j % 7 === 3,
       units: v.units, xd: v.xd, yd: v.yd
     };
+    const ext = j % 13 === 0 ? 'JPG' : exts[j % exts.length];
     jobs.push({
-      format: 'JPEG', ext: 'jpg', prefix: 'photo', bytes: size,
+      format: 'JPEG', ext: ext, prefix: 'photo', bytes: size,
       write: (path) => writePadded(path, buildJpeg(opts), size)
     });
     left -= size;
@@ -536,16 +548,20 @@ const BIG_FIXED_SPECS = [
 
 export function generateBigFolder(targetMiB, outDir) {
   const targetBytes = Math.round(targetMiB * MIB);
+  const gitignore = '*\n!.gitignore\n';
+  const extraBytes = Buffer.byteLength(gitignore) +
+    EXTRA_FILES.reduce((sum, [, bytes]) => sum + bytes.length, 0);
+  const planBytes = Math.max(0, targetBytes - extraBytes);
   const rand = mulberry32(0x1B16C0DE);
   const jitter = () => 0.8 + rand() * 0.4;
 
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, '.gitignore'), '*\n!.gitignore\n');
+  writeFileSync(join(outDir, '.gitignore'), gitignore);
 
   const fixedJobs = {};
   let fixedPlanned = 0;
   for (const spec of BIG_FIXED_SPECS) {
-    const budget = Math.round(targetBytes * spec.count * spec.mib / BIG_REF_MIB);
+    const budget = Math.round(planBytes * spec.count * spec.mib / BIG_REF_MIB);
     let perFile = Math.min(budget / spec.count, spec.mib * MIB);
     perFile = Math.max(perFile, BIG_MIN_FILE_BYTES);
     const count = Math.max(1, Math.round(budget / perFile));
@@ -554,7 +570,7 @@ export function generateBigFolder(targetMiB, outDir) {
     for (const job of jobs) fixedPlanned += job.bytes;
   }
 
-  const jpegBudget = Math.max(0, targetBytes - fixedPlanned);
+  const jpegBudget = Math.max(0, planBytes - fixedPlanned);
   let jpegJobs = [];
   if (jpegBudget >= 64 * 1024) {
     let count = Math.max(1, Math.round(jpegBudget / (3.25 * MIB)));
@@ -593,10 +609,20 @@ export function generateBigFolder(targetMiB, outDir) {
     written += bytes;
   }
 
+  let extraWritten = 0;
+  for (const [name, bytes] of EXTRA_FILES) {
+    writeFileSync(join(outDir, name), bytes);
+    extraWritten += bytes.length;
+    number++;
+  }
+  written += extraWritten;
+
   for (const format of ['JPEG', 'BMP', 'PNG', 'TIFF', 'GIF', 'PCX']) {
     const s = stats[format] || { count: 0, bytes: 0 };
     console.log(format.padEnd(5) + ': ' + pluralFiles(s.count) + ', ' + humanSize(s.bytes));
   }
+  console.log('Дополнительно: ' + pluralFiles(EXTRA_FILES.length) + ', ' +
+    humanSize(extraWritten) + ' (варианты, ошибки, пропуски)');
   console.log('Готово: ' + pluralFiles(number) + ', ' + humanSize(written) + ' → ' + absDir);
   console.log('Эта папка — набор для демонстрации быстродействия обработки: выберите её в приложении.');
   return { files: number, bytes: written, dir: absDir };
@@ -615,9 +641,12 @@ function writeTestImages() {
 
 const USAGE = [
   'Использование:',
-  '  node tools/generate-test-images.mjs              20 тестовых файлов → tests/images/',
-  '  node tools/generate-test-images.mjs --big [МиБ]  демо-папка для демонстрации быстродействия → demo-folder/',
-  '                                                   МиБ — число ≥ 1 (по умолчанию 2048)'
+  '  node tools/generate-test-images.mjs                        20 тестовых файлов → tests/images/',
+  '  node tools/generate-test-images.mjs --big                  2048 МиБ → demo-folder/',
+  '  node tools/generate-test-images.mjs --big 512              512 МиБ → demo-folder/',
+  '  node tools/generate-test-images.mjs --big 2048 --out <dir> выбранный объём → <dir>',
+  '  Параметры --big, число МиБ и --out можно указывать в любом порядке;',
+  '  число МиБ — ≥ 1 (по умолчанию 2048), без --big каталог не создаётся.'
 ].join('\n');
 
 const isCli = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
@@ -626,18 +655,38 @@ if (isCli) {
   const args = process.argv.slice(2);
   if (args.length === 0) {
     writeTestImages();
-  } else if (args[0] === '--big' && args.length <= 2) {
-    let mib = BIG_DEFAULT_MIB;
-    if (args.length === 2) {
-      if (!/^\d+(\.\d+)?$/.test(args[1]) || Number(args[1]) < 1) {
-        console.error(USAGE);
-        process.exit(1);
-      }
-      mib = Number(args[1]);
-    }
-    generateBigFolder(mib, join(dirname(fileURLToPath(import.meta.url)), '..', 'demo-folder'));
   } else {
-    console.error(USAGE);
-    process.exit(1);
+    let big = false;
+    let mib = BIG_DEFAULT_MIB;
+    let mibSet = false;
+    let outDir = null;
+    let valid = true;
+
+    for (let i = 0; i < args.length && valid; i++) {
+      const arg = args[i];
+      if (arg === '--big') {
+        if (big) valid = false;
+        else big = true;
+      } else if (arg === '--out') {
+        if (outDir !== null || i + 1 >= args.length) valid = false;
+        else outDir = args[++i];
+      } else if (/^\d+(\.\d+)?$/.test(arg)) {
+        if (mibSet || Number(arg) < 1) valid = false;
+        else {
+          mib = Number(arg);
+          mibSet = true;
+        }
+      } else {
+        valid = false;
+      }
+    }
+
+    if (!valid || !big) {
+      console.error(USAGE);
+      process.exit(1);
+    }
+
+    const base = join(dirname(fileURLToPath(import.meta.url)), '..');
+    generateBigFolder(mib, outDir ? resolve(outDir) : join(base, 'demo-folder'));
   }
 }
