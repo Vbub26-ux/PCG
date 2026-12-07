@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Лабораторные работы по цифровой обработке изображений: цветовые модели, разбор форматов файлов, фильтры высоких частот и гистограммы.">
+  <meta name="description" content="Лабораторные работы по цифровой обработке изображений: цветовые модели, разбор форматов файлов, фильтры и гистограммы, базовые растровые алгоритмы.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f6bff'/><path d='M22 70h56M22 58h40M22 46h52M22 34h30M22 22h44' stroke='white' stroke-width='7' stroke-linecap='round'/><circle cx='76' cy='26' r='7' fill='%23f59e0b'/></svg>">
   <title>Лабораторные работы по цифровой обработке изображений</title>
   <style>
     :root {
@@ -371,21 +372,23 @@
         <a href="laba1/">Лабораторная 1</a>
         <a href="laba2/">Лабораторная 2</a>
         <a href="laba3/">Лабораторная 3</a>
+        <a href="laba4/">Лабораторная 4</a>
         <a href="https://github.com/Vbub26-ux/PCG" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="page-title">
-        <p class="eyebrow">Практикум · вариант 3</p>
+        <p class="eyebrow">Практикум · лабораторные 1–4</p>
         <h1 id="page-title">Лабораторные работы по цифровой обработке изображений</h1>
         <p class="lead">
-          Три самостоятельных веб-приложения: преобразование цветовых моделей, разбор заголовков
-          графических файлов и обработка изображений фильтрами высоких частот с анализом гистограмм.
-          Всё работает прямо в браузере, без установки и внешних библиотек.
+          Четыре самостоятельных веб-приложения: преобразование цветовых моделей, разбор заголовков
+          графических файлов, обработка изображений фильтрами высоких частот с анализом гистограмм
+          и базовые растровые алгоритмы с бенчмарком. Всё работает прямо в браузере, без установки
+          и внешних библиотек.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="laba3/">Открыть лабораторную 3 <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="laba4/">Открыть лабораторную 4 <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="https://github.com/Vbub26-ux/PCG" target="_blank" rel="noopener noreferrer">Исходный код на GitHub</a>
         </div>
       </section>
@@ -411,13 +414,23 @@
           <span class="card-meta">Открыть работу <span aria-hidden="true">→</span></span>
         </a>
 
-        <a class="card featured" href="laba3/">
-          <span class="tag">Вариант 3</span>
+        <a class="card" href="laba3/">
           <span class="card-num" aria-hidden="true">03</span>
           <h2>Фильтры и гистограммы</h2>
           <p>
             Фильтры высоких частот, построение гистограмм, линейное контрастирование, эквализация
             и CLAHE. Пять режимов обработки краёв, ручной пиксельный доступ и многопоточная свёртка.
+          </p>
+          <span class="card-meta">Открыть работу <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="card featured" href="laba4/">
+          <span class="tag">Лабораторная 4</span>
+          <span class="card-num" aria-hidden="true">04</span>
+          <h2>Базовые растровые алгоритмы</h2>
+          <p>
+            Пошаговый алгоритм и DDA, Брезенхем для отрезков и окружностей, Ву, Кастл–Питвей,
+            виртуальный растр, бенчмарк 100k/50k, оси, сетка и масштабирование.
           </p>
           <span class="card-meta">Открыть работу <span aria-hidden="true">→</span></span>
         </a>
@@ -432,15 +445,17 @@
           </svg>
         </span>
         <p>
-          <strong>Лабораторная 3 — веб-приложение.</strong> Она работает в современных браузерах
-          (Chrome, Firefox, Safari, Edge) и не требует установки. Для загрузки собственных
-          изображений и сохранения результата достаточно открыть страницу работы.
+          <strong>Лабораторная 4 — веб-приложение.</strong> Пошаговый алгоритм, ЦДА, Брезенхем,
+          сглаживание Ву и Кастл–Питвей работают с виртуальным растром, а встроенный бенчмарк
+          измеряет 100 000 отрезков и 50 000 окружностей. Всё работает в современных браузерах
+          (Chrome, Firefox, Safari, Edge) без установки и внешних библиотек: достаточно открыть
+          страницу работы.
         </p>
       </aside>
     </main>
 
     <footer class="site">
-      <span>Цифровая обработка изображений · лабораторные работы 1–3</span>
+      <span>Цифровая обработка изображений · лабораторные работы 1–4</span>
       <span><a href="https://github.com/Vbub26-ux/PCG" target="_blank" rel="noopener noreferrer">github.com/Vbub26-ux/PCG</a></span>
     </footer>
   </div>

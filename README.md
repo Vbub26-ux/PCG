@@ -1,6 +1,6 @@
-> **Лабораторные работы:** [1 — цветовые модели](laba1/README.md) · [2 — разбор форматов](laba2/README.md) · [3 — фильтры и гистограммы](laba3/README.md)
+> **Лабораторные работы:** [1 — цветовые модели](laba1/README.md) · [2 — разбор форматов](laba2/README.md) · [3 — фильтры и гистограммы](laba3/README.md) · [4 — растровые алгоритмы](laba4/README.md)
 >
-> **Демо:** [все лабораторные](https://vbub26-ux.github.io/PCG/) · [лабораторная 3](https://vbub26-ux.github.io/PCG/laba3/)
+> **Демо:** [все лабораторные](https://vbub26-ux.github.io/PCG/) · [лабораторная 3](https://vbub26-ux.github.io/PCG/laba3/) · [лабораторная 4](https://vbub26-ux.github.io/PCG/laba4/)
 
 # Лабораторная работа 1 — Вариант 3: RGB ↔ XYZ ↔ CIELAB
 
