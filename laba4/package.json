@@ -1,0 +1,13 @@
+{
+  "name": "pcg-lab4-raster-algorithms",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Лабораторная работа 4: базовые растровые алгоритмы, виртуальный растр, сглаживание Ву, Кастл–Питвей, бенчмарк",
+  "scripts": {
+    "test": "node --test",
+    "dev": "python3 -m http.server 8000",
+    "start": "node serve.mjs",
+    "bench": "node tools/bench-node.mjs"
+  }
+}

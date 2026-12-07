@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Лабораторная работа 4: пошаговый алгоритм, ЦДА, Брезенхем, окружность и эллипс, дуга Кастла–Питвея, сглаживание Ву, виртуальный растр и интерактивная визуализация.">
+  <title>Лабораторная работа 4 · Растровые алгоритмы</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f6bff'/><path d='M22 70h56M22 58h40M22 46h52M22 34h30M22 22h44' stroke='white' stroke-width='7' stroke-linecap='round'/><circle cx='76' cy='26' r='7' fill='%23f59e0b'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/benchmark.css">
+</head>
+<body>
+  <div id="file-protocol-warning" class="file-warning" hidden role="alert">
+    <div class="file-warning-inner">
+      <b>Приложение не может работать через file://</b>
+      <p>Страница открыта напрямую с диска, поэтому браузер блокирует ES-модули и загрузку JSON. Запустите локальный HTTP-сервер:</p>
+      <p>Windows: двойной клик по <code>start-windows.bat</code> · macOS: <code>sh start-macos.command</code> · Linux: <code>sh start-linux.sh</code></p>
+      <p>Или вручную: <code>python3 -m http.server 8000</code> и откройте <code>http://localhost:8000/</code>.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-text">
+        <p class="eyebrow">Компьютерная графика · Лабораторная работа 4</p>
+        <h1>Растровые алгоритмы: от отрезка до сглаженной дуги</h1>
+        <p class="subtitle">Пошаговый метод, ЦДА, Брезенхем, окружность и эллипс, дуга Кастла–Питвея и линия Ву — на настоящем виртуальном растре.</p>
+      </div>
+      <nav class="header-actions" aria-label="Навигация">
+        <a class="btn btn-ghost" href="doc-viewer.html?src=README.md">README</a>
+        <a class="btn btn-ghost" href="doc-viewer.html?src=docs/REPORT.md">Отчёт</a>
+        <a class="btn btn-ghost" href="https://github.com/Vbub26-ux/PCG" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-accent" href="#benchmark-root">Бенчмарк</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-strip" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="hero-badge">10A · полное соответствие</span>
+        <h2 id="hero-title">Один растр, шесть алгоритмов и честная трассировка</h2>
+        <p>Приложение показывает, как растровые алгоритмы превращают математические примитивы в целочисленные пиксели. Результат хранится в <code>VirtualGrid</code> с интенсивностями от 0 до 1, поэтому сглаживание Ву и наложения видны без потери информации.</p>
+      </div>
+      <ul class="hero-points">
+        <li>10A: вычисления отделены от отрисовки — canvas не рисует линии, дуги и окружности.</li>
+        <li>Все шесть алгоритмов доступны интерактивно и сопровождаются пошаговой таблицей.</li>
+        <li>Есть пресеты из отчёта, бенчмарк, сохранение PNG и доступная клавиатурная навигация.</li>
+      </ul>
+    </div>
+  </section>
+
+  <main class="app-main">
+    <aside class="card control-panel" aria-label="Панель управления построением">
+      <section class="control-section">
+        <h2 class="panel-title">Примитив</h2>
+        <div id="primitive-tabs" class="primitive-tabs" role="tablist" aria-label="Тип примитива">
+          <button type="button" class="primitive-tab is-active" id="tab-line" role="tab" aria-selected="true" tabindex="0" data-primitive="line" aria-controls="params-line">Отрезок</button>
+          <button type="button" class="primitive-tab" id="tab-circle" role="tab" aria-selected="false" tabindex="-1" data-primitive="circle" aria-controls="params-circle">Окружность</button>
+          <button type="button" class="primitive-tab" id="tab-ellipse" role="tab" aria-selected="false" tabindex="-1" data-primitive="ellipse" aria-controls="params-ellipse">Эллипс</button>
+          <button type="button" class="primitive-tab" id="tab-arc" role="tab" aria-selected="false" tabindex="-1" data-primitive="arc" aria-controls="params-arc">Дуга</button>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <div class="field">
+          <label for="algorithm-select">Алгоритм</label>
+          <select id="algorithm-select"></select>
+          <p id="algorithm-hint" class="algorithm-hint">Выберите примитив и алгоритм.</p>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2 class="panel-title">Параметры</h2>
+
+        <div id="params-line" class="param-group" role="tabpanel" aria-labelledby="tab-line" data-param-group="line">
+          <div class="param-grid">
+            <label class="number-field" for="line-x0"><span>x₀, px</span><input id="line-x0" data-param="x0" type="number" min="-60" max="60" step="1" inputmode="numeric"></label>
+            <label class="number-field" for="line-y0"><span>y₀, px</span><input id="line-y0" data-param="y0" type="number" min="-60" max="60" step="1" inputmode="numeric"></label>
+            <label class="number-field" for="line-x1"><span>x₁, px</span><input id="line-x1" data-param="x1" type="number" min="-60" max="60" step="1" inputmode="numeric"></label>
+            <label class="number-field" for="line-y1"><span>y₁, px</span><input id="line-y1" data-param="y1" type="number" min="-60" max="60" step="1" inputmode="numeric"></label>
+          </div>
+          <p class="param-hint">Клик по растру задаёт конец отрезка, Shift+клик — начало.</p>
+        </div>
+
+        <div id="params-circle" class="param-group" role="tabpanel" aria-labelledby="tab-circle" data-param-group="circle" hidden>
+          <div class="param-grid">
+            <label class="number-field" for="circle-cx"><span>x центра, px</span><input id="circle-cx" data-param="cx" type="number" min="-60" max="60" step="1" inputmode="numeric"></label>
+            <label class="number-field" for="circle-cy"><span>y центра, px</span><input id="circle-cy" data-param="cy" type="number" min="-60" max="60" step="1" inputmode="numeric"></label>
+            <label class="number-field param-grid-wide" for="circle-r"><span>радиус r, px</span><input id="circle-r" data-param="r" type="number" min="0" max="40" step="1" inputmode="numeric"></label>
+          </div>
+          <p class="param-hint">Клик по растру переносит центр окружности.</p>
+        </div>
+
+        <div id="params-ellipse" class="param-group" role="tabpanel" aria-labelledby="tab-ellipse" data-param-group="ellipse" hidden>
+          <div class="param-grid">
+            <label class="number-field" for="ellipse-cx"><span>x центра, px</span><input id="ellipse-cx" data-param="cx" type="number" min="-60" max="60" step="1" inputmode="numeric"></label>
+            <label class="number-field" for="ellipse-cy"><span>y центра, px</span><input id="ellipse-cy" data-param="cy" type="number" min="-60" max="60" step="1" inputmode="numeric"></label>
+            <label class="number-field" for="ellipse-rx"><span>радиус rx, px</span><input id="ellipse-rx" data-param="rx" type="number" min="0" max="40" step="1" inputmode="numeric"></label>
+            <label class="number-field" for="ellipse-ry"><span>радиус ry, px</span><input id="ellipse-ry" data-param="ry" type="number" min="0" max="40" step="1" inputmode="numeric"></label>
+          </div>
+          <p class="param-hint">Клик по растру переносит центр эллипса.</p>
+        </div>
+
+        <div id="params-arc" class="param-group" role="tabpanel" aria-labelledby="tab-arc" data-param-group="arc" hidden>
+          <div class="param-grid">
+            <label class="number-field" for="arc-cx"><span>x центра, px</span><input id="arc-cx" data-param="cx" type="number" min="-60" max="60" step="1" inputmode="numeric"></label>
+            <label class="number-field" for="arc-cy"><span>y центра, px</span><input id="arc-cy" data-param="cy" type="number" min="-60" max="60" step="1" inputmode="numeric"></label>
+            <label class="number-field" for="arc-rx"><span>радиус rx, px</span><input id="arc-rx" data-param="rx" type="number" min="0" max="40" step="1" inputmode="numeric"></label>
+            <label class="number-field" for="arc-ry"><span>радиус ry, px</span><input id="arc-ry" data-param="ry" type="number" min="0" max="40" step="1" inputmode="numeric"></label>
+            <label class="number-field" for="arc-start"><span>начало, °</span><input id="arc-start" data-param="start" type="number" min="-720" max="720" step="1" inputmode="numeric"></label>
+            <label class="number-field" for="arc-end"><span>конец, °</span><input id="arc-end" data-param="end" type="number" min="-720" max="720" step="1" inputmode="numeric"></label>
+          </div>
+          <p class="param-hint">Углы задаются в градусах, обход — против часовой стрелки. Если конец меньше начала, к развёртке добавляется 360°.</p>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2 class="panel-title">Растр и отображение</h2>
+        <div class="field">
+          <label for="grid-size">Размер сетки</label>
+          <select id="grid-size"></select>
+        </div>
+        <div class="field">
+          <div class="field-head">
+            <label for="zoom-range">Масштаб клетки</label>
+            <span id="zoom-readout" class="value-pill">20 px / клетка</span>
+          </div>
+          <input id="zoom-range" class="range" type="range" min="10" max="40" step="1" value="20">
+        </div>
+        <div class="toggle-row">
+          <label class="toggle"><input id="toggle-grid" type="checkbox" checked><span>Сетка</span></label>
+          <label class="toggle"><input id="toggle-axes" type="checkbox" checked><span>Оси</span></label>
+          <label class="toggle"><input id="toggle-labels" type="checkbox" checked><span>Подписи</span></label>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <div class="field">
+          <label for="preset-select">Готовый пример</label>
+          <select id="preset-select"></select>
+        </div>
+      </section>
+
+      <section class="control-section action-section">
+        <div class="button-grid">
+          <button type="button" class="btn btn-primary btn-wide" id="btn-build">Построить</button>
+          <button type="button" class="btn" id="btn-reset">Сбросить</button>
+          <button type="button" class="btn btn-accent" id="btn-example">Пример</button>
+          <button type="button" class="btn btn-wide" id="btn-download">Скачать PNG</button>
+        </div>
+        <p id="status-line" class="status-line status-line--idle" aria-live="polite">Готово к построению. Все алгоритмы пишут в VirtualGrid, canvas только отображает его клетки.</p>
+      </section>
+
+      <section class="control-section tech-note">
+        <h2 class="panel-title">Подсказки</h2>
+        <ul class="tech-list">
+          <li>Параметры применяются автоматически с небольшой задержкой; кнопка «Построить» пересобирает растр сразу.</li>
+          <li>Клик по canvas выбирает клетку под курсором. Для отрезка обычный клик меняет конец, Shift+клик — начало.</li>
+          <li>Для линии Ву непрозрачность клетки равна интенсивности: 1 − f и f для двух соседних пикселей.</li>
+        </ul>
+      </section>
+    </aside>
+
+    <div class="workspace">
+      <section class="card raster-panel" aria-labelledby="raster-title">
+        <div class="panel-head panel-head--wrap">
+          <div>
+            <h2 id="raster-title">Виртуальный растр</h2>
+            <p class="panel-subtitle">Клетка — один пиксель растра. Алгоритмы пишут только в Float32Array через offset-адаптер setPixel.</p>
+          </div>
+          <div class="raster-legend" aria-label="Текущий алгоритм">
+            <span id="legend-swatch" class="legend-swatch" aria-hidden="true"></span>
+            <span id="legend-label">Отрезок · Брезенхем</span>
+          </div>
+        </div>
+        <div class="canvas-toolbar">
+          <p id="hover-readout" class="hover-readout" aria-live="off">Наведите курсор на растр, чтобы увидеть мировые координаты клетки.</p>
+          <p id="canvas-help" class="canvas-help">Ось Y направлена вверх. Клик по клетке задаёт координату, Shift+клик — начало отрезка.</p>
+        </div>
+        <div id="canvas-scroll" class="canvas-scroll">
+          <canvas id="raster-canvas" width="900" height="640" tabindex="0" aria-label="Виртуальный растр" aria-describedby="canvas-help">
+            Ваш браузер не поддерживает canvas. Откройте страницу в современном браузере.
+          </canvas>
+        </div>
+      </section>
+
+      <section class="card stats-panel" aria-labelledby="stats-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="stats-title">Статистика построения</h2>
+            <p class="panel-subtitle">Время измеряется только вокруг вызова алгоритма; создание сетки, подсчёт и отрисовка в него не входят.</p>
+          </div>
+        </div>
+        <dl class="stats-grid">
+          <div class="stat">
+            <dt>Уникальные пиксели</dt>
+            <dd id="stat-filled">—</dd>
+            <p class="stat-note">VirtualGrid.countFilled(): клетки с интенсивностью &gt; 0.</p>
+          </div>
+          <div class="stat">
+            <dt>Вызовы setPixel (plots)</dt>
+            <dd id="stat-plots">—</dd>
+            <p class="stat-note">Значение, которое вернул алгоритм; включает повторные выводы и выход за границы.</p>
+          </div>
+          <div class="stat">
+            <dt>Всего шагов</dt>
+            <dd id="stat-steps">—</dd>
+            <p class="stat-note">Из трассировки calculations.js.</p>
+          </div>
+          <div class="stat">
+            <dt>Время алгоритма</dt>
+            <dd id="stat-time">—</dd>
+            <p class="stat-note">performance.now() вокруг вызова ядра (fallback — Date.now()).</p>
+          </div>
+          <div class="stat">
+            <dt>Октант / квадрант</dt>
+            <dd id="stat-position">—</dd>
+            <p class="stat-note">Положение примитива в системе координат растра.</p>
+          </div>
+          <div class="stat">
+            <dt>Сложность</dt>
+            <dd id="stat-complexity">—</dd>
+            <p class="stat-note">Оценка по числу шагов; память растра — O(width × height).</p>
+          </div>
+          <div class="stat stat-wide">
+            <dt>Сетка</dt>
+            <dd id="stat-grid">—</dd>
+            <p class="stat-note">Размер выбран и центрирован на (0, 0); мировые границы видны во всплывающей подсказке.</p>
+          </div>
+        </dl>
+      </section>
+
+      <section class="card trace-panel" aria-labelledby="trace-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="trace-title">Трассировка шагов</h2>
+            <p class="panel-subtitle">Таблица строится из columns и rows, которые возвращает calculations.js.</p>
+          </div>
+        </div>
+        <div class="trace-meta">
+          <p class="trace-formula"><span class="meta-label">Формула</span><code id="trace-formula">—</code></p>
+          <p id="trace-note" class="trace-note">—</p>
+          <p id="trace-caption" class="trace-caption">—</p>
+        </div>
+        <p id="trace-empty" class="trace-empty" hidden>Для текущих параметров таблица шагов пуста.</p>
+        <div id="trace-table-wrap" class="trace-table-wrap" tabindex="0" role="region" aria-label="Прокручиваемая таблица трассировки">
+          <table id="trace-table" class="trace-table">
+            <caption class="sr-only">Пошаговая трассировка выбранного растрового алгоритма</caption>
+            <thead id="trace-thead"></thead>
+            <tbody id="trace-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card coord-panel" aria-labelledby="coord-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="coord-title">Как устроена система координат</h2>
+            <p class="panel-subtitle">Пиксель — это единичный квадрат, а не точка. Алгоритмы работают с целочисленными центрами клеток.</p>
+          </div>
+        </div>
+        <div class="coord-grid">
+          <div class="coord-text">
+            <p><b>Пиксель (x, y)</b> занимает единичный квадрат <code>[x − 0.5, x + 0.5] × [y − 0.5, y + 0.5]</code>. Его центр — целочисленная точка <code>(x, y)</code>, именно её возвращают растровые алгоритмы.</p>
+            <ul class="coord-list">
+              <li>Ось <b>Y направлена вверх</b>: при отрисовке painter переворачивает строки VirtualGrid, поэтому мировая координата y растёт снизу вверх.</li>
+              <li>Сетка центрирована на <code>(0, 0)</code>. Индекс столбца равен <code>x − minX</code>, индекс строки — <code>y − minY</code>; смещение <code>minX/minY</code> показано в статистике.</li>
+              <li>Алгоритмы не знают про canvas: offset-адаптер переводит мировые координаты в индексы и вызывает <code>VirtualGrid.setPixel</code>.</li>
+              <li>Клик по canvas выбирает клетку под курсором; её центр и есть новая координата.</li>
+            </ul>
+          </div>
+          <figure class="coord-figure">
+            <svg viewBox="0 0 460 292" role="img" aria-labelledby="coord-svg-title coord-svg-desc">
+              <title id="coord-svg-title">Пиксель как единичный квадрат на целочисленной сетке</title>
+              <desc id="coord-svg-desc">Оси X и Y проходят через начало координат. Выделенная клетка имеет центр в целочисленной точке (1, 1).</desc>
+              <defs>
+                <pattern id="coord-cells" x="60" y="30" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M40 0H0V40" fill="none" stroke="#dbe4f2" stroke-width="1"></path>
+                </pattern>
+                <marker id="coord-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0L10 5L0 10z" fill="#334155"></path>
+                </marker>
+              </defs>
+              <rect x="60" y="30" width="320" height="200" fill="url(#coord-cells)" stroke="#c9d5e8" stroke-width="1"></rect>
+              <line x1="60" y1="130" x2="398" y2="130" stroke="#334155" stroke-width="1.6" marker-end="url(#coord-arrow)"></line>
+              <line x1="220" y1="230" x2="220" y2="18" stroke="#334155" stroke-width="1.6" marker-end="url(#coord-arrow)"></line>
+              <text x="405" y="134" fill="#1e293b" font-size="13" font-weight="700">x</text>
+              <text x="226" y="24" fill="#1e293b" font-size="13" font-weight="700">y</text>
+              <rect x="220" y="90" width="40" height="40" fill="#fde68a" fill-opacity="0.78" stroke="#f59e0b" stroke-width="2"></rect>
+              <circle cx="240" cy="110" r="4.5" fill="#2f6bff" stroke="#ffffff" stroke-width="2"></circle>
+              <circle cx="220" cy="130" r="4" fill="#f59e0b" stroke="#ffffff" stroke-width="2"></circle>
+              <text x="228" y="126" fill="#92400e" font-size="11" font-weight="700">O(0, 0)</text>
+              <line x1="258" y1="98" x2="300" y2="76" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3 3"></line>
+              <text x="304" y="80" fill="#92400e" font-size="11" font-weight="700">пиксель (x, y)</text>
+              <line x1="246" y1="114" x2="300" y2="118" stroke="#2f6bff" stroke-width="1.2" stroke-dasharray="3 3"></line>
+              <text x="304" y="122" fill="#1f53d8" font-size="11" font-weight="700">центр (1, 1)</text>
+              <text x="60" y="252" fill="#64748b" font-size="11">Единичные квадраты, целочисленные центры</text>
+            </svg>
+            <figcaption>Клетка <code>(x, y)</code> — квадрат вокруг целочисленного центра. Поэтому два алгоритма могут попасть в одну клетку, а подсчёт уникальных пикселей отличается от числа вызовов setPixel.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="benchmark-root" class="card bench-panel" aria-labelledby="benchmark-title"></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><b>Лабораторная работа 4.</b> Виртуальный растр, пошаговый алгоритм, ЦДА, Брезенхем, окружность, эллипс и дуга Кастла–Питвея, сглаживание Ву.</p>
+      <p>Нативные ES-модули · без внешних библиотек и сборки · вычислительное ядро не зависит от DOM.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">Для интерактивного построения требуется JavaScript. Откройте каталог <code>laba4/</code> через локальный HTTP-сервер.</div>
+  </noscript>
+
+  <script type="module" src="js/app.js"></script>
+  <script>
+    if (window.location.protocol === 'file:') {
+      var warning = document.getElementById('file-protocol-warning');
+      if (warning) warning.hidden = false;
+    }
+  </script>
+</body>
+</html>
