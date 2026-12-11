@@ -1,0 +1,183 @@
+{
+  "run": {
+    "node": "v24.20.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "release": "27.2.0",
+    "cpu": "Apple M4",
+    "cpuCount": 10,
+    "totalMemBytes": 17179869184,
+    "hostname": "MacBook-Air-Vladislav-3.local",
+    "date": "2026-12-10T20:46:41.344Z",
+    "elapsedMs": 56376
+  },
+  "config": {
+    "count": 500000,
+    "depths": [
+      4,
+      6,
+      8,
+      10,
+      12
+    ],
+    "densities": [
+      0.02,
+      0.1,
+      0.25,
+      0.5,
+      1
+    ],
+    "seed": 1279345205,
+    "world": {
+      "minX": 0,
+      "minY": 0,
+      "maxX": 10000,
+      "maxY": 10000
+    },
+    "repeats": 2,
+    "algorithm": "sutherland-cohen",
+    "sampleQueries": 40,
+    "seriesDepth": 10,
+    "seriesDensity": 0.25,
+    "maxItems": 16
+  },
+  "result": {
+    "meta": {
+      "count": 500000,
+      "world": {
+        "minX": 0,
+        "minY": 0,
+        "maxX": 10000,
+        "maxY": 10000
+      },
+      "algorithm": "sutherland-cohen",
+      "generatedAt": "2026-12-10T20:46:41.344Z",
+      "repeats": 2,
+      "sampleQueries": 40
+    },
+    "series": {
+      "byDepth": [
+        {
+          "depth": 4,
+          "buildMs": 72.108333,
+          "nodes": 341,
+          "queryMs": 638.3248115000008,
+          "clipMs": 1147.7187924999992,
+          "candidates": 5048792,
+          "visitedNodes": 4800
+        },
+        {
+          "depth": 6,
+          "buildMs": 72.21637499999997,
+          "nodes": 5461,
+          "queryMs": 635.8126479999992,
+          "clipMs": 1157.3253964999972,
+          "candidates": 5048792,
+          "visitedNodes": 59920
+        },
+        {
+          "depth": 8,
+          "buildMs": 167.22079099999974,
+          "nodes": 75325,
+          "queryMs": 567.9400809999979,
+          "clipMs": 1151.1243550000004,
+          "candidates": 5048792,
+          "visitedNodes": 772856
+        },
+        {
+          "depth": 10,
+          "buildMs": 130.69129199999952,
+          "nodes": 75325,
+          "queryMs": 557.8687295000018,
+          "clipMs": 1151.6247945000005,
+          "candidates": 5048792,
+          "visitedNodes": 772856
+        },
+        {
+          "depth": 12,
+          "buildMs": 142.94283299999915,
+          "nodes": 75325,
+          "queryMs": 560.6171490000033,
+          "clipMs": 1207.4452914999993,
+          "candidates": 5048792,
+          "visitedNodes": 772856
+        }
+      ],
+      "byDensity": [
+        {
+          "density": 0.02,
+          "queryMs": 48.155560500006686,
+          "clipMs": 49.58877200000097,
+          "candidates": 408679
+        },
+        {
+          "density": 0.1,
+          "queryMs": 223.984936999992,
+          "clipMs": 404.67383399999926,
+          "candidates": 2028127
+        },
+        {
+          "density": 0.25,
+          "queryMs": 555.5028140000068,
+          "clipMs": 1143.605289499994,
+          "candidates": 5048792
+        },
+        {
+          "density": 0.5,
+          "queryMs": 1067.0728969999946,
+          "clipMs": 2274.110687000006,
+          "candidates": 10079582
+        },
+        {
+          "density": 1,
+          "queryMs": 2088.278771499994,
+          "clipMs": 4573.257647999999,
+          "candidates": 20000000
+        }
+      ],
+      "byCount": [
+        {
+          "count": 125000,
+          "buildMs": 26.45391699999891,
+          "queryMs": 97.27114550000988,
+          "clipMs": 121.48848049997468,
+          "nodes": 21389,
+          "candidates": 1261612
+        },
+        {
+          "count": 250000,
+          "buildMs": 48.563583000002836,
+          "queryMs": 227.38008199996693,
+          "clipMs": 395.39052250002715,
+          "nodes": 24085,
+          "candidates": 2521393
+        },
+        {
+          "count": 500000,
+          "buildMs": 136.27720799999952,
+          "queryMs": 556.3284604999935,
+          "clipMs": 1166.454353000001,
+          "nodes": 75325,
+          "candidates": 5048792
+        },
+        {
+          "count": 1000000,
+          "buildMs": 540.6966250000041,
+          "queryMs": 1072.1931254999981,
+          "clipMs": 2541.8682490000247,
+          "nodes": 87453,
+          "candidates": 10084795
+        }
+      ]
+    },
+    "totals": {
+      "segments": 500000,
+      "buildMs": 1337.170957000004,
+      "queryMs": 8896.731212499966,
+      "clipMs": 18485.676465500022,
+      "candidates": 81725732,
+      "visible": 81725312,
+      "queries": 1120
+    }
+  }
+}

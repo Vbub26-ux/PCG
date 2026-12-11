@@ -55,6 +55,8 @@ export class RasterView {
       paramsCircle: id('params-circle'),
       paramsEllipse: id('params-ellipse'),
       paramsArc: id('params-arc'),
+      paramsParabola: id('params-parabola'),
+      paramsHyperbola: id('params-hyperbola'),
       gridSize: id('grid-size'),
       zoomRange: id('zoom-range'),
       zoomReadout: id('zoom-readout'),
@@ -178,7 +180,9 @@ export class RasterView {
       });
     }
     for (const { name, input } of this.paramInputs) {
-      input.addEventListener('input', () => this._emit('onParam', name, input.value));
+      const emit = () => this._emit('onParam', name, input.value);
+      input.addEventListener('input', emit);
+      if (input.tagName === 'SELECT') input.addEventListener('change', emit);
     }
     if (this.el.gridSize) {
       this.el.gridSize.addEventListener('change', () => this._emit('onGridSize', this.el.gridSize.value));

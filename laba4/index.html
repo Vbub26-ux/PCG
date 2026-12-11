@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Лабораторная работа 4: пошаговый алгоритм, ЦДА, Брезенхем, окружность и эллипс, дуга Кастла–Питвея, сглаживание Ву, виртуальный растр и интерактивная визуализация.">
+  <meta name="description" content="Лабораторная работа 4: пошаговый алгоритм, ЦДА, Брезенхем, окружность, эллипс, дуга, парабола и гипербола Кастла–Питвея, сглаживание Ву, виртуальный растр и интерактивная визуализация.">
   <title>Лабораторная работа 4 · Растровые алгоритмы</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f6bff'/><path d='M22 70h56M22 58h40M22 46h52M22 34h30M22 22h44' stroke='white' stroke-width='7' stroke-linecap='round'/><circle cx='76' cy='26' r='7' fill='%23f59e0b'/></svg>">
   <link rel="stylesheet" href="css/style.css">
@@ -24,8 +24,8 @@
     <div class="header-inner">
       <div class="header-text">
         <p class="eyebrow">Компьютерная графика · Лабораторная работа 4</p>
-        <h1>Растровые алгоритмы: от отрезка до сглаженной дуги</h1>
-        <p class="subtitle">Пошаговый метод, ЦДА, Брезенхем, окружность и эллипс, дуга Кастла–Питвея и линия Ву — на настоящем виртуальном растре.</p>
+        <h1>Растровые алгоритмы: от отрезка до конических сечений</h1>
+        <p class="subtitle">Пошаговый метод, ЦДА, Брезенхем, окружность, эллипс, дуга, парабола и гипербола Кастла–Питвея, линия Ву — на настоящем виртуальном растре.</p>
       </div>
       <nav class="header-actions" aria-label="Навигация">
         <a class="btn btn-ghost" href="doc-viewer.html?src=README.md">README</a>
@@ -40,12 +40,12 @@
     <div class="hero-inner">
       <div class="hero-copy">
         <span class="hero-badge">10A · полное соответствие</span>
-        <h2 id="hero-title">Один растр, шесть алгоритмов и честная трассировка</h2>
+        <h2 id="hero-title">Один растр, девять алгоритмов и любое коническое сечение</h2>
         <p>Приложение показывает, как растровые алгоритмы превращают математические примитивы в целочисленные пиксели. Результат хранится в <code>VirtualGrid</code> с интенсивностями от 0 до 1, поэтому сглаживание Ву и наложения видны без потери информации.</p>
       </div>
       <ul class="hero-points">
-        <li>10A: вычисления отделены от отрисовки — canvas не рисует линии, дуги и окружности.</li>
-        <li>Все шесть алгоритмов доступны интерактивно и сопровождаются пошаговой таблицей.</li>
+        <li>10A: вычисления отделены от отрисовки — canvas не рисует линии, конические сечения и окружности.</li>
+        <li>Все девять алгоритмов доступны интерактивно и сопровождаются пошаговой таблицей.</li>
         <li>Есть пресеты из отчёта, бенчмарк, сохранение PNG и доступная клавиатурная навигация.</li>
       </ul>
     </div>
@@ -60,6 +60,8 @@
           <button type="button" class="primitive-tab" id="tab-circle" role="tab" aria-selected="false" tabindex="-1" data-primitive="circle" aria-controls="params-circle">Окружность</button>
           <button type="button" class="primitive-tab" id="tab-ellipse" role="tab" aria-selected="false" tabindex="-1" data-primitive="ellipse" aria-controls="params-ellipse">Эллипс</button>
           <button type="button" class="primitive-tab" id="tab-arc" role="tab" aria-selected="false" tabindex="-1" data-primitive="arc" aria-controls="params-arc">Дуга</button>
+          <button type="button" class="primitive-tab" id="tab-parabola" role="tab" aria-selected="false" tabindex="-1" data-primitive="parabola" aria-controls="params-parabola">Парабола</button>
+          <button type="button" class="primitive-tab" id="tab-hyperbola" role="tab" aria-selected="false" tabindex="-1" data-primitive="hyperbola" aria-controls="params-hyperbola">Гипербола</button>
         </div>
       </section>
 
@@ -113,6 +115,39 @@
             <label class="number-field" for="arc-end"><span>конец, °</span><input id="arc-end" data-param="end" type="number" min="-720" max="720" step="1" inputmode="numeric"></label>
           </div>
           <p class="param-hint">Углы задаются в градусах, обход — против часовой стрелки. Если конец меньше начала, к развёртке добавляется 360°.</p>
+        </div>
+
+        <div id="params-parabola" class="param-group" role="tabpanel" aria-labelledby="tab-parabola" data-param-group="parabola" hidden>
+          <div class="param-grid">
+            <label class="number-field" for="parabola-cx"><span>x вершины, px</span><input id="parabola-cx" data-param="cx" type="number" min="-60" max="60" step="1" inputmode="numeric"></label>
+            <label class="number-field" for="parabola-cy"><span>y вершины, px</span><input id="parabola-cy" data-param="cy" type="number" min="-60" max="60" step="1" inputmode="numeric"></label>
+            <label class="number-field param-grid-wide" for="parabola-p"><span>фокальный параметр p, px</span><input id="parabola-p" data-param="p" type="number" min="1" max="40" step="1" inputmode="numeric"></label>
+            <label class="number-field param-grid-wide" for="parabola-dir"><span>направление</span>
+              <select id="parabola-dir" data-param="dir">
+                <option value="0">вправо</option>
+                <option value="1">влево</option>
+                <option value="2">вверх</option>
+                <option value="3">вниз</option>
+              </select>
+            </label>
+          </div>
+          <p class="param-hint">Строятся обе симметричные ветви; кривая неограничена и обрезается рамкой растра.</p>
+        </div>
+
+        <div id="params-hyperbola" class="param-group" role="tabpanel" aria-labelledby="tab-hyperbola" data-param-group="hyperbola" hidden>
+          <div class="param-grid">
+            <label class="number-field" for="hyperbola-cx"><span>x центра, px</span><input id="hyperbola-cx" data-param="cx" type="number" min="-60" max="60" step="1" inputmode="numeric"></label>
+            <label class="number-field" for="hyperbola-cy"><span>y центра, px</span><input id="hyperbola-cy" data-param="cy" type="number" min="-60" max="60" step="1" inputmode="numeric"></label>
+            <label class="number-field" for="hyperbola-a"><span>полуось a, px</span><input id="hyperbola-a" data-param="a" type="number" min="1" max="40" step="1" inputmode="numeric"></label>
+            <label class="number-field" for="hyperbola-b"><span>полуось b, px</span><input id="hyperbola-b" data-param="b" type="number" min="1" max="40" step="1" inputmode="numeric"></label>
+            <label class="number-field param-grid-wide" for="hyperbola-axis"><span>ось</span>
+              <select id="hyperbola-axis" data-param="axis">
+                <option value="0">горизонтальная</option>
+                <option value="1">вертикальная</option>
+              </select>
+            </label>
+          </div>
+          <p class="param-hint">Две ветви строятся симметрией; за итерацию выводятся четыре точки. Кривая обрезается рамкой растра.</p>
         </div>
       </section>
 
@@ -309,7 +344,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p><b>Лабораторная работа 4.</b> Виртуальный растр, пошаговый алгоритм, ЦДА, Брезенхем, окружность, эллипс и дуга Кастла–Питвея, сглаживание Ву.</p>
+      <p><b>Лабораторная работа 4.</b> Виртуальный растр, пошаговый алгоритм, ЦДА, Брезенхем, окружность, эллипс, дуга, парабола и гипербола Кастла–Питвея, сглаживание Ву.</p>
       <p>Нативные ES-модули · без внешних библиотек и сборки · вычислительное ядро не зависит от DOM.</p>
     </div>
   </footer>

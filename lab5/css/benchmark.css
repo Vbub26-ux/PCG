@@ -1,0 +1,344 @@
+/* Benchmark section ------------------------------------------------------- */
+
+.benchmark-section {
+  padding: 0 20px 56px;
+  scroll-margin-top: 18px;
+}
+
+.benchmark-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.benchmark-head {
+  max-width: 860px;
+}
+
+.benchmark-head h2 {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+.benchmark-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* Controls ---------------------------------------------------------------- */
+
+.bench-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  padding: 16px;
+  align-items: end;
+}
+
+.bench-controls .number-field span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.bench-controls .number-field input,
+.bench-controls .number-field select {
+  min-height: 40px;
+}
+
+.bench-actions-row {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+}
+
+.bench-actions-row .btn {
+  flex: 0 1 auto;
+}
+
+#bench-progress {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 12px;
+  margin: 2px 0 0;
+  border: 0;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  appearance: none;
+}
+
+#bench-progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+#bench-progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cyan), var(--brand));
+  transition: width .18s ease;
+}
+
+#bench-progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cyan), var(--brand));
+}
+
+.bench-status {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.bench-status::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.bench-status.status-ok,
+.bench-status.is-ok {
+  color: #0c6e4c;
+}
+
+.bench-status.status-ok::before,
+.bench-status.is-ok::before {
+  background: var(--ok);
+}
+
+.bench-status.status-warn,
+.bench-status.is-warn {
+  color: #7c4a03;
+}
+
+.bench-status.status-warn::before,
+.bench-status.is-warn::before {
+  background: var(--amber);
+}
+
+.bench-status.status-error,
+.bench-status.is-error {
+  color: #9b1c13;
+}
+
+.bench-status.status-error::before,
+.bench-status.is-error::before {
+  background: var(--danger);
+}
+
+/* Summary stat cards ------------------------------------------------------ */
+
+.bench-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+}
+
+.bench-summary:empty {
+  display: none;
+}
+
+.bench-summary > * {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 13px 15px 13px 18px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: linear-gradient(180deg, #fff, #f8fafc);
+  box-shadow: var(--shadow-sm);
+}
+
+.bench-summary > *::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--brand);
+}
+
+.bench-summary > *:nth-child(2)::before {
+  background: var(--cyan);
+}
+
+.bench-summary > *:nth-child(3)::before {
+  background: var(--violet);
+}
+
+.bench-summary > *:nth-child(4)::before {
+  background: var(--orange);
+}
+
+.bench-summary > *:nth-child(5)::before {
+  background: var(--teal);
+}
+
+.bench-summary .bench-stat-label,
+.bench-summary .stat-label {
+  margin: 0 0 5px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.bench-summary .bench-stat-value,
+.bench-summary .stat-value {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 750;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+}
+
+.bench-summary .bench-stat-note,
+.bench-summary small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* Charts ------------------------------------------------------------------ */
+
+.charts-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.chart-card {
+  min-width: 0;
+  padding: 14px 16px 12px;
+}
+
+.chart-card h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: var(--text-soft);
+}
+
+.chart-box {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fbfcff;
+}
+
+.chart-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart-box:empty::after {
+  content: "Нет данных";
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+  color: var(--muted-2);
+  font-size: 12px;
+}
+
+/* Benchmark tables -------------------------------------------------------- */
+
+.bench-tables {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 18px;
+}
+
+.bench-tables h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--text-soft);
+}
+
+.bench-table-block {
+  min-width: 0;
+}
+
+.bench-table-block .table-scroll {
+  margin-top: 8px;
+  max-height: 320px;
+}
+
+.bench-footnote {
+  margin: 0;
+  padding-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .benchmark-section {
+    padding: 0 16px 48px;
+  }
+}
+
+@media (max-width: 760px) {
+  .benchmark-section {
+    padding: 0 14px 40px;
+  }
+
+  .bench-controls {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    padding: 14px;
+  }
+
+  .bench-tables {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .bench-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bench-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bench-actions-row .btn {
+    width: 100%;
+  }
+
+  .charts-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #bench-progress::-webkit-progress-value {
+    transition: none;
+  }
+}

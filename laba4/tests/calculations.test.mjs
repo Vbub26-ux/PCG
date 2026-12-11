@@ -8,6 +8,8 @@ import {
   traceBresenhamCircle,
   traceWuLine,
   traceCastlePiteway,
+  traceCastlePitewayParabola,
+  traceCastlePitewayHyperbola,
 } from '../js/core/calculations.js';
 
 function assertTraceBasics(trace, algorithm) {
@@ -143,4 +145,56 @@ test('лимит строк и признак truncated', () => {
   const ellipse = traceCastlePiteway(0, 0, 100, 60, 5);
   assert.equal(ellipse.rows.length, 5);
   assert.equal(ellipse.truncated, true);
+});
+
+test('парабола Кастла–Питвея: структура трассировки', () => {
+  const trace = traceCastlePitewayParabola(0, 0, 8, 0);
+  assertTraceBasics(trace, 'parabolaCastle');
+  assert.equal(trace.title, 'Кастл–Питвей (парабола)');
+  assert.ok(trace.totalSteps > trace.rows.length ? trace.truncated : !trace.truncated);
+  assert.equal(trace.rows.length, Math.min(trace.totalSteps, 120));
+  assert.ok(trace.columns.some((column) => column.key === 'branch'));
+  assert.ok(trace.columns.some((column) => column.key === 'x'));
+  assert.ok(trace.columns.some((column) => column.key === 'y'));
+  assert.equal(trace.rows[0].x, 0);
+  assert.equal(trace.rows[0].y, 0);
+  assert.equal(trace.rows[0].branch, 'вершина');
+  assert.ok(trace.rows.some((row) => row.branch === 'верхняя'));
+  assert.ok(trace.rows.some((row) => row.branch === 'нижняя'));
+
+  const left = traceCastlePitewayParabola(0, 0, 8, 1);
+  assert.equal(left.params.direction, 1);
+  const up = traceCastlePitewayParabola(0, 0, 8, 2, 10);
+  assert.equal(up.rows.length, 10);
+  assert.equal(up.truncated, true);
+  assert.ok(up.rows.some((row) => row.branch === 'правая' || row.branch === 'левая'));
+});
+
+test('гипербола Кастла–Питвея: структура трассировки', () => {
+  const trace = traceCastlePitewayHyperbola(0, 0, 12, 7, 0);
+  assertTraceBasics(trace, 'hyperbolaCastle');
+  assert.equal(trace.title, 'Кастл–Питвей (гипербола)');
+  assert.equal(trace.rows.length, Math.min(trace.totalSteps, 120));
+  assert.ok(trace.totalSteps > 0);
+  assert.ok(trace.columns.some((column) => column.key === 'branch'));
+  assert.ok(trace.rows.some((row) => row.branch === 'правая'));
+  assert.ok(trace.rows.some((row) => row.branch === 'левая'));
+
+  const vertical = traceCastlePitewayHyperbola(0, 0, 12, 7, 1);
+  assert.equal(vertical.params.axis, 1);
+  assert.ok(vertical.rows.some((row) => row.branch === 'верхняя'));
+  assert.ok(vertical.rows.some((row) => row.branch === 'нижняя'));
+
+  const limited = traceCastlePitewayHyperbola(0, 0, 40, 40, 0, 5);
+  assert.equal(limited.rows.length, 5);
+  assert.equal(limited.truncated, true);
+});
+
+test('конические сечения: трассировка детерминирована', () => {
+  const parabolaA = traceCastlePitewayParabola(-10, 0, 8, 0);
+  const parabolaB = traceCastlePitewayParabola(-10, 0, 8, 0);
+  assert.deepEqual(parabolaA.rows, parabolaB.rows);
+  const hyperbolaA = traceCastlePitewayHyperbola(0, 0, 12, 7, 0);
+  const hyperbolaB = traceCastlePitewayHyperbola(0, 0, 12, 7, 0);
+  assert.deepEqual(hyperbolaA.rows, hyperbolaB.rows);
 });

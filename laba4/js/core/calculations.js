@@ -1,4 +1,7 @@
+import { castlePitewayParabola, castlePitewayHyperbola } from './castlePiteway.js';
+
 const TAU = Math.PI * 2;
+const TRACE_REACH = 256;
 
 /**
  * Служебная функция: добавляет строку, пока не достигнут лимит.
@@ -612,6 +615,164 @@ export function traceCastlePiteway(cx, cy, rx, ry, limit = 120) {
     note: swapped
       ? 'Высокий эллипс транспонируется к широкому; показана одна из четырёх симметричных точек за итерацию.'
       : 'Показана одна из четырёх симметричных точек за итерацию; остальные получаются отражениями.',
+  };
+}
+
+/**
+ * Собирает уникальные пиксели конического сечения, не завися от DOM.
+ * Повторные выводы в одну клетку отбрасываются, порядок сохраняется.
+ *
+ * @param {(target: {setPixel: (x: number, y: number, intensity?: number) => void}) => void} draw
+ * @param {number} minX
+ * @param {number} maxX
+ * @param {number} minY
+ * @param {number} maxY
+ * @returns {Array<[number, number]>}
+ */
+function collectConic(draw, minX, maxX, minY, maxY) {
+  const points = [];
+  const seen = new Set();
+  const bounds = { minX, maxX, minY, maxY };
+  const target = {
+    setPixel(x, y, intensity = 1) {
+      if (!(intensity > 0)) return;
+      const px = Math.round(x);
+      const py = Math.round(y);
+      const key = `${px},${py}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      points.push([px, py]);
+    },
+  };
+  draw(target, bounds);
+  return points;
+}
+
+/**
+ * Трассировка параболы Кастла–Питвея.
+ *
+ * @param {number} cx
+ * @param {number} cy
+ * @param {number} p
+ * @param {0|1|2|3} [direction=0]
+ * @param {number} [limit=120]
+ * @returns {object}
+ */
+export function traceCastlePitewayParabola(cx, cy, p, direction = 0, limit = 120) {
+  const centerX = Math.round(Number(cx));
+  const centerY = Math.round(Number(cy));
+  const focal = Math.abs(Math.round(Number(p)));
+  const dir = ((Math.round(Number(direction)) % 4) + 4) % 4 || 0;
+
+  const points = collectConic(
+    (target, bounds) => castlePitewayParabola(target, centerX, centerY, focal, dir, bounds),
+    centerX - TRACE_REACH,
+    centerX + TRACE_REACH,
+    centerY - TRACE_REACH,
+    centerY + TRACE_REACH,
+  );
+
+  const rows = [];
+  for (let i = 0; i < points.length; i += 1) {
+    const [x, y] = points[i];
+    let branch = 'вершина';
+    if (dir === 0 || dir === 1) {
+      if (y > centerY) branch = 'верхняя';
+      else if (y < centerY) branch = 'нижняя';
+    } else if (x > centerX) {
+      branch = 'правая';
+    } else if (x < centerX) {
+      branch = 'левая';
+    }
+    pushRow(rows, { i, x, y, branch }, limit);
+  }
+
+  const formula = dir === 0
+    ? '(y − cy)² = 4p(x − cx), ветви вправо'
+    : dir === 1
+      ? '(y − cy)² = −4p(x − cx), ветви влево'
+      : dir === 2
+        ? '(x − cx)² = 4p(y − cy), ветви вверх'
+        : '(x − cx)² = −4p(y − cy), ветви вниз';
+
+  return {
+    algorithm: 'parabolaCastle',
+    title: 'Кастл–Питвей (парабола)',
+    formula: `${formula}; знак целочисленной ошибки средней точки выбирает соседний пиксель`,
+    params: { cx: centerX, cy: centerY, p: focal, direction: dir },
+    columns: [
+      { key: 'i', label: 'i', align: 'right' },
+      { key: 'x', label: 'x', align: 'right' },
+      { key: 'y', label: 'y', align: 'right' },
+      { key: 'branch', label: 'Ветвь', align: 'left' },
+    ],
+    rows,
+    totalSteps: points.length,
+    truncated: points.length > rows.length,
+    note: 'Показаны уникальные пиксели обеих симметричных ветвей; вершина выводится один раз. Кривая неограничена и обрезана рамкой трассировки.',
+  };
+}
+
+/**
+ * Трассировка гиперболы Кастла–Питвея.
+ *
+ * @param {number} cx
+ * @param {number} cy
+ * @param {number} a
+ * @param {number} b
+ * @param {0|1} [axis=0]
+ * @param {number} [limit=120]
+ * @returns {object}
+ */
+export function traceCastlePitewayHyperbola(cx, cy, a, b, axis = 0, limit = 120) {
+  const centerX = Math.round(Number(cx));
+  const centerY = Math.round(Number(cy));
+  const semiA = Math.abs(Math.round(Number(a)));
+  const semiB = Math.abs(Math.round(Number(b)));
+  const orient = Math.round(Number(axis)) === 1 ? 1 : 0;
+
+  const points = collectConic(
+    (target, bounds) => castlePitewayHyperbola(target, centerX, centerY, semiA, semiB, orient, bounds),
+    centerX - TRACE_REACH,
+    centerX + TRACE_REACH,
+    centerY - TRACE_REACH,
+    centerY + TRACE_REACH,
+  );
+
+  const rows = [];
+  for (let i = 0; i < points.length; i += 1) {
+    const [x, y] = points[i];
+    let branch = 'вершина';
+    if (orient === 0) {
+      if (x > centerX) branch = 'правая';
+      else if (x < centerX) branch = 'левая';
+    } else if (y > centerY) {
+      branch = 'верхняя';
+    } else if (y < centerY) {
+      branch = 'нижняя';
+    }
+    pushRow(rows, { i, x, y, branch }, limit);
+  }
+
+  const formula = orient === 0
+    ? '(x − cx)²/a² − (y − cy)²/b² = 1, две ветви вдоль горизонтальной оси'
+    : '(y − cy)²/a² − (x − cx)²/b² = 1, две ветви вдоль вертикальной оси';
+
+  return {
+    algorithm: 'hyperbolaCastle',
+    title: 'Кастл–Питвей (гипербола)',
+    formula: `${formula}; две области с целочисленной ошибкой средней точки`,
+    params: { cx: centerX, cy: centerY, a: semiA, b: semiB, axis: orient },
+    columns: [
+      { key: 'i', label: 'i', align: 'right' },
+      { key: 'x', label: 'x', align: 'right' },
+      { key: 'y', label: 'y', align: 'right' },
+      { key: 'branch', label: 'Ветвь', align: 'left' },
+    ],
+    rows,
+    totalSteps: points.length,
+    truncated: points.length > rows.length,
+    note: 'За итерацию выводятся четыре симметричные точки; показаны уникальные пиксели обеих ветвей. Кривая неограничена и обрезана рамкой трассировки.',
   };
 }
 

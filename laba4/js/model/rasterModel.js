@@ -7,6 +7,8 @@ import {
   traceBresenhamCircle,
   traceWuLine,
   traceCastlePiteway,
+  traceCastlePitewayParabola,
+  traceCastlePitewayHyperbola,
 } from '../core/calculations.js';
 
 /**
@@ -39,6 +41,11 @@ export const PARAM_DEFS = Object.freeze({
   ry: Object.freeze({ label: 'радиус ry', min: 0, max: 40, step: 1, default: 7, unit: 'px' }),
   start: Object.freeze({ label: 'начальный угол', min: -720, max: 720, step: 1, default: 20, unit: '°' }),
   end: Object.freeze({ label: 'конечный угол', min: -720, max: 720, step: 1, default: 250, unit: '°' }),
+  p: Object.freeze({ label: 'фокальный параметр p', min: 1, max: 40, step: 1, default: 8, unit: 'px' }),
+  dir: Object.freeze({ label: 'направление', min: 0, max: 3, step: 1, default: 0 }),
+  a: Object.freeze({ label: 'полуось a', min: 1, max: 40, step: 1, default: 12, unit: 'px' }),
+  b: Object.freeze({ label: 'полуось b', min: 1, max: 40, step: 1, default: 8, unit: 'px' }),
+  axis: Object.freeze({ label: 'ось', min: 0, max: 1, step: 1, default: 0 }),
 });
 
 export const PRIMITIVES = Object.freeze({
@@ -65,6 +72,18 @@ export const PRIMITIVES = Object.freeze({
     label: 'Дуга',
     shortLabel: 'дуга',
     algorithms: Object.freeze(['arcCastle']),
+  }),
+  parabola: Object.freeze({
+    id: 'parabola',
+    label: 'Парабола',
+    shortLabel: 'парабола',
+    algorithms: Object.freeze(['parabolaCastle']),
+  }),
+  hyperbola: Object.freeze({
+    id: 'hyperbola',
+    label: 'Гипербола',
+    shortLabel: 'гипербола',
+    algorithms: Object.freeze(['hyperbolaCastle']),
   }),
 });
 
@@ -139,6 +158,26 @@ export const ALGORITHMS = Object.freeze({
     description:
       'Тот же целочисленный эллипс, но на растр попадают только точки, нормированный угол которых лежит в диапазоне [start, end]. Обход — против часовой стрелки, углы заданы в градусах.',
   }),
+  parabolaCastle: Object.freeze({
+    id: 'parabolaCastle',
+    primitive: 'parabola',
+    label: 'Кастл–Питвей (парабола)',
+    shortLabel: 'Кастл–Питвей',
+    color: '#15803d',
+    complexity: 'O(√(p·range))',
+    description:
+      'Целочисленный midpoint-алгоритм Кастла–Питвея для параболы: знак ошибки между кандидатными пикселями выбирает следующий пиксель, sin/cos и sqrt в цикле не используются. Ветви неограничены и обрезаются рамкой растра.',
+  }),
+  hyperbolaCastle: Object.freeze({
+    id: 'hyperbolaCastle',
+    primitive: 'hyperbola',
+    label: 'Кастл–Питвей (гипербола)',
+    shortLabel: 'Кастл–Питвей',
+    color: '#dc2626',
+    complexity: 'O(max(a, b, range))',
+    description:
+      'Целочисленный midpoint-алгоритм Кастла–Питвея для гиперболы. Кривая делится на две области (вблизи вершин и дальше от них), за итерацию выводятся четыре симметричные точки; ветви неограничены и обрезаются рамкой растра.',
+  }),
 });
 
 export const PRESETS = Object.freeze([
@@ -205,6 +244,24 @@ export const PRESETS = Object.freeze([
     gridSize: '41x29',
     params: Object.freeze({ cx: 0, cy: 0, rx: 12, ry: 7, start: 20, end: 250 }),
   }),
+  Object.freeze({
+    id: 'parabola-p8-right',
+    label: 'Парабола p = 8, ветви вправо',
+    shortLabel: 'Парабола p = 8',
+    primitive: 'parabola',
+    algorithm: 'parabolaCastle',
+    gridSize: '41x29',
+    params: Object.freeze({ cx: -10, cy: 0, p: 8, dir: 0 }),
+  }),
+  Object.freeze({
+    id: 'hyperbola-12x7',
+    label: 'Гипербола a = 12, b = 7, горизонтальная ось',
+    shortLabel: 'Гипербола 12 × 7',
+    primitive: 'hyperbola',
+    algorithm: 'hyperbolaCastle',
+    gridSize: '41x29',
+    params: Object.freeze({ cx: 0, cy: 0, a: 12, b: 7, axis: 0 }),
+  }),
 ]);
 
 export const DEFAULT_PARAMS = Object.freeze({
@@ -219,6 +276,11 @@ export const DEFAULT_PARAMS = Object.freeze({
   ry: 7,
   start: 20,
   end: 250,
+  p: 8,
+  dir: 0,
+  a: 12,
+  b: 8,
+  axis: 0,
 });
 
 const RUNNERS = Object.freeze({
@@ -237,6 +299,23 @@ const RUNNERS = Object.freeze({
     (p.start * Math.PI) / 180,
     (p.end * Math.PI) / 180,
   ),
+  parabolaCastle: (target, p, bounds) => RasterEngine.castlePitewayParabola(
+    target,
+    p.cx,
+    p.cy,
+    p.p,
+    p.dir,
+    bounds,
+  ),
+  hyperbolaCastle: (target, p, bounds) => RasterEngine.castlePitewayHyperbola(
+    target,
+    p.cx,
+    p.cy,
+    p.a,
+    p.b,
+    p.axis,
+    bounds,
+  ),
 });
 
 const TRACERS = Object.freeze({
@@ -247,6 +326,8 @@ const TRACERS = Object.freeze({
   circleBresenham: (p) => traceBresenhamCircle(p.cx, p.cy, p.r),
   ellipseCastle: (p) => traceCastlePiteway(p.cx, p.cy, p.rx, p.ry),
   arcCastle: (p) => traceCastlePiteway(p.cx, p.cy, p.rx, p.ry),
+  parabolaCastle: (p) => traceCastlePitewayParabola(p.cx, p.cy, p.p, p.dir),
+  hyperbolaCastle: (p) => traceCastlePitewayHyperbola(p.cx, p.cy, p.a, p.b, p.axis),
 });
 
 function now() {
@@ -297,6 +378,15 @@ function describePosition(primitiveId, params) {
   }
   if (primitiveId === 'ellipse') {
     return 'все 4 квадранта · 4 точки за итерацию';
+  }
+  if (primitiveId === 'parabola') {
+    const labels = ['ветви вправо', 'ветви влево', 'ветви вверх', 'ветви вниз'];
+    return `${labels[params.dir] || labels[0]} · симметрия относительно оси`;
+  }
+  if (primitiveId === 'hyperbola') {
+    return params.axis === 1
+      ? 'две ветви · вертикальная ось'
+      : 'две ветви · горизонтальная ось';
   }
   const rawSweep = params.end - params.start;
   if (Math.abs(rawSweep) >= 360) return 'полный эллипс · все 4 квадранта';
@@ -529,7 +619,12 @@ export class RasterModel {
     let error = null;
     const startedAt = now();
     try {
-      const result = RUNNERS[algorithm.id](target, state.params);
+      const result = RUNNERS[algorithm.id](target, state.params, {
+        minX,
+        maxX,
+        minY,
+        maxY,
+      });
       plots = Number(result && result.plots) || 0;
     } catch (caught) {
       error = caught && caught.message ? caught.message : String(caught);

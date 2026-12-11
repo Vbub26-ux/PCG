@@ -86,6 +86,235 @@ export function castlePitewayArc(target, cx, cy, rx, ry, startAngle, endAngle) {
 }
 
 /**
+ * Парабола как коническое сечение в целочисленном midpoint-стиле.
+ *
+ * Метод Pitteway (1967) применим не только к эллипсу, но и к любым
+ * каноническим коническим сечениям. Парабола и гипербола — два других
+ * невырожденных представителя этого семейства, поэтому они строятся
+ * тем же принципом: решение принимается по знаку целочисленной ошибки,
+ * вычисленной в середине между двумя кандидатными пикселями.
+ *
+ * Каноническая парабола (y − cy)² = 4p(x − cx) строится по одному
+ * целочисленному шагу на строку; знак ошибки решает, сдвигается ли
+ * абсцисса. Обе симметричные ветви выводятся отражением относительно
+ * оси, вершина выводится ровно один раз. Кривая неограничена, поэтому
+ * обход всегда останавливается по bounds (или по щедрой рамке по
+ * умолчанию) и дополнительно клипуется самим target.
+ *
+ * @param {import('./rasterTarget.js').IRasterTarget} target
+ * @param {number} cx координата вершины по x
+ * @param {number} cy координата вершины по y
+ * @param {number} p положительный фокальный параметр (пиксели)
+ * @param {0|1|2|3} [direction=0] 0 — вправо, 1 — влево, 2 — вверх, 3 — вниз
+ * @param {{minX?: number, maxX?: number, minY?: number, maxY?: number}} [bounds]
+ * @returns {{plots: number}}
+ */
+export function castlePitewayParabola(target, cx, cy, p, direction = 0, bounds) {
+  assertRasterTarget(target);
+  const centerX = Math.round(Number(cx));
+  const centerY = Math.round(Number(cy));
+  const focal = normalizeRadius(p);
+  const dir = normalizeDirection(direction);
+
+  if (focal <= 0) {
+    target.setPixel(centerX, centerY, 1);
+    return { plots: 1 };
+  }
+
+  const box = resolveBounds(bounds, centerX, centerY);
+  const alongX = dir === 0 || dir === 1;
+  const uLimit = Math.floor(Math.max(
+    0,
+    alongX
+      ? (dir === 0 ? box.maxX - centerX : centerX - box.minX)
+      : (dir === 2 ? box.maxY - centerY : centerY - box.minY),
+  ));
+  const vLimit = Math.floor(Math.max(
+    0,
+    alongX
+      ? Math.min(centerY - box.minY, box.maxY - centerY)
+      : Math.min(centerX - box.minX, box.maxX - centerX),
+  ));
+
+  const emit = (u, v) => {
+    if (dir === 0) return plotMaybe(target, centerX + u, centerY + v, null);
+    if (dir === 1) return plotMaybe(target, centerX - u, centerY + v, null);
+    if (dir === 2) return plotMaybe(target, centerX + v, centerY + u, null);
+    return plotMaybe(target, centerX + v, centerY - u, null);
+  };
+
+  let plots = emit(0, 0);
+  let u = 0;
+  let v = 0;
+
+  // Область 1: вблизи вершины преобладает шаг по y (кривая почти
+  // вертикальна), абсцисса подтягивается по целочисленной ошибке.
+  let error = 1 - 2 * focal;
+  const switchRow = 2 * focal;
+
+  while (v < vLimit && v < switchRow) {
+    if (error > 0) {
+      u += 1;
+      error -= 4 * focal;
+    }
+    v += 1;
+    error += 2 * v + 1;
+    if (u > uLimit) break;
+    plots += emit(u, v);
+    plots += emit(u, -v);
+  }
+
+  // Область 2: дальше кривая почти горизонтальна, поэтому шаг идёт
+  // по x, а ордината подтягивается по ошибке.
+  if (v < vLimit && u < uLimit && v >= switchRow) {
+    error = (2 * v + 1) * (2 * v + 1) - 16 * focal * (u + 1);
+
+    while (u < uLimit) {
+      if (error < 0) {
+        v += 1;
+        error += 8 * v;
+      }
+      u += 1;
+      error -= 16 * focal;
+      if (v > vLimit) break;
+      plots += emit(u, v);
+      plots += emit(u, -v);
+    }
+  }
+
+  return { plots };
+}
+
+/**
+ * Гипербола как коническое сечение в целочисленном midpoint-стиле.
+ *
+ * Уравнение горизонтальной гиперболы
+ *   (x − cx)²/a² − (y − cy)²/b² = 1,
+ * вертикальной — (y − cy)²/a² − (x − cx)²/b² = 1.
+ * Как и у эллипса, кривая делится на две области: вблизи вершин
+ * преобладает шаг по y, дальше — по x. Решение в каждой области
+ * принимается по знаку целочисленной ошибки в середине между двумя
+ * кандидатными пикселями (Pitteway, 1967). Обе ветви строятся
+ * симметрией: за итерацию выводятся четыре точки.
+ *
+ * Кривая неограничена, поэтому обход останавливается по bounds
+ * (или по щедрой рамке по умолчанию) и клипуется target.
+ *
+ * @param {import('./rasterTarget.js').IRasterTarget} target
+ * @param {number} cx
+ * @param {number} cy
+ * @param {number} a положительная полуось вдоль поперечной оси
+ * @param {number} b положительная полуось вдоль сопряжённой оси
+ * @param {0|1} [axis=0] 0 — горизонтальная ось, 1 — вертикальная
+ * @param {{minX?: number, maxX?: number, minY?: number, maxY?: number}} [bounds]
+ * @returns {{plots: number}}
+ */
+export function castlePitewayHyperbola(target, cx, cy, a, b, axis = 0, bounds) {
+  assertRasterTarget(target);
+  const centerX = Math.round(Number(cx));
+  const centerY = Math.round(Number(cy));
+  const semiA = normalizeRadius(a);
+  const semiB = normalizeRadius(b);
+  const orient = normalizeAxis(axis);
+
+  if (semiA === 0 && semiB === 0) {
+    target.setPixel(centerX, centerY, 1);
+    return { plots: 1 };
+  }
+  if (semiA === 0) {
+    if (orient === 0) {
+      return drawLineInteger(target, centerX, centerY - semiB, centerX, centerY + semiB, null);
+    }
+    return drawLineInteger(target, centerX - semiB, centerY, centerX + semiB, centerY, null);
+  }
+  if (semiB === 0) {
+    let plots = 0;
+    if (orient === 0) {
+      plots += plotMaybe(target, centerX + semiA, centerY, null);
+      plots += plotMaybe(target, centerX - semiA, centerY, null);
+    } else {
+      plots += plotMaybe(target, centerX, centerY + semiA, null);
+      plots += plotMaybe(target, centerX, centerY - semiA, null);
+    }
+    return { plots };
+  }
+
+  const box = resolveBounds(bounds, centerX, centerY);
+  const uLimit = Math.floor(Math.max(0, orient === 0
+    ? Math.min(box.maxX - centerX, centerX - box.minX)
+    : Math.min(box.maxY - centerY, centerY - box.minY)));
+  const vLimit = Math.floor(Math.max(0, orient === 0
+    ? Math.min(box.maxY - centerY, centerY - box.minY)
+    : Math.min(box.maxX - centerX, centerX - box.minX)));
+
+  const emit4 = (u, v) => {
+    let count = 0;
+    if (orient === 0) {
+      count += plotMaybe(target, centerX + u, centerY + v, null);
+      count += plotMaybe(target, centerX - u, centerY + v, null);
+      count += plotMaybe(target, centerX + u, centerY - v, null);
+      count += plotMaybe(target, centerX - u, centerY - v, null);
+    } else {
+      count += plotMaybe(target, centerX + v, centerY + u, null);
+      count += plotMaybe(target, centerX - v, centerY + u, null);
+      count += plotMaybe(target, centerX + v, centerY - u, null);
+      count += plotMaybe(target, centerX - v, centerY - u, null);
+    }
+    return count;
+  };
+
+  let plots = 0;
+  if (orient === 0) {
+    plots += plotMaybe(target, centerX + semiA, centerY, null);
+    plots += plotMaybe(target, centerX - semiA, centerY, null);
+  } else {
+    plots += plotMaybe(target, centerX, centerY + semiA, null);
+    plots += plotMaybe(target, centerX, centerY - semiA, null);
+  }
+
+  const a2 = semiA * semiA;
+  const b2 = semiB * semiB;
+
+  // Область 1: вблизи вершин шаг по y, абсцисса подтягивается по ошибке.
+  let u = semiA;
+  let v = 0;
+  let error = b2 * (2 * u + 1) * (2 * u + 1)
+    - 4 * a2 * (v + 1) * (v + 1)
+    - 4 * a2 * b2;
+
+  while (v < vLimit && b2 * u >= a2 * v) {
+    if (error < 0) {
+      u += 1;
+      error += 8 * b2 * u;
+    }
+    v += 1;
+    error -= 4 * a2 * (2 * v + 1);
+    if (u > uLimit) break;
+    plots += emit4(u, v);
+  }
+
+  // Область 2: дальше шаг по x, ордината подтягивается по ошибке.
+  if (v < vLimit && u < uLimit) {
+    error = 4 * b2 * (u + 1) * (u + 1)
+      - a2 * (2 * v + 1) * (2 * v + 1)
+      - 4 * a2 * b2;
+
+    while (u < uLimit) {
+      if (error > 0) {
+        v += 1;
+        error -= 8 * a2 * v;
+      }
+      u += 1;
+      error += 4 * b2 * (2 * u + 1);
+      if (v > vLimit) break;
+      plots += emit4(u, v);
+    }
+  }
+
+  return { plots };
+}
+
+/**
  * @param {number} value
  * @returns {number}
  */
@@ -237,4 +466,52 @@ function drawLineInteger(target, x0, y0, x1, y1, filter) {
     }
   }
   return { plots };
+}
+
+/**
+ * Приводит направление параболы к 0..3.
+ *
+ * @param {number} value
+ * @returns {0|1|2|3}
+ */
+function normalizeDirection(value) {
+  const v = Number(value);
+  if (!Number.isFinite(v)) return 0;
+  return ((Math.round(v) % 4) + 4) % 4;
+}
+
+/**
+ * Приводит ось гиперболы к 0 или 1.
+ *
+ * @param {number} value
+ * @returns {0|1}
+ */
+function normalizeAxis(value) {
+  const v = Number(value);
+  if (!Number.isFinite(v)) return 0;
+  return Math.round(v) === 1 ? 1 : 0;
+}
+
+/**
+ * Разворачивает необязательные границы в конечную рамку. По умолчанию
+ * берётся щедрая рамка ±1024 вокруг центра: этого достаточно для UI,
+ * а неограниченные ветви всё равно клипуются target.
+ *
+ * @param {{minX?: number, maxX?: number, minY?: number, maxY?: number}|undefined} bounds
+ * @param {number} cx
+ * @param {number} cy
+ * @returns {{minX: number, maxX: number, minY: number, maxY: number}}
+ */
+function resolveBounds(bounds, cx, cy) {
+  const source = bounds && typeof bounds === 'object' ? bounds : {};
+  const pick = (value, fallback) => {
+    const numeric = Number(value);
+    return Number.isFinite(numeric) ? numeric : fallback;
+  };
+  return {
+    minX: pick(source.minX, cx - 1024),
+    maxX: pick(source.maxX, cx + 1024),
+    minY: pick(source.minY, cy - 1024),
+    maxY: pick(source.maxY, cy + 1024),
+  };
 }

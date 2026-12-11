@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Лабораторная работа 5: отсечение отрезков (Sutherland–Cohen, Liang–Barsky, Cyrus–Beck, midpoint) и многоугольников (Weiler–Atherton, Greiner–Hormann), пространственный индекс Quadtree и стресс-тест на 500 000 отрезков.">
+  <title>Лабораторная работа 5 · Отсечение отрезков и многоугольников</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f6bff'/><rect x='20' y='22' width='60' height='56' rx='6' fill='none' stroke='white' stroke-width='6'/><path d='M10 76L90 24' stroke='white' stroke-width='5' stroke-linecap='round'/><circle cx='78' cy='30' r='6' fill='%23f59e0b'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/benchmark.css">
+</head>
+<body>
+  <div id="file-protocol-warning" class="file-warning" hidden role="alert">
+    <div class="file-warning-inner">
+      <b>Приложение не может работать через file://</b>
+      <p>Страница открыта напрямую с диска, поэтому браузер блокирует ES-модули и загрузку данных. Запустите локальный HTTP-сервер:</p>
+      <p>Windows: двойной клик по <code>start-windows.bat</code> · macOS: <code>sh start-macos.command</code> · Linux: <code>sh start-linux.sh</code></p>
+      <p>Или вручную: <code>node serve.mjs</code> либо <code>python3 -m http.server 8000</code> и откройте <code>http://localhost:8000/</code>.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-text">
+        <p class="eyebrow">Компьютерная графика · Лабораторная работа 5</p>
+        <h1>Отсечение отрезков и многоугольников</h1>
+        <p class="subtitle">Четыре алгоритма отсечения отрезков, два — для многоугольников, пространственный индекс Quadtree и честный стресс-тест на сотнях тысяч примитивов.</p>
+      </div>
+      <nav class="header-actions" aria-label="Навигация">
+        <a class="btn btn-ghost" href="doc-viewer.html?src=README.md">README</a>
+        <a class="btn btn-ghost" href="doc-viewer.html?src=docs/REPORT.md">Отчёт</a>
+        <a class="btn btn-ghost" href="#benchmark-root">Бенчмарк</a>
+        <a class="btn btn-accent" href="https://github.com/Vbub26-ux/PCG" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-strip" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="hero-badge">10A · полный набор</span>
+        <h2 id="hero-title">Математика отсечения, индекс и скорость под нагрузкой</h2>
+        <p>Отрезки отсекаются алгоритмами Sutherland–Cohen, Liang–Barsky, Cyrus–Beck и midpoint, многоугольники — по Weiler–Atherton и Greiner–Hormann. Пространственный индекс Quadtree ускоряет массовую обработку, а стресс-тест проверяет 500 000 отрезков при ε = 1e-7.</p>
+      </div>
+      <ul class="hero-points">
+        <li>Наглядное сравнение алгоритмов: операции, деления, количество видимых отрезков.</li>
+        <li>Интерактивное отсекающее окно: сдвиг перетаскиванием и изменение размера за угол.</li>
+        <li>Бенчмарк с графиками и таблицами по глубине дерева, плотности и размеру набора.</li>
+      </ul>
+    </div>
+  </section>
+
+  <main class="app-main">
+    <aside class="card control-panel" aria-label="Панель управления">
+      <section class="control-section">
+        <h2 class="panel-title">Режим</h2>
+        <div id="mode-tabs" class="mode-tabs" role="tablist" aria-label="Режим отсечения">
+          <button type="button" id="mode-segments" class="mode-tab is-active" data-mode="segments" role="tab" aria-selected="true">Отрезки</button>
+          <button type="button" id="mode-polygons" class="mode-tab" data-mode="polygons" role="tab" aria-selected="false">Многоугольники</button>
+        </div>
+        <p id="algorithm-hint" class="algorithm-hint"></p>
+      </section>
+
+      <section class="control-section">
+        <h2 class="panel-title">Алгоритм</h2>
+        <div id="segments-controls" class="field">
+          <label class="field-label" for="segment-algorithm-select">Отсечение отрезков</label>
+          <select id="segment-algorithm-select"></select>
+        </div>
+        <div id="polygons-controls" class="field" hidden>
+          <label class="field-label" for="polygon-algorithm-select">Отсечение многоугольника</label>
+          <select id="polygon-algorithm-select"></select>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2 class="panel-title">Отсекающее окно</h2>
+        <div class="rect-grid">
+          <label class="number-field"><span>minX</span><input id="win-minx" type="number" step="any" data-rect="minX"></label>
+          <label class="number-field"><span>minY</span><input id="win-miny" type="number" step="any" data-rect="minY"></label>
+          <label class="number-field"><span>maxX</span><input id="win-maxx" type="number" step="any" data-rect="maxX"></label>
+          <label class="number-field"><span>maxY</span><input id="win-maxy" type="number" step="any" data-rect="maxY"></label>
+        </div>
+        <div class="button-row">
+          <button id="apply-rect" class="btn btn-primary" type="button">Применить</button>
+          <button id="fit-view" class="btn btn-ghost" type="button">Вписать</button>
+        </div>
+        <p class="param-hint">Перетаскивание внутри окна сдвигает его, за угол — меняет размер.</p>
+      </section>
+
+      <section id="segments-data-section" class="control-section">
+        <h2 class="panel-title">Данные: отрезки</h2>
+        <div class="field">
+          <label class="field-label" for="input-data">Формат задания</label>
+          <textarea id="input-data" rows="6" spellcheck="false" placeholder="n&#10;x1 y1 x2 y2&#10;...&#10;minX minY maxX maxY"></textarea>
+        </div>
+        <div class="button-row">
+          <button id="load-data" class="btn btn-primary" type="button">Загрузить</button>
+          <button id="load-sample" class="btn btn-ghost" type="button">Пример</button>
+        </div>
+        <div class="gen-grid">
+          <label class="number-field"><span>Кол-во</span><input id="gen-count" type="number" min="1" step="1" value="2000"></label>
+          <label class="number-field"><span>Seed</span><input id="gen-seed" type="number" step="1" value="1280262965"></label>
+        </div>
+        <label class="check-field"><input id="gen-clustered" type="checkbox"> Кластеры</label>
+        <label class="number-field"><span>Кластеров</span><input id="gen-cluster-count" type="number" min="1" step="1" value="10"></label>
+        <div class="button-row">
+          <button id="generate-button" class="btn btn-ghost" type="button">Сгенерировать</button>
+        </div>
+        <div class="field bigdata-box">
+          <label class="field-label" for="bigdata-count">Big Data + Quadtree</label>
+          <select id="bigdata-count">
+            <option value="100000">100 000</option>
+            <option value="250000">250 000</option>
+            <option value="500000" selected>500 000</option>
+            <option value="1000000">1 000 000</option>
+          </select>
+          <button id="bigdata-button" class="btn btn-accent" type="button">Сгенерировать поток</button>
+        </div>
+      </section>
+
+      <section id="polygons-data-section" class="control-section" hidden>
+        <h2 class="panel-title">Данные: многоугольник</h2>
+        <div class="field">
+          <label class="field-label" for="polygon-preset">Пресет</label>
+          <select id="polygon-preset"></select>
+        </div>
+        <div class="button-row">
+          <button id="apply-polygon-preset" class="btn btn-primary" type="button">Применить пресет</button>
+        </div>
+        <div class="field">
+          <label class="field-label" for="polygon-data">Свой формат</label>
+          <textarea id="polygon-data" rows="6" spellcheck="false"></textarea>
+        </div>
+        <div class="button-row">
+          <button id="load-polygon-data" class="btn btn-ghost" type="button">Загрузить контуры</button>
+          <button id="load-polygon-sample" class="btn btn-ghost" type="button">Пример</button>
+        </div>
+        <p class="param-hint">Формат: число контуров; для каждого — число вершин и пары x y; в конце 4 числа окна.</p>
+      </section>
+
+      <section class="control-section">
+        <h2 class="panel-title">Ускорение и отображение</h2>
+        <div class="check-list">
+          <label class="check-field"><input id="opt-prefilter" type="checkbox" checked> AABB-префильтр (битовые маски)</label>
+          <label class="check-field"><input id="opt-quadtree" type="checkbox"> Пространственный индекс (Quadtree)</label>
+          <label class="check-field"><input id="opt-show-quadtree" type="checkbox"> Показывать узлы дерева</label>
+          <label class="check-field"><input id="opt-show-source" type="checkbox" checked> Показывать исходные отрезки</label>
+          <label class="check-field"><input id="opt-show-grid" type="checkbox" checked> Показывать сетку и оси</label>
+        </div>
+        <div class="gen-grid">
+          <label class="number-field"><span>Глубина</span><input id="quadtree-depth" type="number" min="0" max="20" step="1" value="10"></label>
+          <button id="rebuild-index" class="btn btn-ghost" type="button">Перестроить</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <div class="workspace-toolbar">
+        <div id="dataset-badge" class="dataset-badge">8 отрезков</div>
+        <div id="status-line" class="status-line" role="status" aria-live="polite"></div>
+        <div id="cursor-coords" class="cursor-coords">—</div>
+      </div>
+
+      <div id="canvas-wrap" class="canvas-wrap">
+        <canvas id="scene-canvas" tabindex="0" aria-label="Визуализация отсечения отрезков и многоугольников"></canvas>
+        <div id="canvas-legend" class="canvas-legend"></div>
+        <div id="canvas-hint" class="canvas-hint">Перетащите окно мышью: внутри — сдвиг, за угол — изменение размера</div>
+      </div>
+
+      <div class="results-grid">
+        <section class="card result-card">
+          <h2 class="panel-title">Статистика</h2>
+          <div id="stats-grid" class="stats-grid"></div>
+          <div id="warning-list" class="warning-list"></div>
+        </section>
+
+        <section class="card result-card">
+          <h2 class="panel-title">Сравнение алгоритмов отрезков</h2>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr><th>Алгоритм</th><th>Тип</th><th>Опер.</th><th>×</th><th>÷</th><th>Видимых</th></tr>
+              </thead>
+              <tbody id="compare-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note" id="compare-note"></p>
+        </section>
+
+        <section class="card result-card">
+          <h2 class="panel-title">Пространственный индекс</h2>
+          <div id="quadtree-info" class="quadtree-info"></div>
+        </section>
+
+        <section class="card result-card">
+          <div class="result-head">
+            <h2 class="panel-title">Вырожденные случаи</h2>
+            <button id="run-cases" class="btn btn-ghost" type="button">Проверить</button>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr><th>Случай</th><th>Ожидалось</th><th>Факт</th><th>✓</th></tr>
+              </thead>
+              <tbody id="cases-body"><tr><td colspan="4" class="empty-row">Нажмите «Проверить»</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <section id="benchmark-root" class="benchmark-section" aria-labelledby="benchmark-title">
+    <div class="benchmark-inner">
+      <header class="benchmark-head">
+        <h2 id="benchmark-title">Стресс-тест: 500 000 отрезков</h2>
+        <p>Замеры построения Quadtree, поиска кандидатов и отсечения на больших наборах. Меняйте глубину, плотность и размер набора, чтобы увидеть компромисс между памятью и скоростью.</p>
+      </header>
+
+      <div class="card bench-controls">
+        <label class="number-field"><span>Набор</span><select id="bench-count"><option value="100000">100 000</option><option value="250000">250 000</option><option value="500000" selected>500 000</option><option value="1000000">1 000 000</option></select></label>
+        <label class="number-field"><span>Глубины</span><input id="bench-depths" type="text" value="4,6,8,10,12"></label>
+        <label class="number-field"><span>Плотности</span><input id="bench-densities" type="text" value="0.02,0.1,0.25,0.5,1"></label>
+        <label class="number-field"><span>Seed</span><input id="bench-seed" type="number" value="1280262965"></label>
+        <label class="number-field"><span>Алгоритм</span><select id="bench-algorithm"></select></label>
+        <label class="number-field"><span>Повторы</span><input id="bench-repeats" type="number" value="3" min="1" max="7"></label>
+        <label class="number-field"><span>Max/узел</span><input id="bench-maxitems" type="number" value="16" min="1" max="128"></label>
+        <div class="button-row bench-actions-row">
+          <button id="bench-start" class="btn btn-accent" type="button">Запустить</button>
+          <button id="bench-cancel" class="btn btn-ghost" type="button" disabled>Отмена</button>
+          <button id="bench-download" class="btn btn-ghost" type="button" disabled>Скачать JSON</button>
+        </div>
+        <progress id="bench-progress" max="100" value="0"></progress>
+        <p id="bench-status" class="bench-status" role="status" aria-live="polite">Готов к запуску.</p>
+      </div>
+
+      <div id="bench-summary" class="bench-summary"></div>
+
+      <div class="charts-row">
+        <div class="card chart-card">
+          <h3>Время от глубины</h3>
+          <div id="chart-depth" class="chart-box"></div>
+        </div>
+        <div class="card chart-card">
+          <h3>Время от плотности</h3>
+          <div id="chart-density" class="chart-box"></div>
+        </div>
+        <div class="card chart-card">
+          <h3>Время от размера набора</h3>
+          <div id="chart-count" class="chart-box"></div>
+        </div>
+      </div>
+
+      <div class="card bench-tables">
+        <div class="bench-table-block">
+          <h3>По глубине дерева</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr><th>Глубина</th><th>Узлы</th><th>Построение</th><th>Поиск</th><th>Отсечение</th><th>Кандидаты</th><th>Узлов посещено</th></tr>
+              </thead>
+              <tbody id="bench-depth-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="bench-table-block">
+          <h3>По плотности</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr><th>Плотность</th><th>Поиск</th><th>Отсечение</th><th>Кандидаты</th></tr>
+              </thead>
+              <tbody id="bench-density-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="bench-table-block">
+          <h3>По размеру набора</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr><th>Отрезки</th><th>Узлы</th><th>Построение</th><th>Поиск</th><th>Отсечение</th><th>Кандидаты</th></tr>
+              </thead>
+              <tbody id="bench-count-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <p class="bench-footnote">Замеры воспроизводимы: один и тот же seed порождает одинаковый набор, повторы усредняются, а исходные данные генерируются детерминированно.</p>
+    </div>
+  </section>
+
+  <script>
+    if (location.protocol === 'file:') {
+      var warning = document.getElementById('file-protocol-warning');
+      if (warning) warning.hidden = false;
+      var main = document.querySelector('main');
+      if (main) main.hidden = true;
+      var bench = document.getElementById('benchmark-root');
+      if (bench) bench.hidden = true;
+    }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

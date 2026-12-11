@@ -1,7 +1,17 @@
 import { assertRasterTarget } from './rasterTarget.js';
-import { castlePitewayArc, castlePitewayEllipse } from './castlePiteway.js';
+import {
+  castlePitewayArc,
+  castlePitewayEllipse,
+  castlePitewayParabola,
+  castlePitewayHyperbola,
+} from './castlePiteway.js';
 
-export { castlePitewayArc, castlePitewayEllipse };
+export {
+  castlePitewayArc,
+  castlePitewayEllipse,
+  castlePitewayParabola,
+  castlePitewayHyperbola,
+};
 
 /**
  * Пошаговый алгоритм по ведущей оси.
@@ -302,4 +312,6 @@ export const RasterEngine = Object.freeze({
   wuLine,
   castlePitewayEllipse,
   castlePitewayArc,
+  castlePitewayParabola,
+  castlePitewayHyperbola,
 });
