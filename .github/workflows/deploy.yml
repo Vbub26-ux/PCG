@@ -9,6 +9,7 @@ on:
       - 'laba3/**'
       - 'laba4/**'
       - 'lab5/**'
+      - 'laba6/**'
       - 'site/**'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
@@ -37,7 +38,7 @@ jobs:
 
       - name: Build combined site
         run: |
-          mkdir -p _site/laba1 _site/laba2 _site/laba3 _site/laba4 _site/lab5
+          mkdir -p _site/laba1 _site/laba2 _site/laba3 _site/laba4 _site/lab5 _site/laba6
           cp laba1/index.html _site/laba1/
           cp -R laba1/src laba1/styles _site/laba1/
           cp laba2/index.html _site/laba2/
@@ -46,6 +47,7 @@ jobs:
           cp -R laba3/. _site/laba3/
           cp -R laba4/. _site/laba4/
           cp -R lab5/. _site/lab5/
+          cp -R laba6/. _site/laba6/
           cp site/index.html _site/index.html
           touch _site/.nojekyll
 

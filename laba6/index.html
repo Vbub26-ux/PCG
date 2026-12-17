@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Лабораторная работа 6: трёхмерное каркасное изображение буквы «Б», масштабирование, перенос и поворот вокруг произвольной оси, ортогональные проекции Oxy, Oxz, Oyz.">
+  <title>Лабораторная работа 6 · Трёхмерный каркас буквы «Б»</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f6bff'/><rect x='20' y='22' width='60' height='56' rx='6' fill='none' stroke='white' stroke-width='6'/><path d='M10 76L90 24' stroke='white' stroke-width='5' stroke-linecap='round'/><circle cx='78' cy='30' r='6' fill='%23f59e0b'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="file-protocol-warning" class="file-warning" hidden role="alert">
+    <div class="file-warning-inner">
+      <b>Приложение не может работать через file://</b>
+      <p>Страница открыта напрямую с диска, поэтому браузер блокирует ES-модули. Запустите локальный HTTP-сервер:</p>
+      <p>Windows: двойной клик по <code>start-windows.bat</code> · macOS: <code>sh start-macos.command</code> · Linux: <code>sh start-linux.sh</code></p>
+      <p>Или вручную: <code>node serve.mjs</code> либо <code>python3 -m http.server 8000</code> и откройте <code>http://localhost:8000/</code>.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-text">
+        <p class="eyebrow">Компьютерная графика · Лабораторная работа 6</p>
+        <h1>Трёхмерное каркасное изображение буквы «Б»</h1>
+        <p class="subtitle">6a — визуализация каркасного 3D-объекта, 6b — масштабирование, перенос и поворот вокруг произвольной оси, 6c — три ортогональные проекции Oxy, Oxz и Oyz.</p>
+      </div>
+      <nav class="header-actions" aria-label="Навигация">
+        <a class="btn btn-ghost" href="doc-viewer.html?src=README.md">README</a>
+        <a class="btn btn-ghost" href="doc-viewer.html?src=docs/REPORT.md">Отчёт</a>
+        <a class="btn btn-accent" href="https://github.com/Vbub26-ux/PCG" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-strip" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="hero-badge">6a · каркасная визуализация</span>
+        <span class="hero-badge">6b · преобразования</span>
+        <span class="hero-badge">6c · ортогональные проекции</span>
+        <h2 id="hero-title">Каркас буквы «Б» в трёх измерениях</h2>
+        <p>Буква «Б» — первая буква фамилии Бубнов. Каркас задан массивом из 42 вершин и 63 рёбер: плоский контур с внутренним просветом выдавливается по оси Z.</p>
+      </div>
+      <ul class="hero-points">
+        <li>Орбитальная камера: вращение мышью и стрелками клавиатуры.</li>
+        <li>Аффинные преобразования: M = T · R(ось, точка) · S.</li>
+        <li>Проекции на плоскости Oxy, Oxz и Oyz с преобразованным каркасом.</li>
+      </ul>
+    </div>
+  </section>
+
+  <main class="app-main">
+    <aside class="card control-panel" aria-label="Панель управления">
+      <section class="control-section">
+        <h2 class="panel-title">Объект</h2>
+        <p id="object-info" class="object-info">Буква «Б» · 42 вершины · 63 ребра</p>
+        <label class="check-field"><input id="show-original" type="checkbox"> Показывать исходный каркас (пунктиром)</label>
+      </section>
+
+      <section class="control-section">
+        <h2 class="panel-title">Масштабирование (6b)</h2>
+        <div class="vec-grid">
+          <label class="number-field"><span>X</span><input id="scale-x" type="number" step="0.1" value="1"></label>
+          <label class="number-field"><span>Y</span><input id="scale-y" type="number" step="0.1" value="1"></label>
+          <label class="number-field"><span>Z</span><input id="scale-z" type="number" step="0.1" value="1"></label>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2 class="panel-title">Перенос (6b)</h2>
+        <div class="vec-grid">
+          <label class="number-field"><span>X</span><input id="trans-x" type="number" step="0.1" value="0"></label>
+          <label class="number-field"><span>Y</span><input id="trans-y" type="number" step="0.1" value="0"></label>
+          <label class="number-field"><span>Z</span><input id="trans-z" type="number" step="0.1" value="0"></label>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2 class="panel-title">Вращение вокруг произвольной оси (6b)</h2>
+        <div class="axis-presets" role="group" aria-label="Пресеты оси вращения">
+          <button type="button" class="axis-preset" data-axis-preset="x">Ось X</button>
+          <button type="button" class="axis-preset" data-axis-preset="y">Ось Y</button>
+          <button type="button" class="axis-preset" data-axis-preset="z">Ось Z</button>
+        </div>
+        <p class="field-label">Направление оси n</p>
+        <div class="vec-grid">
+          <label class="number-field"><span>nₓ</span><input id="rot-ax" type="number" step="0.1" value="1"></label>
+          <label class="number-field"><span>nᵧ</span><input id="rot-ay" type="number" step="0.1" value="1"></label>
+          <label class="number-field"><span>n_z</span><input id="rot-az" type="number" step="0.1" value="0"></label>
+        </div>
+        <p class="field-label">Точка на оси P</p>
+        <div class="vec-grid">
+          <label class="number-field"><span>Pₓ</span><input id="rot-px" type="number" step="0.1" value="0"></label>
+          <label class="number-field"><span>Pᵧ</span><input id="rot-py" type="number" step="0.1" value="0"></label>
+          <label class="number-field"><span>P_z</span><input id="rot-pz" type="number" step="0.1" value="0"></label>
+        </div>
+        <label class="number-field full-field"><span>Угол θ, градусы</span><input id="rot-angle" type="number" step="1" value="0"></label>
+        <p class="param-hint">R<sub>оси</sub> = T(P)·R(n,θ)·T(−P), вектор n нормируется автоматически.</p>
+        <div class="button-row">
+          <button id="reset-transform" class="btn btn-primary" type="button">Сбросить преобразования</button>
+          <button id="reset-view" class="btn btn-ghost" type="button">Сбросить ракурс</button>
+        </div>
+        <p id="transform-error" class="error-hint" role="alert" hidden></p>
+      </section>
+
+      <section class="control-section">
+        <h2 class="panel-title">Камера (6a)</h2>
+        <label class="number-field full-field">
+          <span>Расстояние до камеры D: <output id="camera-distance-value">18</output></span>
+          <input id="camera-distance" type="range" min="6" max="60" step="1" value="18">
+        </label>
+        <p class="param-hint">Перетаскивайте мышью по сцене, чтобы вращать камеру; стрелки на клавиатуре тоже работают.</p>
+      </section>
+    </aside>
+
+    <section class="workspace" aria-label="Рабочая область">
+      <div class="workspace-toolbar">
+        <p id="status-line" class="status-line">Каркас: 42 вершины · 63 ребра · исходный объект</p>
+        <p id="view-readout" class="view-readout">yaw = −28° · pitch = 16° · D = 18</p>
+      </div>
+
+      <div id="canvas-wrap" class="canvas-wrap">
+        <canvas id="scene-canvas" tabindex="0" aria-label="Трёхмерная сцена с каркасом буквы «Б»"></canvas>
+        <div id="canvas-legend" class="canvas-legend">
+          <span class="legend-chip"><i class="swatch swatch-mesh"></i>каркас буквы</span>
+          <span class="legend-chip"><i class="swatch swatch-base"></i>исходный каркас</span>
+          <span class="legend-chip"><i class="swatch swatch-x"></i>X</span>
+          <span class="legend-chip"><i class="swatch swatch-y"></i>Y</span>
+          <span class="legend-chip"><i class="swatch swatch-z"></i>Z</span>
+        </div>
+        <div id="canvas-hint" class="canvas-hint">Перетаскивание — вращение камеры · стрелки — наклон и поворот</div>
+      </div>
+
+      <section class="card matrix-section" aria-labelledby="matrix-title">
+        <div class="section-head">
+          <h2 id="matrix-title">Итоговая матрица преобразования</h2>
+          <p class="formula">M = T · R(ось, точка) · S</p>
+        </div>
+        <p id="axis-note" class="axis-note"></p>
+        <div id="final-matrix" class="matrix-final"></div>
+        <h3 class="sub-title">Промежуточные матрицы</h3>
+        <div id="intermediate-matrices" class="matrix-grid"></div>
+        <p id="bounds-info" class="bounds-info"></p>
+      </section>
+
+      <section class="card projections-section" aria-labelledby="projections-title">
+        <h2 id="projections-title">Ортогональные проекции (6c)</h2>
+        <div class="projection-grid">
+          <article class="projection-card">
+            <h3>Oxy</h3>
+            <p>Вид сверху — вдоль Z</p>
+            <canvas id="proj-xy" aria-label="Ортогональная проекция на плоскость Oxy"></canvas>
+            <p class="projection-axes"><span class="axis-x">X →</span> <span class="axis-y">Y ↑</span></p>
+          </article>
+          <article class="projection-card">
+            <h3>Oxz</h3>
+            <p>Вид спереди — вдоль Y</p>
+            <canvas id="proj-xz" aria-label="Ортогональная проекция на плоскость Oxz"></canvas>
+            <p class="projection-axes"><span class="axis-x">X →</span> <span class="axis-z">Z ↑</span></p>
+          </article>
+          <article class="projection-card">
+            <h3>Oyz</h3>
+            <p>Вид сбоку — вдоль X</p>
+            <canvas id="proj-yz" aria-label="Ортогональная проекция на плоскость Oyz"></canvas>
+            <p class="projection-axes"><span class="axis-y">Y →</span> <span class="axis-z">Z ↑</span></p>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <noscript>
+    <div class="file-warning">
+      <div class="file-warning-inner">
+        <b>Для работы приложения требуется JavaScript.</b>
+        <p>Включите JavaScript и откройте страницу через локальный HTTP-сервер.</p>
+      </div>
+    </div>
+  </noscript>
+
+  <script>
+    if (location.protocol === 'file:') {
+      var warning = document.getElementById('file-protocol-warning');
+      if (warning) warning.hidden = false;
+      var main = document.querySelector('main');
+      if (main) main.hidden = true;
+    }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

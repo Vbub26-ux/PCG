@@ -1,0 +1,12 @@
+{
+  "name": "pcg-laba6-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Лабораторная работа 6: трехмерное каркасное изображение буквы «Б», аффинные преобразования и ортогональные проекции на координатные плоскости",
+  "scripts": {
+    "test": "node --test",
+    "dev": "python3 -m http.server 8000",
+    "start": "node serve.mjs"
+  }
+}

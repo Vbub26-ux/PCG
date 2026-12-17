@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Лабораторные работы по цифровой обработке изображений: цветовые модели, разбор форматов файлов, фильтры и гистограммы, базовые растровые алгоритмы.">
+  <meta name="description" content="Лабораторные работы по цифровой обработке изображений: цветовые модели, разбор форматов файлов, фильтры и гистограммы, базовые растровые алгоритмы и трёхмерная графика.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f6bff'/><path d='M22 70h56M22 58h40M22 46h52M22 34h30M22 22h44' stroke='white' stroke-width='7' stroke-linecap='round'/><circle cx='76' cy='26' r='7' fill='%23f59e0b'/></svg>">
   <title>Лабораторные работы по цифровой обработке изображений</title>
   <style>
@@ -374,22 +374,24 @@
         <a href="laba3/">Лабораторная 3</a>
         <a href="laba4/">Лабораторная 4</a>
         <a href="lab5/">Лабораторная 5</a>
+        <a href="laba6/">Лабораторная 6</a>
         <a href="https://github.com/Vbub26-ux/PCG" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="page-title">
-        <p class="eyebrow">Практикум · лабораторные 1–5</p>
+        <p class="eyebrow">Практикум · лабораторные 1–6</p>
         <h1 id="page-title">Лабораторные работы по цифровой обработке изображений</h1>
         <p class="lead">
-          Пять самостоятельных веб-приложений: преобразование цветовых моделей, разбор заголовков
+          Шесть самостоятельных веб-приложений: преобразование цветовых моделей, разбор заголовков
           графических файлов, обработка изображений фильтрами высоких частот с анализом гистограмм,
-          базовые растровые алгоритмы с бенчмарком и отсечение отрезков и многоугольников.
+          базовые растровые алгоритмы с бенчмарком, отсечение отрезков и многоугольников и
+          трёхмерный каркас буквы с аффинными преобразованиями и ортогональными проекциями.
           Всё работает прямо в браузере, без установки и внешних библиотек.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="lab5/">Открыть лабораторную 5 <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="laba6/">Открыть лабораторную 6 <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="https://github.com/Vbub26-ux/PCG" target="_blank" rel="noopener noreferrer">Исходный код на GitHub</a>
         </div>
       </section>
@@ -435,14 +437,24 @@
           <span class="card-meta">Открыть работу <span aria-hidden="true">→</span></span>
         </a>
 
-        <a class="card featured" href="lab5/">
-          <span class="tag">Лабораторная 5</span>
+        <a class="card" href="lab5/">
           <span class="card-num" aria-hidden="true">05</span>
           <h2>Отсечение отрезков и многоугольников</h2>
           <p>
             Сазерленд–Коэн, Лианг–Барски, Сайрус–Бек и средней точки; Уайлер–Атертон и
             Грейнер–Хорман для многоугольников, пространственный индекс Quadtree и стресс-тест
             на 500 000 отрезков.
+          </p>
+          <span class="card-meta">Открыть работу <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="card featured" href="laba6/">
+          <span class="tag">Лабораторная 6</span>
+          <span class="card-num" aria-hidden="true">06</span>
+          <h2>Трёхмерный каркас и проекции</h2>
+          <p>
+            Трёхмерный каркас буквы «Б», аффинные преобразования — масштабирование, перенос и
+            поворот вокруг произвольной оси, вывод матриц и ортогональные проекции Oxy, Oxz и Oyz.
           </p>
           <span class="card-meta">Открыть работу <span aria-hidden="true">→</span></span>
         </a>
@@ -457,17 +469,16 @@
           </svg>
         </span>
         <p>
-          <strong>Лабораторная 5 — веб-приложение.</strong> Четыре алгоритма отсечения отрезков
-          и три алгоритма отсечения многоугольников, ручное перетаскивание окна, контрольные
-          вырожденные случаи и бенчмарк на 500 000 отрезков. Всё работает в современных браузерах
-          (Chrome, Firefox, Safari, Edge) без установки и внешних библиотек: достаточно открыть
+          <strong>Лабораторная 6 — веб-приложение.</strong> Трёхмерный каркас буквы «Б»,
+          аффинные преобразования и ортогональные проекции на плоскости Oxy, Oxz и Oyz. Рендеринг
+          на canvas выполняется вручную, без установки и внешних библиотек: достаточно открыть
           страницу работы.
         </p>
       </aside>
     </main>
 
     <footer class="site">
-      <span>Цифровая обработка изображений · лабораторные работы 1–5</span>
+      <span>Цифровая обработка изображений · лабораторные работы 1–6</span>
       <span><a href="https://github.com/Vbub26-ux/PCG" target="_blank" rel="noopener noreferrer">github.com/Vbub26-ux/PCG</a></span>
     </footer>
   </div>
