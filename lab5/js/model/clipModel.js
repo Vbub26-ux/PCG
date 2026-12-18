@@ -597,6 +597,8 @@ export class ClipModel {
       const v = Math.round(Number(partial.maxItems));
       if (Number.isFinite(v)) this.options.maxItems = Math.max(1, v);
     }
+    if (partial.useQuadtree === false) this.options.showQuadtree = false;
+    if (this.options.showQuadtree) this.options.useQuadtree = true;
     return {
       treeChanged: prevDepth !== this.options.quadtreeDepth
         || prevMaxItems !== this.options.maxItems,
